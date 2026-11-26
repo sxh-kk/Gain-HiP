@@ -1,0 +1,9 @@
+diff --git a/agent/worldModels/gaussianTransformations/gaussian_conditioning.py b/agent/worldModels/gaussianTransformations/gaussian_conditioning.py
+index c5455ce..2c639b4 100644
+--- a/agent/worldModels/gaussianTransformations/gaussian_conditioning.py
++++ b/agent/worldModels/gaussianTransformations/gaussian_conditioning.py
+@@ -164,2 +164,2 @@ class Update(nn.Module):
+-            post_mean = torch.squeeze(mu_z_new)
+-            post_cov = torch.squeeze(cov_z_new)
++            post_mean = mu_z_new
++            post_cov = cov_z_new
