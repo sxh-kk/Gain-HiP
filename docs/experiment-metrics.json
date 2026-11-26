@@ -1,0 +1,5154 @@
+{
+  "schema_version": 1,
+  "source_path_root": "KalmanWAM",
+  "experiments": {
+    "linear_gaussian": {
+      "single_trajectory": {
+        "source": {
+          "path": "MTS3/outputs/joint_kalman/metrics.json",
+          "sha256": "3efc7159fd7a8a4392864faad6cf690013d3322aacea7e489b70c0485a18e043"
+        },
+        "summary": {
+          "seed": 42,
+          "dtype": "torch.float64",
+          "steps": 24,
+          "joint_coordinates": [
+            "position",
+            "velocity",
+            "l1",
+            "l2"
+          ],
+          "absolute_tolerance": 1e-08,
+          "max_absolute_errors": {
+            "prior_mean": 2.938271848051954e-11,
+            "prior_covariance": 6.661338147750939e-16,
+            "posterior_mean": 2.7334579044691054e-11,
+            "posterior_covariance": 4.440892098500626e-16,
+            "Kz": 4.8043902189931487e-11,
+            "Kl": 4.1463915634309956e-12
+          },
+          "true_dynamics": [
+            0.28320739441795323,
+            -0.23294220898382634
+          ],
+          "final_dynamics_posterior_mean": [
+            0.2897483627399402,
+            -0.22767044106744108
+          ],
+          "final_dynamics_posterior_std": [
+            0.013695624116533902,
+            0.01050245915445993
+          ]
+        }
+      },
+      "batch": {
+        "source": {
+          "path": "MTS3/outputs/joint_kalman/batch_metrics.json",
+          "sha256": "df61b104642dfab911988b352f7254ab205f929a407de6a1c455efd3b8d3ead8"
+        },
+        "summary": {
+          "seed": 42,
+          "trajectories": 256,
+          "steps_per_trajectory": 24,
+          "total_updates": 6144,
+          "absolute_tolerance": 1e-08,
+          "max_absolute_errors": {
+            "cross_covariance_time_update": 5.551115123125783e-17,
+            "static_dynamics_prior_mean": 0.0,
+            "static_dynamics_prior_covariance": 0.0,
+            "Kl_from_time_update_terms": 2.220446049250313e-16,
+            "joint_mean_update": 0.0,
+            "joseph_and_compact_posterior": 4.579669976578771e-16,
+            "dynamics_covariance_update": 3.885780586188048e-16,
+            "prior_mean": 1.4432544048759155e-10,
+            "prior_covariance": 1.9984014443252818e-15,
+            "posterior_mean": 1.5120171781290992e-10,
+            "posterior_covariance": 1.0547118733938987e-15,
+            "Kz": 2.924992470454413e-10,
+            "Kl": 3.3784530728553364e-11
+          },
+          "excitation_scale_sampling_range": [
+            0.5,
+            1.5
+          ],
+          "state_rmse": {
+            "position": {
+              "prior": 0.45125604641804895,
+              "posterior": 0.12195742747494742
+            },
+            "velocity": {
+              "prior": 0.43953082038599356,
+              "posterior": 0.1873224111855727
+            }
+          },
+          "initial_dynamics_rmse": [
+            1.021006655340109,
+            1.0353374281215517
+          ],
+          "final_dynamics_rmse": [
+            0.01564405093000813,
+            0.012655601832246207
+          ],
+          "final_dynamics_rms_posterior_std": [
+            0.016238287956240632,
+            0.01259904756391984
+          ],
+          "final_dynamics_95_percent_coverage": [
+            0.9765625,
+            0.9453125
+          ],
+          "mean_dynamics_posterior_variance_by_phase": {
+            "no_excitation": [
+              1.0,
+              1.0
+            ],
+            "excite_l1": [
+              0.00043252520471890097,
+              1.0
+            ],
+            "carry_history": [
+              0.000335230141213749,
+              1.0
+            ],
+            "excite_l2": [
+              0.0002636819957497896,
+              0.00015873599951791447
+            ]
+          },
+          "mean_absolute_Kl_with_history_only": [
+            0.04246743914568453,
+            0.0
+          ]
+        }
+      }
+    },
+    "learned_low_dimensional": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/learned/metrics.json",
+        "sha256": "0bbf996637322bc6484024b52c26d56de8c72586903c8606385395ed71c415c6"
+      },
+      "run": {
+        "seed": 42,
+        "train_histories": 2048,
+        "test_systems": 256,
+        "support_steps": 12,
+        "query_steps": 8,
+        "fixed_query_state": [
+          0.0,
+          0.0
+        ],
+        "epochs": 24,
+        "batch_size": 64
+      },
+      "endpoint_observation_metrics": {
+        "history_l1": {
+          "query_l1": {
+            "full": {
+              "rmse": 0.42474839091300964,
+              "nll": 0.5655586123466492,
+              "rms_predictive_std": 0.466768741607666,
+              "coverage_95": 0.97265625
+            },
+            "kl_zero": {
+              "rmse": 16.44611930847168,
+              "nll": 4.212132453918457,
+              "rms_predictive_std": 15.998238563537598,
+              "coverage_95": 0.9453125
+            }
+          },
+          "query_l2": {
+            "full": {
+              "rmse": 16.12372589111328,
+              "nll": 4.157266616821289,
+              "rms_predictive_std": 15.476324081420898,
+              "coverage_95": 0.9375
+            },
+            "kl_zero": {
+              "rmse": 16.13922119140625,
+              "nll": 4.15662956237793,
+              "rms_predictive_std": 15.514918327331543,
+              "coverage_95": 0.94140625
+            }
+          }
+        },
+        "history_l2": {
+          "query_l1": {
+            "full": {
+              "rmse": 16.527631759643555,
+              "nll": 4.215319633483887,
+              "rms_predictive_std": 15.937677383422852,
+              "coverage_95": 0.953125
+            },
+            "kl_zero": {
+              "rmse": 16.44611930847168,
+              "nll": 4.212132453918457,
+              "rms_predictive_std": 15.998238563537598,
+              "coverage_95": 0.9453125
+            }
+          },
+          "query_l2": {
+            "full": {
+              "rmse": 0.42637142539024353,
+              "nll": 0.5691038966178894,
+              "rms_predictive_std": 0.46438708901405334,
+              "coverage_95": 0.9609375
+            },
+            "kl_zero": {
+              "rmse": 16.13922119140625,
+              "nll": 4.15662956237793,
+              "rms_predictive_std": 15.514918327331543,
+              "coverage_95": 0.94140625
+            }
+          }
+        }
+      }
+    },
+    "learned_cross_covariance_ablation": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/learned/cross_covariance_metrics.json",
+        "sha256": "defb2dcab2f4283a361bd530d975fc77d7d8d55c241d1fa59ce178ed5580047a"
+      },
+      "run": {
+        "checkpoint": "MTS3/outputs/joint_kalman/learned/model.ckpt",
+        "data_seed": 44,
+        "test_systems": 256,
+        "excitation_steps": 3,
+        "coast_steps": 5,
+        "query_steps": 8,
+        "fixed_query_state": [
+          0.0,
+          0.0
+        ],
+        "matched_queries_per_stage": 512,
+        "learned_zero_action_B_frobenius_norm": 0.00456277746707201
+      },
+      "endpoint_observation_metrics": {
+        "after_excitation": {
+          "full": {
+            "pooled": {
+              "rmse": 4.101994037628174,
+              "nll": 2.793060302734375,
+              "rms_predictive_std": 4.039276123046875,
+              "coverage_95": 0.947265625
+            },
+            "by_direction": {
+              "l1": {
+                "rmse": 4.090907096862793,
+                "nll": 2.804656982421875,
+                "rms_predictive_std": 4.086079120635986,
+                "coverage_95": 0.94921875
+              },
+              "l2": {
+                "rmse": 4.113051891326904,
+                "nll": 2.781463146209717,
+                "rms_predictive_std": 3.991924285888672,
+                "coverage_95": 0.9453125
+              }
+            }
+          },
+          "clear_cross": {
+            "pooled": {
+              "rmse": 4.71102237701416,
+              "nll": 3.3915932178497314,
+              "rms_predictive_std": 11.198369979858398,
+              "coverage_95": 1.0
+            },
+            "by_direction": {
+              "l1": {
+                "rmse": 4.708516597747803,
+                "nll": 3.412052631378174,
+                "rms_predictive_std": 11.456281661987305,
+                "coverage_95": 1.0
+              },
+              "l2": {
+                "rmse": 4.713527202606201,
+                "nll": 3.371133804321289,
+                "rms_predictive_std": 10.93437671661377,
+                "coverage_95": 1.0
+              }
+            }
+          }
+        },
+        "after_coast": {
+          "full": {
+            "pooled": {
+              "rmse": 1.7406396865844727,
+              "nll": 1.9312095642089844,
+              "rms_predictive_std": 1.7928918600082397,
+              "coverage_95": 0.9609375
+            },
+            "by_direction": {
+              "l1": {
+                "rmse": 1.7987719774246216,
+                "nll": 1.952175259590149,
+                "rms_predictive_std": 1.820360541343689,
+                "coverage_95": 0.95703125
+              },
+              "l2": {
+                "rmse": 1.680497646331787,
+                "nll": 1.9102442264556885,
+                "rms_predictive_std": 1.764995813369751,
+                "coverage_95": 0.96484375
+              }
+            }
+          },
+          "clear_cross": {
+            "pooled": {
+              "rmse": 4.696155548095703,
+              "nll": 3.390915870666504,
+              "rms_predictive_std": 11.196566581726074,
+              "coverage_95": 1.0
+            },
+            "by_direction": {
+              "l1": {
+                "rmse": 4.7013444900512695,
+                "nll": 3.411630630493164,
+                "rms_predictive_std": 11.454980850219727,
+                "coverage_95": 1.0
+              },
+              "l2": {
+                "rmse": 4.690960884094238,
+                "nll": 3.3702011108398438,
+                "rms_predictive_std": 10.932044982910156,
+                "coverage_95": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "mts3_kitchen_state_gain": {
+      "training_and_noise_diagnostics": {
+        "source": {
+          "path": "MTS3/outputs/kz/metrics.json",
+          "sha256": "23bc162539fe45d5f31174d850062cd1618301378520418c28d30587574dfc80"
+        },
+        "run": {
+          "device": "cuda",
+          "seed": 42,
+          "train_sequences": 256,
+          "test_sequences": 64,
+          "steps": 40,
+          "context_steps": 12,
+          "epochs": 3,
+          "batch_size": 32,
+          "position_channels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            22
+          ]
+        },
+        "noise_sweep": {
+          "0.0": {
+            "same_frame_prior_rmse": 0.7064446210861206,
+            "same_frame_posterior_rmse": 0.7120001316070557,
+            "recovery_next_frame_gain_on_rmse": 0.7053397297859192,
+            "recovery_next_frame_gain_off_rmse": 0.7088677287101746
+          },
+          "0.05": {
+            "same_frame_prior_rmse": 0.7064427733421326,
+            "same_frame_posterior_rmse": 0.7120011448860168,
+            "recovery_next_frame_gain_on_rmse": 0.7053305506706238,
+            "recovery_next_frame_gain_off_rmse": 0.7088677287101746
+          },
+          "0.15": {
+            "same_frame_prior_rmse": 0.7064530253410339,
+            "same_frame_posterior_rmse": 0.7120254039764404,
+            "recovery_next_frame_gain_on_rmse": 0.7053295969963074,
+            "recovery_next_frame_gain_off_rmse": 0.7088677883148193
+          }
+        },
+        "masked_update_max_change": 0.0,
+        "observation_variance_scale_vs_covariance_trace_reduction": {
+          "1.0": 0.5039819478988647,
+          "4.0": 0.14301720261573792,
+          "16.0": 0.03701305389404297
+        }
+      },
+      "paired_readout": {
+        "source": {
+          "path": "MTS3/outputs/kz/paired_metrics.json",
+          "sha256": "0cd9bff31fcfcf25bbda112a9f5105d7bfc7f2cd9054c3fb0c59c16b78ece359"
+        },
+        "test_sequences": 64,
+        "noise_std": 0.05,
+        "same_frame_original_decoder": {
+          "gain_off_rmse": 0.7064481973648071,
+          "gain_on_rmse": 0.7120243906974792,
+          "fraction_of_sequences_improved": 0.390625
+        },
+        "same_frame_shared_readout": {
+          "gain_off_rmse": 0.6346178873925362,
+          "gain_on_rmse": 0.582943989863726,
+          "fraction_of_sequences_improved": 1.0
+        },
+        "noisy_observation_rmse": 0.050056781619787216,
+        "paired_next_frame_at_recovery": {
+          "gain_off_rmse": 0.7265362739562988,
+          "gain_on_rmse": 0.7239264249801636,
+          "fraction_of_sequences_improved": 0.734375
+        }
+      }
+    },
+    "kitchen_damping": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_damping/metrics.json",
+        "sha256": "290f4a581b0c611c447650651157c3f1838d891a5c72e5b7827e93b70d5f4c45"
+      },
+      "run": {
+        "mjcf": "kitchen_official_assets/gymnasium_robotics/envs/assets/kitchen_franka/kitchen_assets/kitchen_env_model.xml",
+        "mujoco_version": "3.3.7",
+        "joint": "microwave",
+        "actuation": "generalized hinge torque; Franka position servos held at reset",
+        "seed": 42,
+        "train_histories": 512,
+        "test_histories": 128,
+        "train_damping": [
+          0.7,
+          1.2,
+          1.8,
+          2.4,
+          3.0,
+          3.6,
+          4.24,
+          4.9
+        ],
+        "test_damping": [
+          0.95,
+          2.1,
+          3.3,
+          4.56
+        ],
+        "damping_model_default": 2.0,
+        "frictionloss": 2.0,
+        "pulse_steps": 4,
+        "coast_steps": 8,
+        "query_steps": 8,
+        "query_actions_per_history": 2,
+        "step_seconds": 0.04,
+        "fixed_query_angle_rad": -1.047,
+        "fixed_query_velocity_rad_s": 0.0,
+        "angle_scale_rad": 0.5608663443605257,
+        "torque_scale_nm": 5.127542381809793,
+        "sensor_noise_std_rad": 0.002,
+        "epochs": 40
+      },
+      "physical_probe": {
+        "torque_nm": 5.127542381809793,
+        "smallest_signed_endpoint_spread_rad": 0.45810484404064494,
+        "max_angle_excursion_rad": 0.5608663443605257,
+        "positive_pulse_final_angles_rad": [
+          -0.4861336556394749,
+          -0.8852163203189595,
+          -0.9442384996801199
+        ],
+        "negative_pulse_final_angles_rad": [
+          -1.6078663443605257,
+          -1.2087836796810414,
+          -1.1497615003198802
+        ],
+        "mean_reference_damping_first_step_rad": 0.02809147402346812
+      },
+      "endpoint_observation_metrics_rad": {
+        "after_pulse": {
+          "pooled": {
+            "rmse": 0.05864628776907921,
+            "nll": -1.9144785404205322,
+            "rms_predictive_std": 0.03146106377243996,
+            "coverage_95": 0.8671875
+          },
+          "by_damping": {
+            "0.95": {
+              "rmse": 0.11209333688020706,
+              "nll": 0.04565860331058502,
+              "rms_predictive_std": 0.05277838185429573,
+              "coverage_95": 0.46875
+            },
+            "2.1": {
+              "rmse": 0.025944054126739502,
+              "nll": -2.242799997329712,
+              "rms_predictive_std": 0.023847660049796104,
+              "coverage_95": 1.0
+            },
+            "3.3": {
+              "rmse": 0.018551096320152283,
+              "nll": -2.581165075302124,
+              "rms_predictive_std": 0.018509555608034134,
+              "coverage_95": 1.0
+            },
+            "4.56": {
+              "rmse": 0.013243680819869041,
+              "nll": -2.879607677459717,
+              "rms_predictive_std": 0.016196358948946,
+              "coverage_95": 1.0
+            }
+          }
+        },
+        "after_coast": {
+          "pooled": {
+            "rmse": 0.02941778115928173,
+            "nll": -2.436413288116455,
+            "rms_predictive_std": 0.025092707946896553,
+            "coverage_95": 0.984375
+          },
+          "by_damping": {
+            "0.95": {
+              "rmse": 0.05238770693540573,
+              "nll": -1.4646862745285034,
+              "rms_predictive_std": 0.03845036402344704,
+              "coverage_95": 0.9375
+            },
+            "2.1": {
+              "rmse": 0.019090324640274048,
+              "nll": -2.527646064758301,
+              "rms_predictive_std": 0.022114846855401993,
+              "coverage_95": 1.0
+            },
+            "3.3": {
+              "rmse": 0.015138651244342327,
+              "nll": -2.75730562210083,
+              "rms_predictive_std": 0.01761847920715809,
+              "coverage_95": 1.0
+            },
+            "4.56": {
+              "rmse": 0.01111452467739582,
+              "nll": -2.9960145950317383,
+              "rms_predictive_std": 0.015513481572270393,
+              "coverage_95": 1.0
+            }
+          }
+        }
+      }
+    },
+    "kitchen_contact": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_contact/metrics.json",
+        "sha256": "ce4d179bc255ede3708c14f5b440668c3628e83ebff2f437b9ce80cd002c8168"
+      },
+      "run": {
+        "mjcf": "kitchen_official_assets/gymnasium_robotics/envs/assets/kitchen_franka/kitchen_assets/kitchen_env_model.xml",
+        "mujoco_version": "3.3.7",
+        "hinge_joint": "microwave",
+        "actuation": "seven native Franka joint-position targets and two gripper-position targets",
+        "actuator_names": [
+          "panda0_joint1",
+          "panda0_joint2",
+          "panda0_joint3",
+          "panda0_joint4",
+          "panda0_joint5",
+          "panda0_joint6",
+          "panda0_joint7",
+          "r_gripper_finger_joint",
+          "l_gripper_finger_joint"
+        ],
+        "command_scale_rad_and_m": [
+          0.4606864293499451,
+          0.6047903247447777,
+          0.6343387192892689,
+          0.4264122557394445,
+          0.16868271557271708,
+          0.2835579152496711,
+          0.7999317783615605,
+          0.034999999999999996,
+          0.034999999999999996
+        ],
+        "seed": 42,
+        "train_histories": 384,
+        "test_histories": 128,
+        "train_damping_nm_s_per_rad": [
+          0.7,
+          1.2,
+          1.8,
+          2.4,
+          3.0,
+          3.6,
+          4.24,
+          4.9
+        ],
+        "test_damping_nm_s_per_rad": [
+          0.95,
+          2.1,
+          3.3,
+          4.56
+        ],
+        "default_damping_nm_s_per_rad": 2.0,
+        "frictionloss_nm": 2.0,
+        "approach_steps": 6,
+        "grip_steps": 6,
+        "pull_steps": 30,
+        "release_steps": 6,
+        "step_seconds": 0.04,
+        "queries_per_history": 2,
+        "open_goal_rad": 0.75,
+        "contact_threshold_n": 0.1,
+        "fixed_query_start_actuator_positions_rad_and_m": [
+          0.4296859356228703,
+          1.1579096752552223,
+          0.4374307232517393,
+          -1.7118591767296325,
+          2.7285172844272827,
+          0.4404221970657186,
+          2.8971286070395,
+          0.038,
+          0.038
+        ],
+        "fixed_query_start_door_angle_rad": 0.0,
+        "fixed_query_start_door_velocity_rad_per_s": 0.0,
+        "sensor_noise_std_rad": 0.002,
+        "epochs": 36,
+        "batch_size": 64
+      },
+      "physical": {
+        "train": {
+          "rollouts": 1152,
+          "rollouts_with_finger_door_contact": 1152,
+          "rollouts_open_at_endpoint": 1152,
+          "query_rollouts": 768,
+          "queries_with_finger_door_contact": 768,
+          "queries_open_at_endpoint": 768,
+          "query_endpoint_opening_range_rad": [
+            0.8116079624179494,
+            0.979174687963325
+          ],
+          "median_peak_finger_door_force_n": 25.162593435170887,
+          "median_matched_query_endpoint_damping_span_rad": 0.020168627695250352,
+          "median_matched_query_peak_damping_span_rad": 0.059523775243253585
+        },
+        "test": {
+          "rollouts": 384,
+          "rollouts_with_finger_door_contact": 384,
+          "rollouts_open_at_endpoint": 384,
+          "query_rollouts": 256,
+          "queries_with_finger_door_contact": 256,
+          "queries_open_at_endpoint": 256,
+          "query_endpoint_opening_range_rad": [
+            0.8140889128594058,
+            0.9868257670685554
+          ],
+          "median_peak_finger_door_force_n": 25.144923594682027,
+          "median_matched_query_endpoint_damping_span_rad": 0.016551702995372453,
+          "median_matched_query_peak_damping_span_rad": 0.05090005026421393
+        }
+      },
+      "heldout_metrics_rad": {
+        "after_pull": {
+          "pooled": {
+            "endpoint": {
+              "rmse": 0.023273330181837082,
+              "nll": -2.3298141956329346,
+              "rms_predictive_std": 0.020839687436819077,
+              "coverage_95": 0.921875
+            },
+            "during_pull": {
+              "rmse": 0.008308318443596363,
+              "nll": -3.28515887260437,
+              "rms_predictive_std": 0.011640356853604317,
+              "coverage_95": 0.9921875
+            }
+          },
+          "context_mean_pearson_with_damping": 0.9662643463284774,
+          "median_context_posterior_std": 0.0007535357726737857,
+          "median_state_context_cross_covariance_norm": 2.635921418914222e-07
+        },
+        "after_release": {
+          "pooled": {
+            "endpoint": {
+              "rmse": 0.020555516704916954,
+              "nll": -2.4665372371673584,
+              "rms_predictive_std": 0.020636556670069695,
+              "coverage_95": 0.9765625
+            },
+            "during_pull": {
+              "rmse": 0.00841880589723587,
+              "nll": -3.284940242767334,
+              "rms_predictive_std": 0.011527440510690212,
+              "coverage_95": 0.9924479126930237
+            }
+          },
+          "context_mean_pearson_with_damping": 0.9682032784039033,
+          "median_context_posterior_std": 0.0007143604452721775,
+          "median_state_context_cross_covariance_norm": 9.692491431678718e-08
+        }
+      }
+    },
+    "kitchen_joint_belief": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_joint_belief/metrics.json",
+        "sha256": "d053a9827d6bc04d8950e933e683980e1baac25eca9abc4961c220f0d54dc490"
+      },
+      "run": {
+        "mjcf": "kitchen_official_assets/gymnasium_robotics/envs/assets/kitchen_franka/kitchen_assets/kitchen_env_model.xml",
+        "mujoco_version": "3.3.7",
+        "step_seconds": 0.04,
+        "frictionloss_nm": 2.0,
+        "seed": 42,
+        "train_profiles": 32,
+        "test_profiles": 32,
+        "epochs": 40,
+        "batch_size": 64,
+        "train_damping_nm_s_per_rad": [
+          0.7,
+          1.2,
+          1.8,
+          2.4,
+          3.0,
+          3.6,
+          4.24,
+          4.9
+        ],
+        "test_damping_nm_s_per_rad": [
+          0.95,
+          2.1,
+          3.3,
+          4.56
+        ],
+        "reference_damping_nm_s_per_rad": 2.1,
+        "perturbed_initial_door_velocity_rad_s": [
+          -1.35,
+          -0.8
+        ],
+        "command_scale_rad_and_m": [
+          0.4606864293499451,
+          0.6047903247447777,
+          0.6343387192892689,
+          0.4264122557394445,
+          0.16868271557271708,
+          0.2835578726020136,
+          0.7999317783615605,
+          0.034999999999999996,
+          0.034999999999999996
+        ],
+        "fixed_reset_actuator_positions_rad_and_m": [
+          0.4296859356228703,
+          1.1579096752552223,
+          0.4374307232517393,
+          -1.7118591767296325,
+          2.7285172844272827,
+          0.4404221970657186,
+          2.8971286070395,
+          0.038,
+          0.038
+        ],
+        "fixed_reset_door_angle_rad": 0.0,
+        "sensor_noise_std_rad": 0.002,
+        "initial_state_variance": [
+          0.0,
+          0.00048399999999999995
+        ],
+        "initial_context_std": 0.001733949757181108,
+        "quiet_velocity_scale": 0.006,
+        "low_information_steps": 11,
+        "early_recovery_metric_steps": 6,
+        "pull_start_before_observation": 12,
+        "pull_end_after_observation": 42,
+        "continuation_start_after_observation": 18,
+        "continuation_steps": 6,
+        "steps": 48,
+        "training_context_prior_std": 1.0,
+        "initial_context_mean": 0.01869674026966095,
+        "context_prior_fit": "aggregate posterior moments on training histories only"
+      },
+      "physical": {
+        "train": {
+          "histories": 512,
+          "histories_open_with_finger_contact": 512,
+          "unique_queries": 512,
+          "queries_open_with_finger_contact": 512,
+          "nominal_histories_in_contact_before_pull": 0,
+          "nominal_max_precontact_angle_excursion_rad": 0.0,
+          "first_sample_hidden_speed_angle_effect_rms_rad": 0.010036526822696143,
+          "first_pull_step_hidden_speed_angle_effect_rms_rad": 0.007046554153137607
+        },
+        "test": {
+          "histories": 256,
+          "histories_open_with_finger_contact": 256,
+          "unique_queries": 256,
+          "queries_open_with_finger_contact": 256,
+          "nominal_histories_in_contact_before_pull": 0,
+          "nominal_max_precontact_angle_excursion_rad": 0.0,
+          "first_sample_hidden_speed_angle_effect_rms_rad": 0.01039875647544669,
+          "first_pull_step_hidden_speed_angle_effect_rms_rad": 0.007171168293262752
+        }
+      },
+      "heldout": {
+        "conditions": {
+          "reference": {
+            "histories": 32,
+            "early_prior_rmse_rad": 0.001637621084228158,
+            "early_posterior_rmse_rad": 0.0016764254542067647,
+            "history_prior_rmse_rad": 0.0027276528999209404,
+            "history_posterior_rmse_rad": 0.0017254018457606435,
+            "history_posterior_95_coverage": 0.9635416865348816,
+            "unreset_continuation": {
+              "rmse": 0.004541805945336819,
+              "nll": -3.616163969039917,
+              "rms_predictive_std": 0.010395970195531845,
+              "coverage_95": 1.0
+            },
+            "fixed_query_endpoint": {
+              "rmse": 0.01597682200372219,
+              "nll": -2.6424105167388916,
+              "rms_predictive_std": 0.021635187789797783,
+              "coverage_95": 1.0
+            }
+          },
+          "state_only": {
+            "histories": 32,
+            "early_prior_rmse_rad": 0.004430531524121761,
+            "early_posterior_rmse_rad": 0.0018687831470742822,
+            "history_prior_rmse_rad": 0.003242399077862501,
+            "history_posterior_rmse_rad": 0.0017565777525305748,
+            "history_posterior_95_coverage": 0.9609375,
+            "unreset_continuation": {
+              "rmse": 0.004149037413299084,
+              "nll": -3.634880304336548,
+              "rms_predictive_std": 0.010395978577435017,
+              "coverage_95": 1.0
+            },
+            "fixed_query_endpoint": {
+              "rmse": 0.021103551611304283,
+              "nll": -2.439523458480835,
+              "rms_predictive_std": 0.02163584716618061,
+              "coverage_95": 1.0
+            }
+          },
+          "damping_only": {
+            "histories": 96,
+            "early_prior_rmse_rad": 0.0016376209678128362,
+            "early_posterior_rmse_rad": 0.0016764254542067647,
+            "history_prior_rmse_rad": 0.0029509069863706827,
+            "history_posterior_rmse_rad": 0.0017298803431913257,
+            "history_posterior_95_coverage": 0.9644097089767456,
+            "unreset_continuation": {
+              "rmse": 0.006055671256035566,
+              "nll": -3.5603442192077637,
+              "rms_predictive_std": 0.010395864024758339,
+              "coverage_95": 1.0
+            },
+            "fixed_query_endpoint": {
+              "rmse": 0.016508230939507484,
+              "nll": -2.6240155696868896,
+              "rms_predictive_std": 0.021633706986904144,
+              "coverage_95": 1.0
+            }
+          },
+          "both": {
+            "histories": 96,
+            "early_prior_rmse_rad": 0.004639119375497103,
+            "early_posterior_rmse_rad": 0.0018901207949966192,
+            "history_prior_rmse_rad": 0.0034394438844174147,
+            "history_posterior_rmse_rad": 0.001764893066138029,
+            "history_posterior_95_coverage": 0.9592013955116272,
+            "unreset_continuation": {
+              "rmse": 0.0058199516497552395,
+              "nll": -3.572391986846924,
+              "rms_predictive_std": 0.010395882651209831,
+              "coverage_95": 1.0
+            },
+            "fixed_query_endpoint": {
+              "rmse": 0.019368907436728477,
+              "nll": -2.514584541320801,
+              "rms_predictive_std": 0.02163444459438324,
+              "coverage_95": 1.0
+            }
+          }
+        },
+        "stages": {
+          "before_contact": {
+            "endpoint": {
+              "rmse": 0.014542968943715096,
+              "nll": -2.432185173034668,
+              "rms_predictive_std": 0.03150649741292,
+              "coverage_95": 1.0
+            },
+            "pull_rmse_rad": 0.013986794278025627,
+            "latent_median_std_nominal": 0.001733949757181108,
+            "latent_median_std_perturbed": 0.0017339496407657862,
+            "context_damping_correlation_nominal": 4.050175372097997e-18,
+            "context_damping_correlation_perturbed": -0.008536410081577591,
+            "paired_speed_only_endpoint_shift_rms_rad": 5.19079321747995e-06,
+            "paired_speed_only_pull_shift_rms_rad": 2.683927505131578e-06
+          },
+          "after_pull": {
+            "endpoint": {
+              "rmse": 0.019894085824489594,
+              "nll": -2.4913599491119385,
+              "rms_predictive_std": 0.021803734824061394,
+              "coverage_95": 0.994140625
+            },
+            "pull_rmse_rad": 0.007879073731601238,
+            "latent_median_std_nominal": 0.0006524035707116127,
+            "latent_median_std_perturbed": 0.0006523715564981103,
+            "context_damping_correlation_nominal": 0.9703556632797024,
+            "context_damping_correlation_perturbed": 0.9710335009239326,
+            "paired_speed_only_endpoint_shift_rms_rad": 0.006960462778806686,
+            "paired_speed_only_pull_shift_rms_rad": 0.0036156675778329372
+          },
+          "after_release": {
+            "endpoint": {
+              "rmse": 0.01817844621837139,
+              "nll": -2.5622165203094482,
+              "rms_predictive_std": 0.021634437143802643,
+              "coverage_95": 1.0
+            },
+            "pull_rmse_rad": 0.007945900782942772,
+            "latent_median_std_nominal": 0.0006227921112440526,
+            "latent_median_std_perturbed": 0.0006227679550647736,
+            "context_damping_correlation_nominal": 0.9678383095806494,
+            "context_damping_correlation_perturbed": 0.9691627294471362,
+            "paired_speed_only_endpoint_shift_rms_rad": 0.006269413512200117,
+            "paired_speed_only_pull_shift_rms_rad": 0.0032568350434303284
+          }
+        },
+        "damping_contrast": {
+          "last_pull_step": {
+            "true_mean_low_minus_high_opening_rad": 0.031051242724061012,
+            "predicted_mean_low_minus_high_opening_nominal_rad": 0.030062396079301834,
+            "predicted_mean_low_minus_high_opening_perturbed_rad": 0.028820062056183815,
+            "matched_contrast_rmse_rad": 0.007458283565938473
+          },
+          "endpoint": {
+            "true_mean_low_minus_high_opening_rad": 0.01797773316502571,
+            "predicted_mean_low_minus_high_opening_nominal_rad": 0.048605650663375854,
+            "predicted_mean_low_minus_high_opening_perturbed_rad": 0.04659856855869293,
+            "matched_contrast_rmse_rad": 0.030487889423966408
+          }
+        },
+        "joint_trace": {
+          "stationary_precontact_context_correction_rms": 1.8687330793909496e-08,
+          "pull_context_correction_rms": 0.0002098398981615901,
+          "stationary_precontact_median_crosscov_norm": 2.058157077655231e-14,
+          "last_pull_step_median_crosscov_norm": 2.1051521059689549e-07
+        }
+      }
+    },
+    "kitchen_heldout_action": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_heldout_action/metrics.json",
+        "sha256": "2daf463b5570c08d38918f6f305a397c5ef429a5b1ffd83ee4b8dd9e3e9a0dbe"
+      },
+      "run": {
+        "source_checkpoint": "MTS3/outputs/joint_kalman/kitchen_joint_belief/model.ckpt",
+        "source_checkpoint_sha256": "d8a0d6a9dfcc69c0976455baa8b2df146656f3b127194a3686242594a136ab0e",
+        "source_histories": "MTS3/outputs/joint_kalman/kitchen_joint_belief/trajectories.npz",
+        "mjcf": "kitchen_official_assets/gymnasium_robotics/envs/assets/kitchen_franka/kitchen_assets/kitchen_env_model.xml",
+        "mujoco_version": "3.3.7",
+        "step_seconds": 0.04,
+        "test_damping_nm_s_per_rad": [
+          0.95,
+          2.1,
+          3.3,
+          4.56
+        ],
+        "reference_damping_nm_s_per_rad": 2.1,
+        "min_training_opening_command_step_during_pull_rad": 0.018488696159531904,
+        "pause_steps": 8,
+        "pause_time_s": 0.32,
+        "pause_after_pull_steps": [
+          10,
+          20
+        ],
+        "query_steps": 56,
+        "query_start_door_angle_rad": 0.0,
+        "query_start_door_velocity_rad_s": 0.0
+      },
+      "physical": {
+        "queries": 256,
+        "queries_with_finger_contact": 256,
+        "queries_with_contact_during_every_pause_sample": 256,
+        "queries_open_at_endpoint": 256,
+        "endpoint_opening_range_rad": [
+          0.8144246892265061,
+          0.9738260322892482
+        ],
+        "histories": 256,
+        "histories_with_contact_at_low_cut": 0,
+        "histories_with_contact_at_short_cut": 256
+      },
+      "heldout": {
+        "low_information": {
+          "history_observations": 11,
+          "median_context_std": 0.001733949757181108,
+          "predictive_metrics_rad": {
+            "pull_including_pause": {
+              "rmse": 0.018278542906045914,
+              "nll": -2.6275413036346436,
+              "rms_predictive_std": 0.01613650657236576,
+              "coverage_95": 0.9141653180122375
+            },
+            "endpoint": {
+              "rmse": 0.013954868540167809,
+              "nll": -2.440833568572998,
+              "rms_predictive_std": 0.031500376760959625,
+              "coverage_95": 1.0
+            },
+            "pause": {
+              "rmse": 0.018464799970388412,
+              "nll": -2.4900615215301514,
+              "rms_predictive_std": 0.016528956592082977,
+              "coverage_95": 0.890625
+            },
+            "early_resume": {
+              "rmse": 0.030087782070040703,
+              "nll": -1.3278517723083496,
+              "rms_predictive_std": 0.01673451066017151,
+              "coverage_95": 0.6881510615348816
+            }
+          },
+          "matched_effects": {
+            "speed_only_endpoint_shift_rms_rad": 5.1523511501727626e-06,
+            "speed_only_reference_endpoint_shift_rms_rad": 4.8824731493368745e-06,
+            "speed_only_pull_shift_rms_rad": 2.629817799970624e-06,
+            "damping_changes_from_reference": {
+              "0.95": {
+                "true_endpoint_effect_rms_rad": 0.005220192950218916,
+                "true_pull_effect_rms_rad": 0.008617761544883251,
+                "predicted_endpoint_effect_rms_rad": 6.412262223420839e-07,
+                "endpoint_effect_rmse_rad": 0.005220233928412199,
+                "pull_effect_rmse_rad": 0.008617756888270378
+              },
+              "3.3": {
+                "true_endpoint_effect_rms_rad": 0.005090696271508932,
+                "true_pull_effect_rms_rad": 0.008731593377888203,
+                "predicted_endpoint_effect_rms_rad": 1.2036781527058338e-07,
+                "endpoint_effect_rmse_rad": 0.00509071908891201,
+                "pull_effect_rmse_rad": 0.008731609210371971
+              },
+              "4.56": {
+                "true_endpoint_effect_rms_rad": 0.010403240099549294,
+                "true_pull_effect_rms_rad": 0.01812930963933468,
+                "predicted_endpoint_effect_rms_rad": 1.935000568664691e-07,
+                "endpoint_effect_rmse_rad": 0.010403296910226345,
+                "pull_effect_rmse_rad": 0.018129341304302216
+              }
+            }
+          }
+        },
+        "short_contact": {
+          "history_observations": 18,
+          "median_context_std": 0.0014012979809194803,
+          "predictive_metrics_rad": {
+            "pull_including_pause": {
+              "rmse": 0.019476111978292465,
+              "nll": -2.4695963859558105,
+              "rms_predictive_std": 0.014356370083987713,
+              "coverage_95": 0.8666735291481018
+            },
+            "endpoint": {
+              "rmse": 0.023877907544374466,
+              "nll": -2.293458938598633,
+              "rms_predictive_std": 0.027991045266389847,
+              "coverage_95": 1.0
+            },
+            "pause": {
+              "rmse": 0.019911952316761017,
+              "nll": -2.2869741916656494,
+              "rms_predictive_std": 0.014738162979483604,
+              "coverage_95": 0.822998046875
+            },
+            "early_resume": {
+              "rmse": 0.03476248309016228,
+              "nll": -0.30484870076179504,
+              "rms_predictive_std": 0.014890121296048164,
+              "coverage_95": 0.5367838740348816
+            }
+          },
+          "matched_effects": {
+            "speed_only_endpoint_shift_rms_rad": 0.01186892855912447,
+            "speed_only_reference_endpoint_shift_rms_rad": 0.011885206215083599,
+            "speed_only_pull_shift_rms_rad": 0.006051749922335148,
+            "damping_changes_from_reference": {
+              "0.95": {
+                "true_endpoint_effect_rms_rad": 0.005220192950218916,
+                "true_pull_effect_rms_rad": 0.008617761544883251,
+                "predicted_endpoint_effect_rms_rad": 0.005180062726140022,
+                "endpoint_effect_rmse_rad": 0.0025890590623021126,
+                "pull_effect_rmse_rad": 0.006427498999983072
+              },
+              "3.3": {
+                "true_endpoint_effect_rms_rad": 0.005090696271508932,
+                "true_pull_effect_rms_rad": 0.008731593377888203,
+                "predicted_endpoint_effect_rms_rad": 0.0046190437860786915,
+                "endpoint_effect_rmse_rad": 0.0019506451208144426,
+                "pull_effect_rmse_rad": 0.006732541136443615
+              },
+              "4.56": {
+                "true_endpoint_effect_rms_rad": 0.010403240099549294,
+                "true_pull_effect_rms_rad": 0.01812930963933468,
+                "predicted_endpoint_effect_rms_rad": 0.008917918428778648,
+                "endpoint_effect_rmse_rad": 0.0031205695122480392,
+                "pull_effect_rmse_rad": 0.014114007353782654
+              }
+            }
+          }
+        }
+      }
+    },
+    "kitchen_short_feedback": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_short_feedback/metrics.json",
+        "sha256": "a778e60a287eca5c099262e351aaf6d377bb6d0d021afd3e6934168556cb5c25"
+      },
+      "run": {
+        "source_checkpoint": "MTS3/outputs/joint_kalman/kitchen_joint_belief/model.ckpt",
+        "training_data": "MTS3/outputs/joint_kalman/kitchen_joint_belief/trajectories.npz",
+        "heldout_queries": "MTS3/outputs/joint_kalman/kitchen_heldout_action/queries.npz",
+        "training_histories": 512,
+        "training_profile_count": 32,
+        "epochs": 32,
+        "batch_profiles": 4,
+        "seed": 55,
+        "query_history_steps": [
+          11,
+          18,
+          48
+        ],
+        "query_nll_weights": [
+          0.35,
+          1.0,
+          0.65
+        ],
+        "speed_pair_weight": 1.0,
+        "damping_pair_weight": 2.0,
+        "pair_normalization_rad2": 0.00010019708861364052,
+        "initial_learning_rate": 0.001
+      },
+      "heldout": {
+        "low_information": {
+          "history_observations": 11,
+          "median_context_std": 0.001733949757181108,
+          "predictive_metrics_rad": {
+            "pull_including_pause": {
+              "rmse": 0.018564002588391304,
+              "nll": -2.620176315307617,
+              "rms_predictive_std": 0.01618221215903759,
+              "coverage_95": 0.9135485291481018
+            },
+            "endpoint": {
+              "rmse": 0.00719160633161664,
+              "nll": -2.618579864501953,
+              "rms_predictive_std": 0.028225626796483994,
+              "coverage_95": 1.0
+            },
+            "pause": {
+              "rmse": 0.018960246816277504,
+              "nll": -2.4666221141815186,
+              "rms_predictive_std": 0.016362670809030533,
+              "coverage_95": 0.87548828125
+            },
+            "early_resume": {
+              "rmse": 0.030099978670477867,
+              "nll": -1.2825103998184204,
+              "rms_predictive_std": 0.016496405005455017,
+              "coverage_95": 0.6796875
+            }
+          },
+          "matched_effects": {
+            "speed_only_endpoint_shift_rms_rad": 6.607452178286621e-06,
+            "speed_only_reference_endpoint_shift_rms_rad": 6.220587692951085e-06,
+            "speed_only_pull_shift_rms_rad": 4.123150119994534e-06,
+            "damping_changes_from_reference": {
+              "0.95": {
+                "true_endpoint_effect_rms_rad": 0.005220192950218916,
+                "true_pull_effect_rms_rad": 0.008617761544883251,
+                "predicted_endpoint_effect_rms_rad": 1.0280045898980461e-06,
+                "endpoint_effect_rmse_rad": 0.005220586899667978,
+                "pull_effect_rmse_rad": 0.008617987856268883
+              },
+              "3.3": {
+                "true_endpoint_effect_rms_rad": 0.005090696271508932,
+                "true_pull_effect_rms_rad": 0.008731593377888203,
+                "predicted_endpoint_effect_rms_rad": 1.398845199673815e-07,
+                "endpoint_effect_rmse_rad": 0.005090706050395966,
+                "pull_effect_rmse_rad": 0.008731603622436523
+              },
+              "4.56": {
+                "true_endpoint_effect_rms_rad": 0.010403240099549294,
+                "true_pull_effect_rms_rad": 0.01812930963933468,
+                "predicted_endpoint_effect_rms_rad": 2.264167591192745e-07,
+                "endpoint_effect_rmse_rad": 0.010403207503259182,
+                "pull_effect_rmse_rad": 0.018129289150238037
+              }
+            }
+          }
+        },
+        "short_contact": {
+          "history_observations": 18,
+          "median_context_std": 0.001418494968675077,
+          "predictive_metrics_rad": {
+            "pull_including_pause": {
+              "rmse": 0.017932260408997536,
+              "nll": -2.6046969890594482,
+              "rms_predictive_std": 0.014582718722522259,
+              "coverage_95": 0.8996710777282715
+            },
+            "endpoint": {
+              "rmse": 0.005659205373376608,
+              "nll": -2.71420955657959,
+              "rms_predictive_std": 0.025865066796541214,
+              "coverage_95": 1.0
+            },
+            "pause": {
+              "rmse": 0.018160216510295868,
+              "nll": -2.464153528213501,
+              "rms_predictive_std": 0.014797019772231579,
+              "coverage_95": 0.848388671875
+            },
+            "early_resume": {
+              "rmse": 0.03150177747011185,
+              "nll": -0.7842614054679871,
+              "rms_predictive_std": 0.014899243600666523,
+              "coverage_95": 0.64453125
+            }
+          },
+          "matched_effects": {
+            "speed_only_endpoint_shift_rms_rad": 0.004452275577932596,
+            "speed_only_reference_endpoint_shift_rms_rad": 0.004523137584328651,
+            "speed_only_pull_shift_rms_rad": 0.0027668895199894905,
+            "damping_changes_from_reference": {
+              "0.95": {
+                "true_endpoint_effect_rms_rad": 0.005220192950218916,
+                "true_pull_effect_rms_rad": 0.008617761544883251,
+                "predicted_endpoint_effect_rms_rad": 0.003746624803170562,
+                "endpoint_effect_rmse_rad": 0.0028143897652626038,
+                "pull_effect_rmse_rad": 0.0067244335077703
+              },
+              "3.3": {
+                "true_endpoint_effect_rms_rad": 0.005090696271508932,
+                "true_pull_effect_rms_rad": 0.008731593377888203,
+                "predicted_endpoint_effect_rms_rad": 0.0034488483797758818,
+                "endpoint_effect_rmse_rad": 0.0025367289781570435,
+                "pull_effect_rmse_rad": 0.006991713307797909
+              },
+              "4.56": {
+                "true_endpoint_effect_rms_rad": 0.010403240099549294,
+                "true_pull_effect_rms_rad": 0.01812930963933468,
+                "predicted_endpoint_effect_rms_rad": 0.006378845777362585,
+                "endpoint_effect_rmse_rad": 0.004876317456364632,
+                "pull_effect_rmse_rad": 0.01467544212937355
+              }
+            }
+          }
+        }
+      }
+    },
+    "kitchen_transition": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_transition/metrics.json",
+        "sha256": "563457e8a2ac21d411831b5ed8d431c283dd111685855857df1b49428b9388a0"
+      },
+      "run": {
+        "source_checkpoint": "MTS3/outputs/joint_kalman/kitchen_short_feedback/model.ckpt",
+        "base_trajectories": "MTS3/outputs/joint_kalman/kitchen_joint_belief/trajectories.npz",
+        "epochs": 28,
+        "seed": 76,
+        "batch_profiles": 4,
+        "learning_rate": 0.0006,
+        "matched_training_histories": 512,
+        "single_hold_positions_after_pull_steps": [
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24
+        ],
+        "single_hold_steps": 8,
+        "heldout_two_hold_schedules": [
+          [
+            [
+              8,
+              6
+            ],
+            [
+              20,
+              8
+            ]
+          ],
+          [
+            [
+              12,
+              8
+            ],
+            [
+              24,
+              6
+            ]
+          ]
+        ],
+        "test_damping_nm_s_per_rad": [
+          0.95,
+          2.1,
+          3.3,
+          4.56
+        ],
+        "reference_damping_nm_s_per_rad": 2.1
+      },
+      "physical": {
+        "training_single_hold": {
+          "physical_queries": 512,
+          "with_finger_contact": 512,
+          "open_at_endpoint": 512,
+          "with_contact_in_every_hold_sample": 512
+        },
+        "test_double_hold": {
+          "physical_queries": 256,
+          "with_finger_contact": 256,
+          "open_at_endpoint": 256,
+          "with_contact_in_every_hold_sample": 256
+        }
+      },
+      "heldout_double_hold": {
+        "before_transition_training": {
+          "low_information": {
+            "history_observations": 11,
+            "median_context_std": 0.001733949757181108,
+            "predictive_metrics_rad": {
+              "pull_including_pause": {
+                "rmse": 0.01860732212662697,
+                "nll": -2.6115784645080566,
+                "rms_predictive_std": 0.01606917567551136,
+                "coverage_95": 0.8972389698028564
+              },
+              "endpoint": {
+                "rmse": 0.007184961810708046,
+                "nll": -2.6220998764038086,
+                "rms_predictive_std": 0.028136050328612328,
+                "coverage_95": 1.0
+              },
+              "pause": {
+                "rmse": 0.019162826240062714,
+                "nll": -2.546778917312622,
+                "rms_predictive_std": 0.016687123104929924,
+                "coverage_95": 0.9075055718421936
+              },
+              "early_resume": {
+                "rmse": 0.02610897459089756,
+                "nll": -1.810750961303711,
+                "rms_predictive_std": 0.016655076295137405,
+                "coverage_95": 0.7311198115348816
+              }
+            },
+            "matched_effects": {
+              "speed_only_endpoint_shift_rms_rad": 6.579693945241161e-06,
+              "speed_only_reference_endpoint_shift_rms_rad": 6.212988864717772e-06,
+              "speed_only_pull_shift_rms_rad": 4.059236289322143e-06,
+              "damping_changes_from_reference": {
+                "0.95": {
+                  "true_endpoint_effect_rms_rad": 0.004410659894347191,
+                  "true_pull_effect_rms_rad": 0.006779514253139496,
+                  "predicted_endpoint_effect_rms_rad": 9.738766948430566e-07,
+                  "endpoint_effect_rmse_rad": 0.00441100774332881,
+                  "pull_effect_rmse_rad": 0.006779741961508989
+                },
+                "3.3": {
+                  "true_endpoint_effect_rms_rad": 0.004537559580057859,
+                  "true_pull_effect_rms_rad": 0.007216211874037981,
+                  "predicted_endpoint_effect_rms_rad": 1.4929074154679256e-07,
+                  "endpoint_effect_rmse_rad": 0.00453757680952549,
+                  "pull_effect_rmse_rad": 0.007216219324618578
+                },
+                "4.56": {
+                  "true_endpoint_effect_rms_rad": 0.00898252334445715,
+                  "true_pull_effect_rms_rad": 0.01500034611672163,
+                  "predicted_endpoint_effect_rms_rad": 2.086162567138672e-07,
+                  "endpoint_effect_rmse_rad": 0.008982500992715359,
+                  "pull_effect_rmse_rad": 0.015000328421592712
+                }
+              }
+            }
+          },
+          "short_contact": {
+            "history_observations": 18,
+            "median_context_std": 0.001418494968675077,
+            "predictive_metrics_rad": {
+              "pull_including_pause": {
+                "rmse": 0.01819024793803692,
+                "nll": -2.581688165664673,
+                "rms_predictive_std": 0.014506534673273563,
+                "coverage_95": 0.8715376257896423
+              },
+              "endpoint": {
+                "rmse": 0.006443055812269449,
+                "nll": -2.7090277671813965,
+                "rms_predictive_std": 0.025797581300139427,
+                "coverage_95": 1.0
+              },
+              "pause": {
+                "rmse": 0.017461201176047325,
+                "nll": -2.6199347972869873,
+                "rms_predictive_std": 0.015044232830405235,
+                "coverage_95": 0.8988560438156128
+              },
+              "early_resume": {
+                "rmse": 0.027391061186790466,
+                "nll": -1.4588679075241089,
+                "rms_predictive_std": 0.01502150110900402,
+                "coverage_95": 0.64697265625
+              }
+            },
+            "matched_effects": {
+              "speed_only_endpoint_shift_rms_rad": 0.004425222519785166,
+              "speed_only_reference_endpoint_shift_rms_rad": 0.0044956328347325325,
+              "speed_only_pull_shift_rms_rad": 0.002726541366428137,
+              "damping_changes_from_reference": {
+                "0.95": {
+                  "true_endpoint_effect_rms_rad": 0.004410659894347191,
+                  "true_pull_effect_rms_rad": 0.006779514253139496,
+                  "predicted_endpoint_effect_rms_rad": 0.0037235317286103964,
+                  "endpoint_effect_rmse_rad": 0.001973129343241453,
+                  "pull_effect_rmse_rad": 0.00491520157083869
+                },
+                "3.3": {
+                  "true_endpoint_effect_rms_rad": 0.004537559580057859,
+                  "true_pull_effect_rms_rad": 0.007216211874037981,
+                  "predicted_endpoint_effect_rms_rad": 0.003427573014050722,
+                  "endpoint_effect_rmse_rad": 0.0022626137360930443,
+                  "pull_effect_rmse_rad": 0.005483513697981834
+                },
+                "4.56": {
+                  "true_endpoint_effect_rms_rad": 0.00898252334445715,
+                  "true_pull_effect_rms_rad": 0.01500034611672163,
+                  "predicted_endpoint_effect_rms_rad": 0.0063395071774721146,
+                  "endpoint_effect_rmse_rad": 0.003918180707842112,
+                  "pull_effect_rmse_rad": 0.011555645614862442
+                }
+              }
+            }
+          }
+        },
+        "after_transition_training": {
+          "low_information": {
+            "history_observations": 11,
+            "median_context_std": 0.001733949757181108,
+            "predictive_metrics_rad": {
+              "pull_including_pause": {
+                "rmse": 0.01210061926394701,
+                "nll": -2.9983391761779785,
+                "rms_predictive_std": 0.0168972946703434,
+                "coverage_95": 0.994140625
+              },
+              "endpoint": {
+                "rmse": 0.00789654441177845,
+                "nll": -2.6366567611694336,
+                "rms_predictive_std": 0.027521273121237755,
+                "coverage_95": 1.0
+              },
+              "pause": {
+                "rmse": 0.014149409718811512,
+                "nll": -2.8379549980163574,
+                "rms_predictive_std": 0.017450083047151566,
+                "coverage_95": 0.9815848469734192
+              },
+              "early_resume": {
+                "rmse": 0.008878285996615887,
+                "nll": -3.0081193447113037,
+                "rms_predictive_std": 0.017418621107935905,
+                "coverage_95": 1.0
+              }
+            },
+            "matched_effects": {
+              "speed_only_endpoint_shift_rms_rad": 5.5717805480526295e-06,
+              "speed_only_reference_endpoint_shift_rms_rad": 5.234858690528199e-06,
+              "speed_only_pull_shift_rms_rad": 3.872286470141262e-06,
+              "damping_changes_from_reference": {
+                "0.95": {
+                  "true_endpoint_effect_rms_rad": 0.004410659894347191,
+                  "true_pull_effect_rms_rad": 0.006779514253139496,
+                  "predicted_endpoint_effect_rms_rad": 8.970758926807321e-07,
+                  "endpoint_effect_rmse_rad": 0.004411012399941683,
+                  "pull_effect_rmse_rad": 0.006779766175895929
+                },
+                "3.3": {
+                  "true_endpoint_effect_rms_rad": 0.004537559580057859,
+                  "true_pull_effect_rms_rad": 0.007216211874037981,
+                  "predicted_endpoint_effect_rms_rad": 1.3493576034306898e-07,
+                  "endpoint_effect_rmse_rad": 0.004537567961961031,
+                  "pull_effect_rmse_rad": 0.007216220255941153
+                },
+                "4.56": {
+                  "true_endpoint_effect_rms_rad": 0.00898252334445715,
+                  "true_pull_effect_rms_rad": 0.01500034611672163,
+                  "predicted_endpoint_effect_rms_rad": 1.73536164993493e-07,
+                  "endpoint_effect_rmse_rad": 0.008982486091554165,
+                  "pull_effect_rmse_rad": 0.015000319108366966
+                }
+              }
+            }
+          },
+          "short_contact": {
+            "history_observations": 18,
+            "median_context_std": 0.001310938037931919,
+            "predictive_metrics_rad": {
+              "pull_including_pause": {
+                "rmse": 0.010189619846642017,
+                "nll": -3.136932134628296,
+                "rms_predictive_std": 0.014573682099580765,
+                "coverage_95": 0.9944957494735718
+              },
+              "endpoint": {
+                "rmse": 0.00573230255395174,
+                "nll": -2.761443614959717,
+                "rms_predictive_std": 0.024608111009001732,
+                "coverage_95": 1.0
+              },
+              "pause": {
+                "rmse": 0.011869002133607864,
+                "nll": -2.9977455139160156,
+                "rms_predictive_std": 0.01503917295485735,
+                "coverage_95": 0.9845145344734192
+              },
+              "early_resume": {
+                "rmse": 0.007803693413734436,
+                "nll": -3.1483097076416016,
+                "rms_predictive_std": 0.015020104125142097,
+                "coverage_95": 1.0
+              }
+            },
+            "matched_effects": {
+              "speed_only_endpoint_shift_rms_rad": 0.0037979648914188147,
+              "speed_only_reference_endpoint_shift_rms_rad": 0.0038637176621705294,
+              "speed_only_pull_shift_rms_rad": 0.002639779122546315,
+              "damping_changes_from_reference": {
+                "0.95": {
+                  "true_endpoint_effect_rms_rad": 0.004410659894347191,
+                  "true_pull_effect_rms_rad": 0.006779514253139496,
+                  "predicted_endpoint_effect_rms_rad": 0.0036587570793926716,
+                  "endpoint_effect_rmse_rad": 0.0019371031085029244,
+                  "pull_effect_rmse_rad": 0.0047118645161390305
+                },
+                "3.3": {
+                  "true_endpoint_effect_rms_rad": 0.004537559580057859,
+                  "true_pull_effect_rms_rad": 0.007216211874037981,
+                  "predicted_endpoint_effect_rms_rad": 0.0033534516114741564,
+                  "endpoint_effect_rmse_rad": 0.0022632621694356203,
+                  "pull_effect_rmse_rad": 0.005315451417118311
+                },
+                "4.56": {
+                  "true_endpoint_effect_rms_rad": 0.00898252334445715,
+                  "true_pull_effect_rms_rad": 0.01500034611672163,
+                  "predicted_endpoint_effect_rms_rad": 0.006158000789582729,
+                  "endpoint_effect_rmse_rad": 0.003915789537131786,
+                  "pull_effect_rmse_rad": 0.011207889765501022
+                }
+              }
+            }
+          }
+        }
+      },
+      "prior_single_hold_regression": {
+        "low_information": {
+          "history_observations": 11,
+          "median_context_std": 0.001733949757181108,
+          "predictive_metrics_rad": {
+            "pull_including_pause": {
+              "rmse": 0.013798361644148827,
+              "nll": -2.956293821334839,
+              "rms_predictive_std": 0.017096394672989845,
+              "coverage_95": 0.9906455874443054
+            },
+            "endpoint": {
+              "rmse": 0.008032800629734993,
+              "nll": -2.629946708679199,
+              "rms_predictive_std": 0.027625834569334984,
+              "coverage_95": 1.0
+            },
+            "pause": {
+              "rmse": 0.011705214157700539,
+              "nll": -2.938779354095459,
+              "rms_predictive_std": 0.017070334404706955,
+              "coverage_95": 1.0
+            },
+            "early_resume": {
+              "rmse": 0.008182492107152939,
+              "nll": -3.0235488414764404,
+              "rms_predictive_std": 0.017252258956432343,
+              "coverage_95": 1.0
+            }
+          },
+          "matched_effects": {
+            "speed_only_endpoint_shift_rms_rad": 5.606118975265417e-06,
+            "speed_only_reference_endpoint_shift_rms_rad": 5.263348612061236e-06,
+            "speed_only_pull_shift_rms_rad": 3.952852239308413e-06,
+            "damping_changes_from_reference": {
+              "0.95": {
+                "true_endpoint_effect_rms_rad": 0.005220192950218916,
+                "true_pull_effect_rms_rad": 0.008617761544883251,
+                "predicted_endpoint_effect_rms_rad": 9.079778919840464e-07,
+                "endpoint_effect_rmse_rad": 0.005220554303377867,
+                "pull_effect_rmse_rad": 0.008618011139333248
+              },
+              "3.3": {
+                "true_endpoint_effect_rms_rad": 0.005090696271508932,
+                "true_pull_effect_rms_rad": 0.008731593377888203,
+                "predicted_endpoint_effect_rms_rad": 1.4282979066138068e-07,
+                "endpoint_effect_rmse_rad": 0.00509071908891201,
+                "pull_effect_rmse_rad": 0.008731604553759098
+              },
+              "4.56": {
+                "true_endpoint_effect_rms_rad": 0.010403240099549294,
+                "true_pull_effect_rms_rad": 0.01812930963933468,
+                "predicted_endpoint_effect_rms_rad": 1.9364344439054548e-07,
+                "endpoint_effect_rmse_rad": 0.010403196327388287,
+                "pull_effect_rmse_rad": 0.01812928356230259
+              }
+            }
+          }
+        },
+        "short_contact": {
+          "history_observations": 18,
+          "median_context_std": 0.001310938037931919,
+          "predictive_metrics_rad": {
+            "pull_including_pause": {
+              "rmse": 0.01217699982225895,
+              "nll": -3.0710060596466064,
+              "rms_predictive_std": 0.01470157690346241,
+              "coverage_95": 0.9797492027282715
+            },
+            "endpoint": {
+              "rmse": 0.005733503494411707,
+              "nll": -2.7579691410064697,
+              "rms_predictive_std": 0.024679061025381088,
+              "coverage_95": 1.0
+            },
+            "pause": {
+              "rmse": 0.009680106304585934,
+              "nll": -3.0987629890441895,
+              "rms_predictive_std": 0.014773874543607235,
+              "coverage_95": 0.999755859375
+            },
+            "early_resume": {
+              "rmse": 0.007538504898548126,
+              "nll": -3.152405023574829,
+              "rms_predictive_std": 0.014901944436132908,
+              "coverage_95": 0.9996744990348816
+            }
+          },
+          "matched_effects": {
+            "speed_only_endpoint_shift_rms_rad": 0.0038259339053183794,
+            "speed_only_reference_endpoint_shift_rms_rad": 0.003892181208357215,
+            "speed_only_pull_shift_rms_rad": 0.0026936812791973352,
+            "damping_changes_from_reference": {
+              "0.95": {
+                "true_endpoint_effect_rms_rad": 0.005220192950218916,
+                "true_pull_effect_rms_rad": 0.008617761544883251,
+                "predicted_endpoint_effect_rms_rad": 0.003686082549393177,
+                "endpoint_effect_rmse_rad": 0.0028144430834800005,
+                "pull_effect_rmse_rad": 0.006509003229439259
+              },
+              "3.3": {
+                "true_endpoint_effect_rms_rad": 0.005090696271508932,
+                "true_pull_effect_rms_rad": 0.008731593377888203,
+                "predicted_endpoint_effect_rms_rad": 0.0033786084968596697,
+                "endpoint_effect_rmse_rad": 0.0025776182301342487,
+                "pull_effect_rmse_rad": 0.006813552230596542
+              },
+              "4.56": {
+                "true_endpoint_effect_rms_rad": 0.010403240099549294,
+                "true_pull_effect_rms_rad": 0.01812930963933468,
+                "predicted_endpoint_effect_rms_rad": 0.006204123608767986,
+                "endpoint_effect_rmse_rad": 0.004958536010235548,
+                "pull_effect_rmse_rad": 0.014310781843960285
+              }
+            }
+          }
+        }
+      }
+    },
+    "kitchen_formal": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_formal/metrics.json",
+        "sha256": "f43529027000818ce5163e49b3173d207256c1ee71bff6e8e1b083173b33ecd8"
+      },
+      "data": {
+        "train": {
+          "data_seed": 10101,
+          "command_profiles": 24,
+          "damping_nm_s_per_rad": [
+            0.68,
+            1.04,
+            1.4,
+            1.76,
+            2.12,
+            2.48,
+            2.66,
+            2.84,
+            3.2,
+            3.56,
+            3.92,
+            4.28,
+            4.64,
+            4.82
+          ],
+          "history_physics": {
+            "histories": 672,
+            "histories_open_with_finger_contact": 672,
+            "unique_queries": 672,
+            "queries_open_with_finger_contact": 672,
+            "nominal_histories_in_contact_before_pull": 0,
+            "nominal_max_precontact_angle_excursion_rad": 0.0,
+            "first_sample_hidden_speed_angle_effect_rms_rad": 0.009798343125513502,
+            "first_pull_step_hidden_speed_angle_effect_rms_rad": 0.006996222845710635
+          },
+          "hold_query_physics": {
+            "physical_queries": 672,
+            "with_finger_contact": 672,
+            "open_at_endpoint": 672,
+            "with_contact_in_every_hold_sample": 672
+          }
+        },
+        "validation": {
+          "data_seed": 20202,
+          "command_profiles": 24,
+          "damping_nm_s_per_rad": [
+            1.22,
+            1.94,
+            3.38,
+            4.1
+          ],
+          "history_physics": {
+            "histories": 192,
+            "histories_open_with_finger_contact": 192,
+            "unique_queries": 192,
+            "queries_open_with_finger_contact": 192,
+            "nominal_histories_in_contact_before_pull": 0,
+            "nominal_max_precontact_angle_excursion_rad": 0.0,
+            "first_sample_hidden_speed_angle_effect_rms_rad": 0.010260476017605467,
+            "first_pull_step_hidden_speed_angle_effect_rms_rad": 0.0071172280125327
+          },
+          "hold_query_physics": {
+            "physical_queries": 192,
+            "with_finger_contact": 192,
+            "open_at_endpoint": 192,
+            "with_contact_in_every_hold_sample": 192
+          }
+        },
+        "test": {
+          "data_seed": 30303,
+          "command_profiles": 24,
+          "damping_nm_s_per_rad": [
+            0.86,
+            1.58,
+            2.3,
+            3.02,
+            3.74,
+            4.46
+          ],
+          "history_physics": {
+            "histories": 288,
+            "histories_open_with_finger_contact": 288,
+            "unique_queries": 288,
+            "queries_open_with_finger_contact": 288,
+            "nominal_histories_in_contact_before_pull": 0,
+            "nominal_max_precontact_angle_excursion_rad": 0.0,
+            "first_sample_hidden_speed_angle_effect_rms_rad": 0.009872926065804193,
+            "first_pull_step_hidden_speed_angle_effect_rms_rad": 0.006979129460209771
+          },
+          "hold_query_physics": {
+            "physical_queries": 288,
+            "with_finger_contact": 288,
+            "open_at_endpoint": 288,
+            "with_contact_in_every_hold_sample": 288
+          }
+        }
+      },
+      "reference_damping_nm_s_per_rad": 2.3,
+      "comparison_damping_nm_s_per_rad": 3.02,
+      "aggregate": {
+        "before_observation_state_rmse_rad": {
+          "mean": 0.0032632154567788043,
+          "sample_std": 9.490878403055509e-05
+        },
+        "after_observation_state_rmse_rad": {
+          "mean": 0.0017523114026213686,
+          "sample_std": 1.5082583951778705e-05
+        },
+        "before_contact_endpoint_rmse_rad": {
+          "mean": 0.0062895856487254305,
+          "sample_std": 0.0004514647406729218
+        },
+        "short_contact_endpoint_rmse_rad": {
+          "mean": 0.0049897908853987856,
+          "sample_std": 0.000314542107354385
+        },
+        "early_resume_rmse_rad": {
+          "mean": 0.008061831972251335,
+          "sample_std": 0.0007673913353055733
+        },
+        "early_resume_95_coverage": {
+          "mean": 0.9982638955116272,
+          "sample_std": 0.0025100247869381575
+        },
+        "early_resume_predictive_std_rad": {
+          "mean": 0.013836815642813841,
+          "sample_std": 0.0014500534203034754
+        },
+        "speed_only_endpoint_shift_rad": {
+          "mean": 0.0037506471077601113,
+          "sample_std": 0.0004488967496691785
+        },
+        "true_damping_endpoint_effect_rad": {
+          "mean": 0.002928290283307433,
+          "sample_std": 0.0
+        },
+        "predicted_damping_endpoint_effect_rad": {
+          "mean": 0.00210457481443882,
+          "sample_std": 0.0005228548748824242
+        },
+        "before_contact_damping_contrast_rmse_rad": {
+          "mean": 0.002928288575882713,
+          "sample_std": 2.7581670079251224e-09
+        },
+        "short_contact_damping_contrast_rmse_rad": {
+          "mean": 0.0017387234838679433,
+          "sample_std": 5.8173944242873866e-05
+        }
+      }
+    },
+    "kitchen_action_choice": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_action_choice/metrics.json",
+        "sha256": "163dc66ca37aee820db9abb592419180c9edb7ed4f1c6165f25f5037bf148e16"
+      },
+      "design": {
+        "opening_goal_rad": 0.896,
+        "candidate_target_offsets_rad": [
+          -0.014,
+          0.0,
+          0.014
+        ],
+        "double_hold_schedules": [
+          [
+            [
+              9,
+              5
+            ],
+            [
+              19,
+              7
+            ]
+          ],
+          [
+            [
+              13,
+              7
+            ],
+            [
+              22,
+              5
+            ]
+          ]
+        ],
+        "candidate_command_seeds": {
+          "validation": 41401,
+          "test": 51501
+        },
+        "formal_experiment": "MTS3/outputs/joint_kalman/kitchen_formal",
+        "validation_profiles": 24,
+        "validation_profiles_where_optimal_action_changes_with_damping": 22,
+        "validation_oracle_squared_goal_error_rad2": 2.0967694026994052e-05,
+        "cost": "expected squared error of endpoint opening relative to the validation-defined goal"
+      },
+      "physical_test": {
+        "candidate_rollouts": 432,
+        "with_finger_contact": 432,
+        "open_at_endpoint": 432
+      },
+      "test_damping_nm_s_per_rad": [
+        0.86,
+        1.58,
+        2.3,
+        3.02,
+        3.74,
+        4.46
+      ],
+      "test_command_profiles": 24,
+      "aggregate": {
+        "low_information": {
+          "oracle_choice_accuracy": {
+            "mean": 0.6782407407407408,
+            "sample_std": 0.016037507477489613
+          },
+          "pairwise_order_accuracy": {
+            "mean": 0.83179012345679,
+            "sample_std": 0.01069167165165972
+          },
+          "choice_accuracy_on_damping_sensitive_profiles": {
+            "mean": 0.6642512077294686,
+            "sample_std": 0.016734790411293513
+          },
+          "selected_absolute_goal_error_rad": {
+            "mean": 0.005634211665089862,
+            "sample_std": 0.00027640815447113316
+          },
+          "selected_squared_goal_error_rad2": {
+            "mean": 4.7071007307485106e-05,
+            "sample_std": 4.467735410232545e-06
+          },
+          "squared_cost_regret_rad2": {
+            "mean": 2.8508221029872806e-05,
+            "sample_std": 4.467735410232543e-06
+          },
+          "speed_only_choice_flip_rate": {
+            "mean": 0.0,
+            "sample_std": 0.0
+          },
+          "mean_candidate_variance_spread_rad2": {
+            "mean": 2.4829300855344627e-05,
+            "sample_std": 8.725350359038451e-06
+          },
+          "mean_candidate_mean_cost_spread_rad2": {
+            "mean": 0.00046038027115476626,
+            "sample_std": 3.6703061825714854e-05
+          }
+        },
+        "short_contact": {
+          "oracle_choice_accuracy": {
+            "mean": 0.7210648148148148,
+            "sample_std": 0.046238389711662456
+          },
+          "pairwise_order_accuracy": {
+            "mean": 0.8402777777777777,
+            "sample_std": 0.01977778644749429
+          },
+          "choice_accuracy_on_damping_sensitive_profiles": {
+            "mean": 0.7089371980676328,
+            "sample_std": 0.04824875448173472
+          },
+          "selected_absolute_goal_error_rad": {
+            "mean": 0.005442415632354681,
+            "sample_std": 0.00046920009017211063
+          },
+          "selected_squared_goal_error_rad2": {
+            "mean": 4.496155398947471e-05,
+            "sample_std": 8.341303476144668e-06
+          },
+          "squared_cost_regret_rad2": {
+            "mean": 2.639876771186241e-05,
+            "sample_std": 8.341303476144678e-06
+          },
+          "speed_only_choice_flip_rate": {
+            "mean": 0.25,
+            "sample_std": 0.031823442326082224
+          },
+          "mean_candidate_variance_spread_rad2": {
+            "mean": 1.693641146024068e-05,
+            "sample_std": 4.510257410654879e-06
+          },
+          "mean_candidate_mean_cost_spread_rad2": {
+            "mean": 0.0004758584836963564,
+            "sample_std": 3.5546672411705006e-05
+          }
+        }
+      },
+      "paired_profile_summary": {
+        "profile_bootstrap_repeats": 10000,
+        "choice_accuracy_lift_profile_bootstrap_95": [
+          -0.01851851851851852,
+          0.10069444444444443
+        ],
+        "absolute_goal_error_reduction_profile_bootstrap_95_rad": [
+          -0.000449780258629323,
+          0.0007860059891365229
+        ],
+        "short_contact_choice_accuracy_by_initial_speed": [
+          0.7893518518518519,
+          0.6527777777777778
+        ]
+      }
+    },
+    "kitchen_contact_probe": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_contact_probe/metrics.json",
+        "sha256": "3e15656001cebf4e804e7f10d29903e50d1603e9f0771d2666766c6c0a31afe4"
+      },
+      "design": {
+        "unobserved_preparation_steps": 12,
+        "observation_updates": 6,
+        "step_seconds": 0.04,
+        "weaker_probe": "slow_then_fast",
+        "stronger_probe": "uniform",
+        "templates_relative_opening_increment": {
+          "uniform": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "fast_then_slow": [
+            1.8,
+            1.5,
+            1.2,
+            0.75,
+            0.45,
+            0.3
+          ],
+          "slow_then_fast": [
+            0.3,
+            0.45,
+            0.75,
+            1.2,
+            1.5,
+            1.8
+          ],
+          "mid_acceleration": [
+            0.6,
+            0.9,
+            1.5,
+            1.5,
+            0.9,
+            0.6
+          ],
+          "two_pulses": [
+            1.5,
+            1.3,
+            0.4,
+            0.4,
+            1.1,
+            1.3
+          ]
+        },
+        "validation_damping_nm_s_per_rad": [
+          1.22,
+          1.94,
+          3.38,
+          4.1
+        ],
+        "validation_screening": {
+          "uniform": {
+            "histories": 192,
+            "histories_with_contact_in_feedback": 192,
+            "histories_with_contact_in_all_six_samples": 192,
+            "speed_only_response_rms_rad": 0.00873471996738976,
+            "damping_sensitivity_rms": 0.0020872534579338144,
+            "damping_sensitivity_orthogonal_to_speed_rms": 0.001165674276930544,
+            "orthogonal_sensitivity_to_observation_noise_ratio_per_damping_unit": 0.582837138465272
+          },
+          "fast_then_slow": {
+            "histories": 192,
+            "histories_with_contact_in_feedback": 192,
+            "histories_with_contact_in_all_six_samples": 192,
+            "speed_only_response_rms_rad": 0.00910224232552944,
+            "damping_sensitivity_rms": 0.0021670522471011985,
+            "damping_sensitivity_orthogonal_to_speed_rms": 0.0011040627489054431,
+            "orthogonal_sensitivity_to_observation_noise_ratio_per_damping_unit": 0.5520313744527215
+          },
+          "slow_then_fast": {
+            "histories": 192,
+            "histories_with_contact_in_feedback": 192,
+            "histories_with_contact_in_all_six_samples": 192,
+            "speed_only_response_rms_rad": 0.00881082305625317,
+            "damping_sensitivity_rms": 0.001489519835205766,
+            "damping_sensitivity_orthogonal_to_speed_rms": 0.0008838126008612684,
+            "orthogonal_sensitivity_to_observation_noise_ratio_per_damping_unit": 0.44190630043063417
+          },
+          "mid_acceleration": {
+            "histories": 192,
+            "histories_with_contact_in_feedback": 192,
+            "histories_with_contact_in_all_six_samples": 192,
+            "speed_only_response_rms_rad": 0.009004056301415386,
+            "damping_sensitivity_rms": 0.002082982055464252,
+            "damping_sensitivity_orthogonal_to_speed_rms": 0.0011494371644576336,
+            "orthogonal_sensitivity_to_observation_noise_ratio_per_damping_unit": 0.5747185822288168
+          },
+          "two_pulses": {
+            "histories": 192,
+            "histories_with_contact_in_feedback": 192,
+            "histories_with_contact_in_all_six_samples": 192,
+            "speed_only_response_rms_rad": 0.009005153737847401,
+            "damping_sensitivity_rms": 0.0017972036788568915,
+            "damping_sensitivity_orthogonal_to_speed_rms": 0.0009153116949564401,
+            "orthogonal_sensitivity_to_observation_noise_ratio_per_damping_unit": 0.45765584747822
+          }
+        }
+      },
+      "test_physical_signals": {
+        "slow_then_fast": {
+          "histories": 288,
+          "histories_with_contact_in_feedback": 288,
+          "histories_with_contact_in_all_six_samples": 288,
+          "speed_only_response_rms_rad": 0.008508540090185195,
+          "damping_sensitivity_rms": 0.0015207082566806673,
+          "damping_sensitivity_orthogonal_to_speed_rms": 0.0009414454041557196,
+          "orthogonal_sensitivity_to_observation_noise_ratio_per_damping_unit": 0.47072270207785977
+        },
+        "uniform": {
+          "histories": 288,
+          "histories_with_contact_in_feedback": 288,
+          "histories_with_contact_in_all_six_samples": 288,
+          "speed_only_response_rms_rad": 0.008634903428628528,
+          "damping_sensitivity_rms": 0.0021658204806778167,
+          "damping_sensitivity_orthogonal_to_speed_rms": 0.0012166697400384943,
+          "orthogonal_sensitivity_to_observation_noise_ratio_per_damping_unit": 0.6083348700192471
+        }
+      },
+      "aggregate": {
+        "slow_then_fast": {
+          "oracle_choice_accuracy": {
+            "mean": 0.5810185185185185,
+            "sample_std": 0.060970218477157
+          },
+          "pairwise_order_accuracy": {
+            "mean": 0.7901234567901234,
+            "sample_std": 0.03021106782477146
+          },
+          "choice_accuracy_on_damping_sensitive_profiles": {
+            "mean": 0.5797101449275363,
+            "sample_std": 0.052629851617152
+          },
+          "selected_absolute_goal_error_rad": {
+            "mean": 0.007009505054090408,
+            "sample_std": 0.0008132330973640021
+          },
+          "selected_squared_goal_error_rad2": {
+            "mean": 7.407492531255899e-05,
+            "sample_std": 1.6048718327483185e-05
+          },
+          "squared_cost_regret_rad2": {
+            "mean": 5.551213903494667e-05,
+            "sample_std": 1.6048718327483192e-05
+          },
+          "speed_only_choice_flip_rate": {
+            "mean": 0.12268518518518519,
+            "sample_std": 0.0582395630805978
+          },
+          "perturbed_history_absolute_goal_error_rad": {
+            "mean": 0.006400311919585113,
+            "sample_std": 0.0005233752523200642
+          },
+          "perturbed_history_oracle_choice_accuracy": {
+            "mean": 0.625,
+            "sample_std": 0.04224140646040435
+          }
+        },
+        "uniform": {
+          "oracle_choice_accuracy": {
+            "mean": 0.741898148148148,
+            "sample_std": 0.0418591234259841
+          },
+          "pairwise_order_accuracy": {
+            "mean": 0.8510802469135803,
+            "sample_std": 0.021414643651817774
+          },
+          "choice_accuracy_on_damping_sensitive_profiles": {
+            "mean": 0.7306763285024155,
+            "sample_std": 0.04367908531407032
+          },
+          "selected_absolute_goal_error_rad": {
+            "mean": 0.005245987373666641,
+            "sample_std": 0.0004200726606613948
+          },
+          "selected_squared_goal_error_rad2": {
+            "mean": 4.142454850234495e-05,
+            "sample_std": 6.946479733741224e-06
+          },
+          "squared_cost_regret_rad2": {
+            "mean": 2.2861762224732655e-05,
+            "sample_std": 6.9464797337412245e-06
+          },
+          "speed_only_choice_flip_rate": {
+            "mean": 0.22916666666666666,
+            "sample_std": 0.027777777777777762
+          },
+          "perturbed_history_absolute_goal_error_rad": {
+            "mean": 0.005674525363015183,
+            "sample_std": 0.0007211478763749859
+          },
+          "perturbed_history_oracle_choice_accuracy": {
+            "mean": 0.7037037037037036,
+            "sample_std": 0.06672933011759062
+          }
+        }
+      },
+      "paired_intervals": {
+        "perturbed_history_goal_error_reduction_profile_bootstrap_95_rad": [
+          -0.0002305356883480755,
+          0.0016842478650011081
+        ],
+        "speed_only_flip_rate_reduction_profile_bootstrap_95": [
+          -0.1898148148148148,
+          -0.018518518518518524
+        ]
+      }
+    },
+    "kitchen_six_observation": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_six_observation/metrics.json",
+        "sha256": "c2e46b4668d63093c62c320460afdf097d7648be60ef994e0c9a679dd50da5c1"
+      },
+      "protocol": {
+        "unobserved_preparation_steps": 12,
+        "feedback_updates": 6,
+        "probe_templates": [
+          "slow_then_fast",
+          "uniform"
+        ],
+        "goal_rad": 0.896,
+        "test_damping_nm_s_per_rad": [
+          0.86,
+          1.58,
+          2.3,
+          3.02,
+          3.74,
+          4.46
+        ],
+        "test_profiles": 24
+      },
+      "aggregate": {
+        "slow_then_fast": {
+          "before": {
+            "oracle_choice_accuracy": 0.5810185185185185,
+            "pairwise_order_accuracy": 0.7901234567901234,
+            "choice_accuracy_on_damping_sensitive_profiles": 0.5797101449275363,
+            "selected_absolute_goal_error_rad": 0.007009505054090408,
+            "selected_squared_goal_error_rad2": 7.407492531255899e-05,
+            "squared_cost_regret_rad2": 5.551213903494667e-05,
+            "speed_only_choice_flip_rate": 0.12268518518518519,
+            "perturbed_history_absolute_goal_error_rad": 0.006400311919585113,
+            "perturbed_history_oracle_choice_accuracy": 0.625,
+            "reference_speed_only_forecast_shift_rad": 0.003876898903399706,
+            "adjacent_damping_true_response_rms_rad": 0.0028117158613749694,
+            "adjacent_damping_contrast_rmse_rad": 0.0021764659456687744,
+            "all_damping_centered_contrast_rmse_rad": 0.0029378363966278305
+          },
+          "after": {
+            "oracle_choice_accuracy": 0.6747685185185185,
+            "pairwise_order_accuracy": 0.829861111111111,
+            "choice_accuracy_on_damping_sensitive_profiles": 0.6666666666666666,
+            "selected_absolute_goal_error_rad": 0.005702969106801757,
+            "selected_squared_goal_error_rad2": 5.002623349734145e-05,
+            "squared_cost_regret_rad2": 3.146344721972914e-05,
+            "speed_only_choice_flip_rate": 0.08796296296296297,
+            "perturbed_history_absolute_goal_error_rad": 0.0055174780394143,
+            "perturbed_history_oracle_choice_accuracy": 0.6805555555555557,
+            "reference_speed_only_forecast_shift_rad": 0.0020417911388600865,
+            "adjacent_damping_true_response_rms_rad": 0.0028117158613749694,
+            "adjacent_damping_contrast_rmse_rad": 0.002310397837525354,
+            "all_damping_centered_contrast_rmse_rad": 0.0032283730533349867
+          }
+        },
+        "uniform": {
+          "before": {
+            "oracle_choice_accuracy": 0.741898148148148,
+            "pairwise_order_accuracy": 0.8510802469135803,
+            "choice_accuracy_on_damping_sensitive_profiles": 0.7306763285024155,
+            "selected_absolute_goal_error_rad": 0.005245987373666641,
+            "selected_squared_goal_error_rad2": 4.142454850234495e-05,
+            "squared_cost_regret_rad2": 2.2861762224732655e-05,
+            "speed_only_choice_flip_rate": 0.22916666666666666,
+            "perturbed_history_absolute_goal_error_rad": 0.005674525363015183,
+            "perturbed_history_oracle_choice_accuracy": 0.7037037037037036,
+            "reference_speed_only_forecast_shift_rad": 0.0037505754735320807,
+            "adjacent_damping_true_response_rms_rad": 0.0028117158613749694,
+            "adjacent_damping_contrast_rmse_rad": 0.0017155452991663696,
+            "all_damping_centered_contrast_rmse_rad": 0.002279927887819243
+          },
+          "after": {
+            "oracle_choice_accuracy": 0.7604166666666666,
+            "pairwise_order_accuracy": 0.8560956790123457,
+            "choice_accuracy_on_damping_sensitive_profiles": 0.7512077294685989,
+            "selected_absolute_goal_error_rad": 0.005001198532350503,
+            "selected_squared_goal_error_rad2": 3.7610709425596224e-05,
+            "squared_cost_regret_rad2": 1.9047923147983917e-05,
+            "speed_only_choice_flip_rate": 0.11805555555555557,
+            "perturbed_history_absolute_goal_error_rad": 0.005114261509667734,
+            "perturbed_history_oracle_choice_accuracy": 0.7546296296296297,
+            "reference_speed_only_forecast_shift_rad": 0.0021284154693906507,
+            "adjacent_damping_true_response_rms_rad": 0.0028117158613749694,
+            "adjacent_damping_contrast_rmse_rad": 0.0018527667363899384,
+            "all_damping_centered_contrast_rmse_rad": 0.0025408218942477197
+          }
+        }
+      },
+      "paired_profile_intervals": {
+        "slow_then_fast": {
+          "perturbed_goal_mae_reduction_95_rad": [
+            0.00020821693539691062,
+            0.001668734921053995
+          ],
+          "speed_only_flip_rate_reduction_95": [
+            -0.04398148148148148,
+            0.10648148148148147
+          ]
+        },
+        "uniform": {
+          "perturbed_goal_mae_reduction_95_rad": [
+            0.000142430593976729,
+            0.0010325309464854623
+          ],
+          "speed_only_flip_rate_reduction_95": [
+            0.05324074074074075,
+            0.16435185185185183
+          ]
+        }
+      }
+    },
+    "kitchen_independent_eval": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_independent_eval/metrics.json",
+        "sha256": "5cdb35f075cf00c5bf1c5ad15987d45a8fa5b1ff25eac439aeb0c0a19009af9e"
+      },
+      "design": {
+        "goals_rad": [
+          0.88,
+          0.91
+        ],
+        "new_test_damping_nm_s_per_rad": [
+          0.77,
+          1.31,
+          2.03,
+          2.57,
+          3.67,
+          4.52
+        ],
+        "validation_damping_nm_s_per_rad": [
+          1.22,
+          1.94,
+          3.38,
+          4.1
+        ],
+        "validation_profiles": 12,
+        "test_profiles": 32,
+        "data_seeds": {
+          "validation": 78431,
+          "test": 88607,
+          "test_histories": 88608
+        },
+        "validation_candidate_design": {
+          "0.88": {
+            "chosen_offsets_rad": [
+              0.014,
+              0.026,
+              0.038
+            ],
+            "profiles_where_best_action_varies_with_damping": 9,
+            "oracle_mean_squared_error_rad2": 1.3292060635240643e-05
+          },
+          "0.91": {
+            "chosen_offsets_rad": [
+              0.014,
+              0.026,
+              0.038
+            ],
+            "profiles_where_best_action_varies_with_damping": 9,
+            "oracle_mean_squared_error_rad2": 1.3005984064832378e-05
+          }
+        },
+        "preparation_prediction_steps": 12,
+        "feedback_observations": 6,
+        "frozen_weights_dir": "MTS3/outputs/joint_kalman/kitchen_six_observation"
+      },
+      "test_candidate_physics": {
+        "0.88": {
+          "physical_candidate_rollouts": 576,
+          "rollouts_with_finger_contact": 576,
+          "open_at_endpoint": 576,
+          "profiles_where_best_action_varies_with_damping": 23,
+          "oracle_mean_absolute_goal_error_rad": 0.0032882301093366275
+        },
+        "0.91": {
+          "physical_candidate_rollouts": 576,
+          "rollouts_with_finger_contact": 576,
+          "open_at_endpoint": 576,
+          "profiles_where_best_action_varies_with_damping": 26,
+          "oracle_mean_absolute_goal_error_rad": 0.003155991560550683
+        }
+      },
+      "test_histories_with_contact_in_all_six_samples": 384,
+      "aggregate": {
+        "0.88": {
+          "prior_only": {
+            "oracle_choice_accuracy": 0.6336805555555555,
+            "pairwise_order_accuracy": 0.8518518518518517,
+            "choice_accuracy_on_damping_sensitive_profiles": 0.5193236714975845,
+            "selected_absolute_goal_error_rad": 0.005736767554877012,
+            "selected_squared_goal_error_rad2": 4.967291004541098e-05,
+            "squared_cost_regret_rad2": 3.477181334682407e-05,
+            "speed_only_choice_flip_rate": 0.0,
+            "perturbed_history_absolute_goal_error_rad": 0.005736767554877012,
+            "perturbed_history_squared_goal_error_rad2": 4.967291004541098e-05,
+            "perturbed_history_oracle_choice_accuracy": 0.6336805555555555
+          },
+          "six_feedback": {
+            "oracle_choice_accuracy": 0.7604166666666666,
+            "pairwise_order_accuracy": 0.8761574074074074,
+            "choice_accuracy_on_damping_sensitive_profiles": 0.7270531400966185,
+            "selected_absolute_goal_error_rad": 0.00457474826495869,
+            "selected_squared_goal_error_rad2": 3.2325106960353226e-05,
+            "squared_cost_regret_rad2": 1.742401026176633e-05,
+            "speed_only_choice_flip_rate": 0.15277777777777776,
+            "perturbed_history_absolute_goal_error_rad": 0.004741579119416697,
+            "perturbed_history_squared_goal_error_rad2": 3.460730878021218e-05,
+            "perturbed_history_oracle_choice_accuracy": 0.7413194444444445
+          }
+        },
+        "0.91": {
+          "prior_only": {
+            "oracle_choice_accuracy": 0.5972222222222222,
+            "pairwise_order_accuracy": 0.8148148148148149,
+            "choice_accuracy_on_damping_sensitive_profiles": 0.5299145299145299,
+            "selected_absolute_goal_error_rad": 0.006439480961721579,
+            "selected_squared_goal_error_rad2": 6.563995986120232e-05,
+            "squared_cost_regret_rad2": 5.1418553817401947e-05,
+            "speed_only_choice_flip_rate": 0.0,
+            "perturbed_history_absolute_goal_error_rad": 0.006439480961721579,
+            "perturbed_history_squared_goal_error_rad2": 6.563995986120232e-05,
+            "perturbed_history_oracle_choice_accuracy": 0.5972222222222222
+          },
+          "six_feedback": {
+            "oracle_choice_accuracy": 0.7430555555555557,
+            "pairwise_order_accuracy": 0.8619791666666666,
+            "choice_accuracy_on_damping_sensitive_profiles": 0.7200854700854701,
+            "selected_absolute_goal_error_rad": 0.004671680981652992,
+            "selected_squared_goal_error_rad2": 3.4837429386017084e-05,
+            "squared_cost_regret_rad2": 2.0616023342216706e-05,
+            "speed_only_choice_flip_rate": 0.14409722222222224,
+            "perturbed_history_absolute_goal_error_rad": 0.004757021208310623,
+            "perturbed_history_squared_goal_error_rad2": 3.5471130397474346e-05,
+            "perturbed_history_oracle_choice_accuracy": 0.7222222222222222
+          }
+        }
+      },
+      "paired_profile_intervals": {
+        "0.88": {
+          "perturbed_goal_mae_reduction_95_rad": [
+            8.805341315166553e-05,
+            0.0018984408296183015
+          ],
+          "perturbed_goal_mse_reduction_95_rad2": [
+            1.7019425192467252e-06,
+            2.878971257748454e-05
+          ]
+        },
+        "0.91": {
+          "perturbed_goal_mae_reduction_95_rad": [
+            0.0008456693179296707,
+            0.0025381047125166123
+          ],
+          "perturbed_goal_mse_reduction_95_rad2": [
+            1.4737099016701322e-05,
+            4.711646295732665e-05
+          ]
+        },
+        "pooled": {
+          "perturbed_goal_mae_reduction_95_rad": [
+            0.0005053781924271262,
+            0.0021758373178350104
+          ],
+          "perturbed_goal_mse_reduction_95_rad2": [
+            8.738280452368368e-06,
+            3.732484603946827e-05
+          ]
+        }
+      }
+    },
+    "kitchen_closed_loop": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_closed_loop/metrics.json",
+        "sha256": "061a1453195745c0b73341e41b11c82921c29a13eba375235977a9c3271a339d"
+      },
+      "design": {
+        "weights": "MTS3/outputs/joint_kalman/kitchen_six_observation",
+        "seeds": [
+          137,
+          263,
+          509
+        ],
+        "histories": "MTS3/outputs/joint_kalman/kitchen_independent_eval/test_histories.npz",
+        "damping_nm_s_per_rad": [
+          0.77,
+          1.31,
+          2.03,
+          2.57,
+          3.67,
+          4.52
+        ],
+        "profiles": 32,
+        "model_control_step_seconds": 0.04,
+        "preparation_steps": 12,
+        "probe_feedback_steps": 6,
+        "continuation_observation_steps": 30,
+        "replan_after_control_steps": [
+          18,
+          24,
+          30,
+          36
+        ],
+        "candidate_offsets_by_goal_rad": {
+          "0.88": [
+            0.014,
+            0.026,
+            0.038
+          ],
+          "0.91": [
+            0.014,
+            0.026,
+            0.038
+          ]
+        },
+        "continuation_noise_seed": 53147,
+        "continuation_observation_std_rad": 0.002
+      },
+      "all": {
+        "paired_trajectories": 2304,
+        "prior_only_mae_rad": 0.009609758036134017,
+        "six_feedback_mae_rad": 0.009420889571874149,
+        "prior_only_mean_cost_rad2": 0.00013261193689035843,
+        "six_feedback_mean_cost_rad2": 0.00012804123441540288,
+        "paired_mae_change_rad": -0.00018886846425986896,
+        "paired_mae_change_profile_bootstrap_95ci_rad": [
+          -0.00034015540090111317,
+          -4.0311897253924514e-05
+        ],
+        "six_feedback_lower_error_fraction": 0.2339409722222222,
+        "equal_error_fraction": 0.4934895833333333
+      },
+      "undisturbed": {
+        "paired_trajectories": 1152,
+        "prior_only_mae_rad": 0.008521293571569357,
+        "six_feedback_mae_rad": 0.008508068560530447,
+        "prior_only_mean_cost_rad2": 0.0001082308622914635,
+        "six_feedback_mean_cost_rad2": 0.0001077613179463348,
+        "paired_mae_change_rad": -1.3225011038910049e-05,
+        "paired_mae_change_profile_bootstrap_95ci_rad": [
+          -0.00014207864529518265,
+          0.00010443983609076434
+        ],
+        "six_feedback_lower_error_fraction": 0.16493055555555555,
+        "equal_error_fraction": 0.6085069444444444
+      },
+      "disturbed": {
+        "paired_trajectories": 1152,
+        "prior_only_mae_rad": 0.010698222500698677,
+        "six_feedback_mae_rad": 0.010333710583217847,
+        "prior_only_mean_cost_rad2": 0.00015699301148925336,
+        "six_feedback_mean_cost_rad2": 0.0001483211508844709,
+        "paired_mae_change_rad": -0.00036451191748082784,
+        "paired_mae_change_profile_bootstrap_95ci_rad": [
+          -0.0005861539143769866,
+          -0.0001453290206600186
+        ],
+        "six_feedback_lower_error_fraction": 0.3029513888888889,
+        "equal_error_fraction": 0.3784722222222222
+      },
+      "by_goal": {
+        "0.88": {
+          "all": {
+            "paired_trajectories": 1152,
+            "prior_only_mae_rad": 0.010728015282487853,
+            "six_feedback_mae_rad": 0.010405550278093936,
+            "prior_only_mean_cost_rad2": 0.00015991289222886678,
+            "six_feedback_mean_cost_rad2": 0.00015215568968149592,
+            "paired_mae_change_rad": -0.00032246500439391906,
+            "paired_mae_change_profile_bootstrap_95ci_rad": [
+              -0.0004873151520022342,
+              -0.00015510477661739665
+            ],
+            "six_feedback_lower_error_fraction": 0.21875,
+            "equal_error_fraction": 0.5529513888888888
+          },
+          "disturbed": {
+            "paired_trajectories": 576,
+            "prior_only_mae_rad": 0.01217323370582236,
+            "six_feedback_mae_rad": 0.011629716861434967,
+            "prior_only_mean_cost_rad2": 0.00019320492398160161,
+            "six_feedback_mean_cost_rad2": 0.00018040112159237425,
+            "paired_mae_change_rad": -0.0005435168443873946,
+            "paired_mae_change_profile_bootstrap_95ci_rad": [
+              -0.0008071989933309512,
+              -0.00027102830761754795
+            ],
+            "six_feedback_lower_error_fraction": 0.2916666666666667,
+            "equal_error_fraction": 0.4340277777777778
+          }
+        },
+        "0.91": {
+          "all": {
+            "paired_trajectories": 1152,
+            "prior_only_mae_rad": 0.00849150078978018,
+            "six_feedback_mae_rad": 0.00843622886565436,
+            "prior_only_mean_cost_rad2": 0.00010531098155185009,
+            "six_feedback_mean_cost_rad2": 0.00010392677914930978,
+            "paired_mae_change_rad": -5.527192412581885e-05,
+            "paired_mae_change_profile_bootstrap_95ci_rad": [
+              -0.00023345415791952085,
+              0.00010362856720186202
+            ],
+            "six_feedback_lower_error_fraction": 0.24913194444444445,
+            "equal_error_fraction": 0.4340277777777778
+          },
+          "disturbed": {
+            "paired_trajectories": 576,
+            "prior_only_mae_rad": 0.009223211295574992,
+            "six_feedback_mae_rad": 0.00903770430500073,
+            "prior_only_mean_cost_rad2": 0.00012078109899690512,
+            "six_feedback_mean_cost_rad2": 0.00011624118017656758,
+            "paired_mae_change_rad": -0.00018550699057426115,
+            "paired_mae_change_profile_bootstrap_95ci_rad": [
+              -0.0004128140863924748,
+              2.518523048059488e-05
+            ],
+            "six_feedback_lower_error_fraction": 0.3142361111111111,
+            "equal_error_fraction": 0.3229166666666667
+          }
+        }
+      },
+      "fraction_branches_choose_differently_by_replan": [
+        0.4188368055555556,
+        0.08854166666666667,
+        0.05381944444444445,
+        0.036458333333333336
+      ],
+      "pull_step_contact_fraction": 1.0
+    },
+    "kitchen_mechanism_ablation": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_mechanism_ablation/metrics.json",
+        "sha256": "1d04d304b77a6ebc7892fafecec414e12d558a501c6fadecdf1d186379c06d40"
+      },
+      "design": {
+        "variants": [
+          "full",
+          "no_dynamics_gain",
+          "clear_cross_covariance"
+        ],
+        "stages": [
+          "after_short_pull",
+          "after_hold"
+        ],
+        "seeds": [
+          137,
+          263,
+          509
+        ],
+        "damping_nm_s_per_rad": [
+          0.77,
+          1.31,
+          2.03,
+          2.57,
+          3.67,
+          4.52
+        ],
+        "profiles": 32,
+        "physical_histories": 384,
+        "goals_rad": [
+          0.88,
+          0.91
+        ],
+        "fixed_candidates_per_history": 6,
+        "preparation_steps": 12,
+        "short_pull_steps": 6,
+        "hold_steps": 6,
+        "control_step_seconds": 0.04,
+        "observed_angle_noise_std_rad": 0.002,
+        "hold_noise_seed": 76419
+      },
+      "all": {
+        "after_short_pull": {
+          "full": {
+            "endpoint_rmse_rad": 0.004803127719544868,
+            "adjacent_damping_response_rmse_rad": 0.0016268966197977499,
+            "endpoint_95_coverage": 1.0,
+            "endpoint_95_mean_interval_width_rad": 0.09396614060496516
+          },
+          "no_dynamics_gain": {
+            "endpoint_rmse_rad": 0.005966256825112325,
+            "adjacent_damping_response_rmse_rad": 0.002720525298216186,
+            "endpoint_95_coverage": 1.0,
+            "endpoint_95_mean_interval_width_rad": 0.1030162784982954,
+            "rmse_increase_vs_full_rad": 0.0011631291055674573,
+            "rmse_increase_vs_full_95_interval_rad": [
+              0.0003376229526848831,
+              0.0019017102788177194
+            ]
+          },
+          "clear_cross_covariance": {
+            "endpoint_rmse_rad": 0.008220747580081426,
+            "adjacent_damping_response_rmse_rad": 0.0031388703446930937,
+            "endpoint_95_coverage": 1.0,
+            "endpoint_95_mean_interval_width_rad": 0.10040559970182092,
+            "rmse_increase_vs_full_rad": 0.003417619860536558,
+            "rmse_increase_vs_full_95_interval_rad": [
+              0.0025362480366507628,
+              0.004196397525136092
+            ]
+          }
+        },
+        "after_hold": {
+          "full": {
+            "endpoint_rmse_rad": 0.005499592111734876,
+            "adjacent_damping_response_rmse_rad": 0.0015292799041369647,
+            "endpoint_95_coverage": 1.0,
+            "endpoint_95_mean_interval_width_rad": 0.08880942011251447
+          },
+          "no_dynamics_gain": {
+            "endpoint_rmse_rad": 0.005966256825112325,
+            "adjacent_damping_response_rmse_rad": 0.002720525298216186,
+            "endpoint_95_coverage": 1.0,
+            "endpoint_95_mean_interval_width_rad": 0.1030162784982954,
+            "rmse_increase_vs_full_rad": 0.00046666471337744944,
+            "rmse_increase_vs_full_95_interval_rad": [
+              -0.00014640534838957856,
+              0.0010325614025394174
+            ]
+          },
+          "clear_cross_covariance": {
+            "endpoint_rmse_rad": 0.007743678950429014,
+            "adjacent_damping_response_rmse_rad": 0.0025683150672151972,
+            "endpoint_95_coverage": 1.0,
+            "endpoint_95_mean_interval_width_rad": 0.09944356722383414,
+            "rmse_increase_vs_full_rad": 0.0022440868386941377,
+            "rmse_increase_vs_full_95_interval_rad": [
+              0.001778647368140687,
+              0.0026840624423278966
+            ]
+          }
+        }
+      },
+      "disturbed": {
+        "after_short_pull": {
+          "full": {
+            "endpoint_rmse_rad": 0.00504158462670967,
+            "adjacent_damping_response_rmse_rad": 0.001634251372194971,
+            "endpoint_95_coverage": 1.0,
+            "endpoint_95_mean_interval_width_rad": 0.09396459977844752
+          },
+          "no_dynamics_gain": {
+            "endpoint_rmse_rad": 0.005966256825112325,
+            "adjacent_damping_response_rmse_rad": 0.002720525298216186,
+            "endpoint_95_coverage": 1.0,
+            "endpoint_95_mean_interval_width_rad": 0.1030162784982954,
+            "rmse_increase_vs_full_rad": 0.0009246721984026551,
+            "rmse_increase_vs_full_95_interval_rad": [
+              -1.2950818222168562e-05,
+              0.001787505943028986
+            ]
+          },
+          "clear_cross_covariance": {
+            "endpoint_rmse_rad": 0.009709893625244584,
+            "adjacent_damping_response_rmse_rad": 0.003160472617161475,
+            "endpoint_95_coverage": 1.0,
+            "endpoint_95_mean_interval_width_rad": 0.10041271367031238,
+            "rmse_increase_vs_full_rad": 0.004668308998534914,
+            "rmse_increase_vs_full_95_interval_rad": [
+              0.0035166591172277922,
+              0.00571330569014432
+            ]
+          }
+        },
+        "after_hold": {
+          "full": {
+            "endpoint_rmse_rad": 0.0043584563464252315,
+            "adjacent_damping_response_rmse_rad": 0.0014717127698818753,
+            "endpoint_95_coverage": 1.0,
+            "endpoint_95_mean_interval_width_rad": 0.08880524999101526
+          },
+          "no_dynamics_gain": {
+            "endpoint_rmse_rad": 0.005966256825112325,
+            "adjacent_damping_response_rmse_rad": 0.002720525298216186,
+            "endpoint_95_coverage": 1.0,
+            "endpoint_95_mean_interval_width_rad": 0.1030162784982954,
+            "rmse_increase_vs_full_rad": 0.0016078004786870938,
+            "rmse_increase_vs_full_95_interval_rad": [
+              0.000839392173344717,
+              0.0023451423428608674
+            ]
+          },
+          "clear_cross_covariance": {
+            "endpoint_rmse_rad": 0.008967207427118904,
+            "adjacent_damping_response_rmse_rad": 0.0025814360316750826,
+            "endpoint_95_coverage": 1.0,
+            "endpoint_95_mean_interval_width_rad": 0.09944735217450061,
+            "rmse_increase_vs_full_rad": 0.004608751080693673,
+            "rmse_increase_vs_full_95_interval_rad": [
+              0.003931251779804302,
+              0.005227452416144745
+            ]
+          }
+        }
+      },
+      "hold_contact": {
+        "step_fraction": 1.0,
+        "all_six_count": 384
+      },
+      "full_hold_gain_components_rms": {
+        "historical": 0.04496297240257263,
+        "current_action": 0.018720509484410286,
+        "total": 0.061004769057035446,
+        "hist_magnitude_exceeds_current_fraction": 0.9584780092592593
+      },
+      "full_hold_context_correction_components_rms": {
+        "historical": 0.00012782352860085666,
+        "current_action": 5.415601845015772e-05,
+        "total": 0.00017409128486178815,
+        "hist_magnitude_exceeds_current_fraction": 0.9584780092592593
+      }
+    },
+    "kitchen_damping_inertia_screen": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_damping_inertia_screen/metrics.json",
+        "sha256": "742609c7e646674118753a21d800ab6742c320ec5bdcb64a9a385dafefb03bae"
+      },
+      "design": {
+        "mjcf": "kitchen_official_assets/gymnasium_robotics/envs/assets/kitchen_franka/kitchen_assets/kitchen_env_model.xml",
+        "mujoco_version": "3.3.7",
+        "grasp_control_steps": 12,
+        "control_step_seconds": 0.04,
+        "feedback_samples": 6,
+        "observation_std_rad": 0.002,
+        "regular_sample_times_seconds": [
+          0.04,
+          0.08,
+          0.12,
+          0.16,
+          0.2,
+          0.24
+        ],
+        "transient_sample_times_seconds": [
+          0.01,
+          0.03,
+          0.09,
+          0.17,
+          0.21,
+          0.24
+        ],
+        "probe_increment_weights": {
+          "uniform": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mid_acceleration": [
+            0.6,
+            0.9,
+            1.5,
+            1.5,
+            0.9,
+            0.6
+          ]
+        },
+        "end_opening_targets_rad": [
+          0.14,
+          0.155,
+          0.17,
+          0.185,
+          0.2,
+          0.215,
+          0.22999999999999998,
+          0.245
+        ],
+        "grasp_door_angle_rad": -0.0019060054175480661,
+        "initial_grasp_door_speed_rad_s": [
+          -0.20812100676556944,
+          -0.08812100676556944,
+          0.03187899323443055
+        ],
+        "damping_nm_s_per_rad": [
+          0.77,
+          2.57,
+          4.52
+        ],
+        "hinge_armature_kg_m2": [
+          0.01,
+          0.031045616886237533,
+          0.052091233772475064
+        ],
+        "hinge_inertia_kg_m2": [
+          0.04209123377247506,
+          0.06313685065871259,
+          0.08418246754495012
+        ]
+      },
+      "probe_results": {
+        "uniform": {
+          "trajectories": 216,
+          "contact_in_all_six_samples": 216,
+          "true_opening_increment_after_six_rad": {
+            "min": 0.055692566138943994,
+            "median": 0.08348251281757797,
+            "max": 0.11082398776568189
+          },
+          "snr": {
+            "speed_raw": {
+              "min": 0.6582043308793014,
+              "median": 1.0247360877787948,
+              "max": 1.810259112384933
+            },
+            "damping_raw": {
+              "min": 1.7597707502430517,
+              "median": 4.018828542075846,
+              "max": 5.812493375516292
+            },
+            "inertia_raw": {
+              "min": 0.32778230614815845,
+              "median": 0.974332395368591,
+              "max": 3.511603373001908
+            },
+            "damping_with_speed_removed": {
+              "min": 0.7553151993807683,
+              "median": 2.4010513479308604,
+              "max": 5.183339330336676
+            },
+            "inertia_with_speed_removed": {
+              "min": 0.11114991501162608,
+              "median": 0.5976215964136806,
+              "max": 2.182745588258709
+            },
+            "damping_with_other_effects_removed": {
+              "min": 0.41188775028814695,
+              "median": 1.5630870611362724,
+              "max": 3.316612582859285
+            },
+            "inertia_with_other_effects_removed": {
+              "min": 0.059974617494882296,
+              "median": 0.3800878533174938,
+              "max": 1.4784579374654032
+            },
+            "minimum_joint_singular_value": {
+              "min": 0.05990697957270689,
+              "median": 0.37230851950122623,
+              "max": 1.476219218889002
+            }
+          },
+          "inertia_snr_above_one_after_removing_other_effects": 1,
+          "local_sensitivity_points": 72
+        },
+        "mid_acceleration": {
+          "trajectories": 216,
+          "contact_in_all_six_samples": 216,
+          "true_opening_increment_after_six_rad": {
+            "min": 0.056919903880213674,
+            "median": 0.08275895683366508,
+            "max": 0.1051862060160326
+          },
+          "snr": {
+            "speed_raw": {
+              "min": 0.663099498830881,
+              "median": 1.3596853223123082,
+              "max": 2.276975618254238
+            },
+            "damping_raw": {
+              "min": 2.2412386574579966,
+              "median": 3.9152603207155887,
+              "max": 5.412796129605977
+            },
+            "inertia_raw": {
+              "min": 0.12040314069027852,
+              "median": 0.9021358686624361,
+              "max": 2.45615831594049
+            },
+            "damping_with_speed_removed": {
+              "min": 0.8152107906491219,
+              "median": 1.9797395177822108,
+              "max": 3.731846382454695
+            },
+            "inertia_with_speed_removed": {
+              "min": 0.09839977571930818,
+              "median": 0.4378403390286836,
+              "max": 1.354444192354837
+            },
+            "damping_with_other_effects_removed": {
+              "min": 0.2845609544771683,
+              "median": 1.3817009275995131,
+              "max": 2.9955480097349585
+            },
+            "inertia_with_other_effects_removed": {
+              "min": 0.04838507779080657,
+              "median": 0.29789064048459823,
+              "max": 1.1254414661012833
+            },
+            "minimum_joint_singular_value": {
+              "min": 0.04829234041373489,
+              "median": 0.2962084794797357,
+              "max": 1.1181037145846566
+            }
+          },
+          "inertia_snr_above_one_after_removing_other_effects": 1,
+          "local_sensitivity_points": 72
+        }
+      },
+      "transient_sampling_results": {
+        "uniform": {
+          "trajectories": 216,
+          "contact_in_all_six_samples": 137,
+          "true_opening_increment_after_six_rad": {
+            "min": 0.055692566138943994,
+            "median": 0.08348251281757797,
+            "max": 0.11082398776568189
+          },
+          "snr": {
+            "speed_raw": {
+              "min": 0.7462396262163598,
+              "median": 1.0736895913084619,
+              "max": 1.7469892581977562
+            },
+            "damping_raw": {
+              "min": 1.7700261671139232,
+              "median": 4.1344533153644125,
+              "max": 5.951229450037619
+            },
+            "inertia_raw": {
+              "min": 0.22223556741647724,
+              "median": 0.9085908919700934,
+              "max": 3.601670389175656
+            },
+            "damping_with_speed_removed": {
+              "min": 0.8451029149741919,
+              "median": 2.617133416651359,
+              "max": 5.469026722446359
+            },
+            "inertia_with_speed_removed": {
+              "min": 0.11116541842707583,
+              "median": 0.5475315867216524,
+              "max": 2.305751583313206
+            },
+            "damping_with_other_effects_removed": {
+              "min": 0.34350569660226826,
+              "median": 1.457618342031891,
+              "max": 3.4386725492314985
+            },
+            "inertia_with_other_effects_removed": {
+              "min": 0.0626913010961813,
+              "median": 0.32788958348773245,
+              "max": 1.0977466686361694
+            },
+            "minimum_joint_singular_value": {
+              "min": 0.06261291963579312,
+              "median": 0.32140473318982515,
+              "max": 1.0702300848007675
+            }
+          },
+          "inertia_snr_above_one_after_removing_other_effects": 1,
+          "local_sensitivity_points": 72
+        },
+        "mid_acceleration": {
+          "trajectories": 216,
+          "contact_in_all_six_samples": 216,
+          "true_opening_increment_after_six_rad": {
+            "min": 0.056919903880213674,
+            "median": 0.08275895683366508,
+            "max": 0.1051862060160326
+          },
+          "snr": {
+            "speed_raw": {
+              "min": 0.5848102097084161,
+              "median": 1.2449555550710778,
+              "max": 2.2277121413499517
+            },
+            "damping_raw": {
+              "min": 2.3742635502499425,
+              "median": 4.062845936097306,
+              "max": 5.602003369876218
+            },
+            "inertia_raw": {
+              "min": 0.12481973689147419,
+              "median": 0.7407807554110601,
+              "max": 2.552290186196257
+            },
+            "damping_with_speed_removed": {
+              "min": 0.8913737960996364,
+              "median": 2.0376346060895356,
+              "max": 3.9758893842425542
+            },
+            "inertia_with_speed_removed": {
+              "min": 0.0907974367257936,
+              "median": 0.4242764690906108,
+              "max": 1.6167929757433261
+            },
+            "damping_with_other_effects_removed": {
+              "min": 0.21482284366887397,
+              "median": 1.1486369875074003,
+              "max": 3.0105203065536
+            },
+            "inertia_with_other_effects_removed": {
+              "min": 0.049028422391496386,
+              "median": 0.24229849897215677,
+              "max": 1.1509289609688258
+            },
+            "minimum_joint_singular_value": {
+              "min": 0.04852787068665975,
+              "median": 0.23473265205485033,
+              "max": 1.1501342179507366
+            }
+          },
+          "inertia_snr_above_one_after_removing_other_effects": 1,
+          "local_sensitivity_points": 72
+        }
+      }
+    },
+    "kitchen_dual_dynamics": {
+      "design": {
+        "source": {
+          "path": "MTS3/outputs/joint_kalman/kitchen_dual_dynamics/data_design.json",
+          "sha256": "3addc865faf28645db9bf1ba1da1aeef5258d5f9bfaff5299354f3119fb2d8e6"
+        },
+        "histories": [
+          "steady",
+          "pulse",
+          "mixed"
+        ],
+        "queries": [
+          "variable_steady",
+          "pulse_then_steady"
+        ],
+        "physical_configuration_split": {
+          "train": [
+            [
+              0.77,
+              1.7,
+              2.57,
+              3.5,
+              4.52
+            ],
+            [
+              1.0,
+              1.25,
+              1.5,
+              1.75,
+              2.0
+            ]
+          ],
+          "validation": [
+            [
+              1.25,
+              2.9,
+              4.05
+            ],
+            [
+              1.12,
+              1.62,
+              1.9
+            ]
+          ],
+          "test": [
+            [
+              1.05,
+              2.2,
+              3.9
+            ],
+            [
+              1.18,
+              1.4,
+              1.84
+            ]
+          ]
+        },
+        "samples_seconds_after_start": [
+          0.01,
+          0.05,
+          0.09,
+          0.13,
+          0.17,
+          0.21000000000000002
+        ],
+        "angle_observation_std_rad": 0.002,
+        "speed_observation_std_rad_s": 0.025,
+        "profiles_by_split": {
+          "train": 18,
+          "validation": 10,
+          "test": 14
+        },
+        "seeds": [
+          74041,
+          74113,
+          74209
+        ]
+      },
+      "test": {
+        "source": {
+          "path": "MTS3/outputs/joint_kalman/kitchen_dual_dynamics/summary.json",
+          "sha256": "49dcc0bfc3a3284fb0ed9e76caea3aaaf54e2dc0257722ebe3e7f685606061a8"
+        },
+        "axes": [
+          "damping",
+          "inertia"
+        ],
+        "pooled_three_seeds": {
+          "damping": {
+            "3": {
+              "steady": {
+                "ratio": 0.588462902311008,
+                "profile_bootstrap_95": [
+                  0.5218518855091911,
+                  0.6482089117010871
+                ]
+              },
+              "pulse": {
+                "ratio": 0.6284892452375437,
+                "profile_bootstrap_95": [
+                  0.5638549619564898,
+                  0.6902098556871714
+                ]
+              },
+              "mixed": {
+                "ratio": 0.5868704233063472,
+                "profile_bootstrap_95": [
+                  0.5201467057840075,
+                  0.6468952627634994
+                ]
+              }
+            },
+            "6": {
+              "steady": {
+                "ratio": 0.502215398247116,
+                "profile_bootstrap_95": [
+                  0.4345570146839424,
+                  0.565010573313524
+                ]
+              },
+              "pulse": {
+                "ratio": 0.5235491825534395,
+                "profile_bootstrap_95": [
+                  0.45665555466584207,
+                  0.5853922979822991
+                ]
+              },
+              "mixed": {
+                "ratio": 0.5046251160867375,
+                "profile_bootstrap_95": [
+                  0.43755249971121823,
+                  0.5662326333264038
+                ]
+              }
+            }
+          },
+          "inertia": {
+            "3": {
+              "steady": {
+                "ratio": 1.0186592454883212,
+                "profile_bootstrap_95": [
+                  1.0091672955133142,
+                  1.0283343942565835
+                ]
+              },
+              "pulse": {
+                "ratio": 1.1260247637464333,
+                "profile_bootstrap_95": [
+                  1.0835737557737244,
+                  1.1720400170578664
+                ]
+              },
+              "mixed": {
+                "ratio": 1.0187554033027677,
+                "profile_bootstrap_95": [
+                  1.009183158951273,
+                  1.0284795791015064
+                ]
+              }
+            },
+            "6": {
+              "steady": {
+                "ratio": 1.0041687816343747,
+                "profile_bootstrap_95": [
+                  0.9953282458047998,
+                  1.0133502561194272
+                ]
+              },
+              "pulse": {
+                "ratio": 1.050669592391744,
+                "profile_bootstrap_95": [
+                  1.0303196623482314,
+                  1.0730350232545753
+                ]
+              },
+              "mixed": {
+                "ratio": 1.0150188788702172,
+                "profile_bootstrap_95": [
+                  1.005091075076107,
+                  1.0250357764267999
+                ]
+              }
+            }
+          }
+        },
+        "known_simulator_reference": {
+          "test": {
+            "3": {
+              "steady": [
+                0.5086665184019015,
+                0.9992785687232864
+              ],
+              "pulse": [
+                0.4785933358315313,
+                0.9898016163423509
+              ],
+              "mixed": [
+                0.4769719520661392,
+                1.0018401402985115
+              ]
+            },
+            "6": {
+              "steady": [
+                0.2823106839960731,
+                0.8652988068659593
+              ],
+              "pulse": [
+                0.14691540035146777,
+                0.43795096238189357
+              ],
+              "mixed": [
+                0.21700260082825895,
+                0.6721229738780248
+              ]
+            }
+          }
+        },
+        "privileged_cross_fit_latent_only_diagnostic": {
+          "first_model_seed137": [
+            0.5024144996494269,
+            0.9895884253605687
+          ],
+          "paired_calibration_seed137": [
+            0.49373744528865404,
+            0.9934763754751683
+          ]
+        }
+      },
+      "paired_calibration": {
+        "source": {
+          "path": "MTS3/outputs/joint_kalman/kitchen_dual_dynamics/paired_calibration/seed-137/metrics.json",
+          "sha256": "c5f415126260fcab284ff1630225b28ca10bd5c93ebeb9b8f19cc734fb560eb0"
+        },
+        "seed": 137,
+        "selected_epoch": 28,
+        "paired_calibration": true,
+        "test": {
+          "6": {
+            "steady": {
+              "response_error_relative_to_prior": {
+                "damping": 0.5027390718460083,
+                "inertia": 1.003960371017456
+              },
+              "trajectory_state_rmse_angle_rad_speed_rad_s": [
+                0.0019708271138370037,
+                0.03741642087697983
+              ],
+              "query_95_coverage_angle_speed": [
+                0.9828042387962341,
+                0.9444444179534912
+              ],
+              "query_95_width_angle_rad_speed_rad_s": [
+                0.008939352817833424,
+                0.14864078164100647
+              ],
+              "mean_context_covariance_eigenvalues": [
+                0.12180370092391968,
+                0.9286831617355347
+              ]
+            },
+            "pulse": {
+              "response_error_relative_to_prior": {
+                "damping": 0.5208219885826111,
+                "inertia": 1.032535433769226
+              },
+              "trajectory_state_rmse_angle_rad_speed_rad_s": [
+                0.002065602457150817,
+                0.03648684546351433
+              ],
+              "query_95_coverage_angle_speed": [
+                0.9788359999656677,
+                0.9570105671882629
+              ],
+              "query_95_width_angle_rad_speed_rad_s": [
+                0.009375815279781818,
+                0.14836010336875916
+              ],
+              "mean_context_covariance_eigenvalues": [
+                0.13722071051597595,
+                0.848443329334259
+              ]
+            },
+            "mixed": {
+              "response_error_relative_to_prior": {
+                "damping": 0.5056405663490295,
+                "inertia": 1.0098426342010498
+              },
+              "trajectory_state_rmse_angle_rad_speed_rad_s": [
+                0.0022295552771538496,
+                0.03821498900651932
+              ],
+              "query_95_coverage_angle_speed": [
+                0.9682539701461792,
+                0.9394841194152832
+              ],
+              "query_95_width_angle_rad_speed_rad_s": [
+                0.009117971174418926,
+                0.1484762579202652
+              ],
+              "mean_context_covariance_eigenvalues": [
+                0.13113698363304138,
+                0.789191484451294
+              ]
+            }
+          }
+        }
+      }
+    },
+    "kitchen_dual_dynamics_ramp_followup": {
+      "design": {
+        "source": {
+          "path": "MTS3/outputs/joint_kalman/kitchen_dual_dynamics/ramp_followup/data_design.json",
+          "sha256": "10b0722dbbc014c33a49aadd8e83ffd4607ee5312bd9d185bc5b50f51979b6be"
+        },
+        "physical_configuration_split": {
+          "train": [
+            [
+              0.77,
+              1.7,
+              2.57,
+              3.5,
+              4.52
+            ],
+            [
+              1.0,
+              1.25,
+              1.5,
+              1.75,
+              2.0
+            ]
+          ],
+          "validation": [
+            [
+              1.25,
+              2.9,
+              4.05
+            ],
+            [
+              1.12,
+              1.62,
+              1.9
+            ]
+          ],
+          "test": [
+            [
+              1.1,
+              2.33,
+              4.2
+            ],
+            [
+              1.09,
+              1.45,
+              1.87
+            ]
+          ]
+        },
+        "samples_seconds_after_start": [
+          0.02,
+          0.06,
+          0.1,
+          0.13999999999999999,
+          0.18,
+          0.22
+        ],
+        "joint_target_fractions_in_each_control_window": [
+          0.5,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "angle_observation_std_rad": 0.002,
+        "speed_observation_std_rad_s": 0.025,
+        "profiles_by_split": {
+          "train": 36,
+          "validation": 14,
+          "test": 18
+        }
+      },
+      "paired_response_training": {
+        "source": {
+          "path": "MTS3/outputs/joint_kalman/kitchen_dual_dynamics/ramp_followup/paired_response/metrics.json",
+          "sha256": "ec4a5b2e382f8b2e42d74966e8bcea650f56fd85dfeaf9c06182966ca5fb977c"
+        },
+        "selected_pretraining": {
+          "damping_rank": 2,
+          "inertia_rank": 8,
+          "keep_interactions": true,
+          "kernel_bandwidth": 0.55,
+          "kernel_ridge": 0.025,
+          "residual_dynamics": [
+            0.98,
+            0.2,
+            0.1
+          ],
+          "noise_ratio": 0.25,
+          "selection_score": 0.9455559253692627,
+          "training_inertia_reconstruction_error_ratio": 0.751789443325461,
+          "validation_six_feedback": {
+            "steady": {
+              "damping": 0.34658437967300415,
+              "inertia": 1.0020933151245117
+            },
+            "pulse": {
+              "damping": 0.3814418911933899,
+              "inertia": 1.1858689785003662
+            },
+            "mixed": {
+              "damping": 0.3604031801223755,
+              "inertia": 1.0500825643539429
+            }
+          }
+        },
+        "selected_joint_epoch": 24
+      },
+      "test": {
+        "source": {
+          "path": "MTS3/outputs/joint_kalman/kitchen_dual_dynamics/ramp_followup/diagnostics.json",
+          "sha256": "4d558423efed3f109dcc32d17a0cd18c2340a3139f8b80b20b8fd8d0812c5153"
+        },
+        "order": [
+          "damping",
+          "inertia"
+        ],
+        "six_feedback_results": {
+          "original_two_context": {
+            "steady": {
+              "response_error_relative_to_prior": {
+                "damping": 0.3382589817047119,
+                "inertia": 1.0009255409240723
+              },
+              "trajectory_state_rmse_angle_rad_speed_rad_s": [
+                0.001261568395420909,
+                0.02434496209025383
+              ],
+              "query_95_coverage_angle_speed": [
+                0.9881687164306641,
+                0.9722222089767456
+              ],
+              "query_95_width_angle_rad_speed_rad_s": [
+                0.007514764554798603,
+                0.12152353674173355
+              ],
+              "mean_context_covariance_eigenvalues": [
+                0.08692518621683121,
+                0.8102366924285889
+              ]
+            },
+            "pulse": {
+              "response_error_relative_to_prior": {
+                "damping": 0.36205294728279114,
+                "inertia": 1.0393728017807007
+              },
+              "trajectory_state_rmse_angle_rad_speed_rad_s": [
+                0.0015720491064712405,
+                0.02483094483613968
+              ],
+              "query_95_coverage_angle_speed": [
+                0.9922839403152466,
+                0.9722222089767456
+              ],
+              "query_95_width_angle_rad_speed_rad_s": [
+                0.007801894098520279,
+                0.12132035195827484
+              ],
+              "mean_context_covariance_eigenvalues": [
+                0.08634358644485474,
+                0.7589408755302429
+              ]
+            },
+            "mixed": {
+              "response_error_relative_to_prior": {
+                "damping": 0.3487177789211273,
+                "inertia": 1.0176860094070435
+              },
+              "trajectory_state_rmse_angle_rad_speed_rad_s": [
+                0.001686439267359674,
+                0.024623125791549683
+              ],
+              "query_95_coverage_angle_speed": [
+                0.9691358208656311,
+                0.9719650149345398
+              ],
+              "query_95_width_angle_rad_speed_rad_s": [
+                0.0076769194565713406,
+                0.12136764824390411
+              ],
+              "mean_context_covariance_eigenvalues": [
+                0.09010586142539978,
+                0.67646723985672
+              ]
+            }
+          },
+          "conditional_response_basis": {
+            "steady": {
+              "response_error_relative_to_prior": {
+                "damping": 0.3084976375102997,
+                "inertia": 0.999110996723175
+              },
+              "trajectory_state_rmse_angle_rad_speed_rad_s": [
+                0.0015355212381109595,
+                0.024181274697184563
+              ],
+              "query_95_coverage_angle_speed": [
+                0.6460905075073242,
+                0.5612139701843262
+              ],
+              "query_95_width_angle_rad_speed_rad_s": [
+                0.0030997013673186302,
+                0.0391206219792366
+              ],
+              "mean_context_covariance_eigenvalues": [
+                0.047817476093769073,
+                0.9014481902122498,
+                0.9630556702613831,
+                0.9870336055755615,
+                0.9931935667991638,
+                0.9960236549377441,
+                0.998799741268158,
+                0.999527633190155,
+                0.99983149766922,
+                0.9999779462814331
+              ]
+            },
+            "pulse": {
+              "response_error_relative_to_prior": {
+                "damping": 0.34360259771347046,
+                "inertia": 1.1215732097625732
+              },
+              "trajectory_state_rmse_angle_rad_speed_rad_s": [
+                0.0018779609818011522,
+                0.02578556351363659
+              ],
+              "query_95_coverage_angle_speed": [
+                0.5717592835426331,
+                0.5280349850654602
+              ],
+              "query_95_width_angle_rad_speed_rad_s": [
+                0.0032721739262342453,
+                0.03807304427027702
+              ],
+              "mean_context_covariance_eigenvalues": [
+                0.04478773847222328,
+                0.21185453236103058,
+                0.4128015339374542,
+                0.7286566495895386,
+                0.8517288565635681,
+                0.9398753046989441,
+                0.9769372940063477,
+                0.9929628968238831,
+                0.9976884126663208,
+                0.9993576407432556
+              ]
+            },
+            "mixed": {
+              "response_error_relative_to_prior": {
+                "damping": 0.3227604925632477,
+                "inertia": 1.0751621723175049
+              },
+              "trajectory_state_rmse_angle_rad_speed_rad_s": [
+                0.0016745880711823702,
+                0.025309888646006584
+              ],
+              "query_95_coverage_angle_speed": [
+                0.6082819104194641,
+                0.5403806567192078
+              ],
+              "query_95_width_angle_rad_speed_rad_s": [
+                0.0031601511873304844,
+                0.038688234984874725
+              ],
+              "mean_context_covariance_eigenvalues": [
+                0.04836937412619591,
+                0.28212589025497437,
+                0.7965565323829651,
+                0.9015311598777771,
+                0.9759227633476257,
+                0.9881768226623535,
+                0.9952636361122131,
+                0.9980116486549377,
+                0.9994935393333435,
+                0.9999139308929443
+              ]
+            }
+          },
+          "known_simulator_reference": {
+            "steady": [
+              0.21067322931704568,
+              0.9119081142809053
+            ],
+            "pulse": [
+              0.1255210381767322,
+              0.5044393360646118
+            ],
+            "mixed": [
+              0.20003014648506082,
+              0.7200494388207038
+            ]
+          }
+        },
+        "privileged_cross_fit_latent_only": [
+          0.3333068404684999,
+          1.1397569730548727
+        ],
+        "response_error_ratio_95_paired_intervals": {
+          "original_two_context": {
+            "damping": {
+              "steady": [
+                0.2941369332510313,
+                0.3798405742340905
+              ],
+              "pulse": [
+                0.3182477316202637,
+                0.4043871754428122
+              ],
+              "mixed": [
+                0.30480645972886034,
+                0.39057023512118283
+              ]
+            },
+            "inertia": {
+              "steady": [
+                0.9870800571704703,
+                1.012042362589085
+              ],
+              "pulse": [
+                1.0176777487497612,
+                1.0659097485824274
+              ],
+              "mixed": [
+                1.0018379314305508,
+                1.0350128929181512
+              ]
+            }
+          },
+          "conditional_response_basis": {
+            "damping": {
+              "steady": [
+                0.2669620763101786,
+                0.3459017497184463
+              ],
+              "pulse": [
+                0.2983239618121526,
+                0.39080959403679394
+              ],
+              "mixed": [
+                0.27706311077035406,
+                0.36611752450566143
+              ]
+            },
+            "inertia": {
+              "steady": [
+                0.9845733428390551,
+                1.0103109467360678
+              ],
+              "pulse": [
+                1.0616502811030248,
+                1.1887584777334044
+              ],
+              "mixed": [
+                1.0227299692374152,
+                1.1449935366005397
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "kitchen_v1": {
+    "dataset": {
+      "manifest": {
+        "source": {
+          "path": "datasets/kitchen_gainhip_v1/manifest.json",
+          "sha256": "172dfd6b04f9a60c7d2cf4745d455bf0ff5a467f0480c28964d842ec877a7530"
+        },
+        "schema_version": 1,
+        "mujoco_version": "3.3.7",
+        "kitchen_asset_commit": "b013fad82a119790206d26fdbb2b8fec71f2d142",
+        "collection_script_sha256": "af4179baadfeb99e0f817faa50f15e13629928fd297d4bf1a4ba200a85b00b41",
+        "control_step_seconds": 0.04,
+        "warmup_steps": 12,
+        "probe_steps": 6,
+        "query_steps": 60,
+        "history_probes": [
+          "uniform",
+          "slow_then_fast"
+        ],
+        "query_families": [
+          "single_pause",
+          "double_pause"
+        ],
+        "query_goals_rad": [
+          0.87,
+          0.92
+        ],
+        "selected_candidate_offsets_rad": [
+          [
+            0.014,
+            0.026,
+            0.038
+          ],
+          [
+            0.026,
+            0.038,
+            0.05
+          ]
+        ],
+        "angle_observation_std_rad": 0.002,
+        "splits": {
+          "train": {
+            "profiles": 48,
+            "profile_seed": 603101,
+            "sensor_seed": 603119,
+            "physics": [
+              {
+                "id": 0,
+                "damping_nm_s_per_rad": 0.859864701479306,
+                "file": "train/physics-00.npz"
+              },
+              {
+                "id": 3,
+                "damping_nm_s_per_rad": 1.1840784434596512,
+                "file": "train/physics-03.npz"
+              },
+              {
+                "id": 5,
+                "damping_nm_s_per_rad": 1.4686533417809375,
+                "file": "train/physics-05.npz"
+              },
+              {
+                "id": 6,
+                "damping_nm_s_per_rad": 1.6153032873400928,
+                "file": "train/physics-06.npz"
+              },
+              {
+                "id": 9,
+                "damping_nm_s_per_rad": 1.953751489370216,
+                "file": "train/physics-09.npz"
+              },
+              {
+                "id": 10,
+                "damping_nm_s_per_rad": 2.0680399399843417,
+                "file": "train/physics-10.npz"
+              },
+              {
+                "id": 13,
+                "damping_nm_s_per_rad": 2.4742884994403886,
+                "file": "train/physics-13.npz"
+              },
+              {
+                "id": 14,
+                "damping_nm_s_per_rad": 2.5510123133136666,
+                "file": "train/physics-14.npz"
+              },
+              {
+                "id": 16,
+                "damping_nm_s_per_rad": 2.854422722538401,
+                "file": "train/physics-16.npz"
+              },
+              {
+                "id": 18,
+                "damping_nm_s_per_rad": 3.1173381286468684,
+                "file": "train/physics-18.npz"
+              },
+              {
+                "id": 20,
+                "damping_nm_s_per_rad": 3.339809030489288,
+                "file": "train/physics-20.npz"
+              },
+              {
+                "id": 21,
+                "damping_nm_s_per_rad": 3.4856479444291004,
+                "file": "train/physics-21.npz"
+              },
+              {
+                "id": 23,
+                "damping_nm_s_per_rad": 3.730278202334315,
+                "file": "train/physics-23.npz"
+              },
+              {
+                "id": 25,
+                "damping_nm_s_per_rad": 3.959867170593152,
+                "file": "train/physics-25.npz"
+              },
+              {
+                "id": 26,
+                "damping_nm_s_per_rad": 4.097597713807518,
+                "file": "train/physics-26.npz"
+              },
+              {
+                "id": 29,
+                "damping_nm_s_per_rad": 4.4843769321490345,
+                "file": "train/physics-29.npz"
+              }
+            ],
+            "profiles_file": "train/profiles.npz",
+            "profile_sha256": "c187e903f7986347da5e2476c40ae3d50f3659e200c05b7d710e532e449182c9"
+          },
+          "validation": {
+            "profiles": 16,
+            "profile_seed": 604313,
+            "sensor_seed": 604331,
+            "physics": [
+              {
+                "id": 2,
+                "damping_nm_s_per_rad": 1.1109734361692545,
+                "file": "validation/physics-02.npz"
+              },
+              {
+                "id": 7,
+                "damping_nm_s_per_rad": 1.693264941295917,
+                "file": "validation/physics-07.npz"
+              },
+              {
+                "id": 12,
+                "damping_nm_s_per_rad": 2.3491442037173353,
+                "file": "validation/physics-12.npz"
+              },
+              {
+                "id": 17,
+                "damping_nm_s_per_rad": 2.9226143545722625,
+                "file": "validation/physics-17.npz"
+              },
+              {
+                "id": 22,
+                "damping_nm_s_per_rad": 3.564534278484184,
+                "file": "validation/physics-22.npz"
+              },
+              {
+                "id": 27,
+                "damping_nm_s_per_rad": 4.214630124630302,
+                "file": "validation/physics-27.npz"
+              }
+            ],
+            "profiles_file": "validation/profiles.npz",
+            "profile_sha256": "d5b61d9b3e0550eabb46faf7ad836b1940b553c1db5e72320ce112f95fe88c5e"
+          },
+          "test": {
+            "profiles": 32,
+            "profile_seed": 605423,
+            "sensor_seed": 605441,
+            "physics": [
+              {
+                "id": 1,
+                "damping_nm_s_per_rad": 0.9865678046494822,
+                "file": "test/physics-01.npz"
+              },
+              {
+                "id": 4,
+                "damping_nm_s_per_rad": 1.3299510670186674,
+                "file": "test/physics-04.npz"
+              },
+              {
+                "id": 8,
+                "damping_nm_s_per_rad": 1.8314100866749667,
+                "file": "test/physics-08.npz"
+              },
+              {
+                "id": 11,
+                "damping_nm_s_per_rad": 2.1760724913109515,
+                "file": "test/physics-11.npz"
+              },
+              {
+                "id": 15,
+                "damping_nm_s_per_rad": 2.701629498742017,
+                "file": "test/physics-15.npz"
+              },
+              {
+                "id": 19,
+                "damping_nm_s_per_rad": 3.239000402847506,
+                "file": "test/physics-19.npz"
+              },
+              {
+                "id": 24,
+                "damping_nm_s_per_rad": 3.78927398417589,
+                "file": "test/physics-24.npz"
+              },
+              {
+                "id": 28,
+                "damping_nm_s_per_rad": 4.320577960489922,
+                "file": "test/physics-28.npz"
+              }
+            ],
+            "profiles_file": "test/profiles.npz",
+            "profile_sha256": "350059e6e1f3318df62ca88e5184af8496830e3e230f75a6d5773d22ba5dd99f"
+          }
+        }
+      },
+      "pilot": {
+        "source": {
+          "path": "datasets/kitchen_gainhip_v1/pilot/summary.json",
+          "sha256": "12745ec9425a926b3da2a418cb83c1fb41d807ad590086e0831245e2bc16b806"
+        },
+        "physics": [
+          {
+            "id": 2,
+            "damping_nm_s_per_rad": 1.1109734361692545
+          },
+          {
+            "id": 17,
+            "damping_nm_s_per_rad": 2.9226143545722625
+          },
+          {
+            "id": 27,
+            "damping_nm_s_per_rad": 4.214630124630302
+          }
+        ],
+        "profiles": 6,
+        "histories": 72,
+        "queries": 180,
+        "all_history_steps_in_contact": true,
+        "query_opened_count": 180,
+        "candidate_selection": [
+          {
+            "goal_rad": 0.87,
+            "profiles_switching_oracle_with_damping": 5,
+            "profiles": 6,
+            "oracle_mean_squared_cost_rad2": 1.5871622179947412e-05
+          },
+          {
+            "goal_rad": 0.92,
+            "profiles_switching_oracle_with_damping": 6,
+            "profiles": 6,
+            "oracle_mean_squared_cost_rad2": 1.6046729424552652e-05
+          }
+        ],
+        "snapshot_replay_exact_for_two_candidates": true
+      },
+      "full": {
+        "source": {
+          "path": "datasets/kitchen_gainhip_v1/summary.json",
+          "sha256": "65d7fe7aa625fd6f45fb766cf08119f7043c784d8c7699fda9b44ac22444a348"
+        },
+        "manifest_sha256": "172dfd6b04f9a60c7d2cf4745d455bf0ff5a467f0480c28964d842ec877a7530",
+        "splits": {
+          "train": {
+            "histories": 3072,
+            "queries": 4608,
+            "snapshots": 3072,
+            "snapshot_size_float64": 396,
+            "histories_contact_on_all_six": 3072,
+            "queries_opened": 4608,
+            "oracle_switching_profile_goal_pairs": 78,
+            "profile_goal_pairs": 96,
+            "query_families": {
+              "single_pause": {
+                "profile_goal_pairs": 96,
+                "queries": 4608,
+                "oracle_switching_pairs": 78
+              },
+              "double_pause": {
+                "profile_goal_pairs": 0,
+                "queries": 0,
+                "oracle_switching_pairs": 0
+              }
+            }
+          },
+          "validation": {
+            "histories": 384,
+            "queries": 576,
+            "snapshots": 384,
+            "snapshot_size_float64": 396,
+            "histories_contact_on_all_six": 384,
+            "queries_opened": 576,
+            "oracle_switching_profile_goal_pairs": 21,
+            "profile_goal_pairs": 32,
+            "query_families": {
+              "single_pause": {
+                "profile_goal_pairs": 16,
+                "queries": 288,
+                "oracle_switching_pairs": 12
+              },
+              "double_pause": {
+                "profile_goal_pairs": 16,
+                "queries": 288,
+                "oracle_switching_pairs": 9
+              }
+            }
+          },
+          "test": {
+            "histories": 1024,
+            "queries": 1536,
+            "snapshots": 1024,
+            "snapshot_size_float64": 396,
+            "histories_contact_on_all_six": 1024,
+            "queries_opened": 1536,
+            "oracle_switching_profile_goal_pairs": 53,
+            "profile_goal_pairs": 64,
+            "query_families": {
+              "single_pause": {
+                "profile_goal_pairs": 32,
+                "queries": 768,
+                "oracle_switching_pairs": 29
+              },
+              "double_pause": {
+                "profile_goal_pairs": 32,
+                "queries": 768,
+                "oracle_switching_pairs": 24
+              }
+            }
+          }
+        },
+        "total_histories": 4480,
+        "total_queries": 6720,
+        "total_snapshots": 4480
+      }
+    },
+    "fixed_start_standard_prior": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_v1_formal/metrics.json",
+        "sha256": "1a59c8082b9bb2cede664bb5ff56c760388bd06073decad70c202de60519361d"
+      },
+      "dataset_manifest_sha256": "172dfd6b04f9a60c7d2cf4745d455bf0ff5a467f0480c28964d842ec877a7530",
+      "seeds": [
+        137,
+        263,
+        509
+      ],
+      "selected_epochs": [
+        40,
+        48,
+        40
+      ],
+      "heldout_damping_nm_s_per_rad": [
+        0.9865678046494822,
+        1.3299510670186674,
+        1.8314100866749667,
+        2.1760724913109515,
+        2.701629498742017,
+        3.239000402847506,
+        3.78927398417589,
+        4.320577960489922
+      ],
+      "test_count_histories": 1024,
+      "test_count_physical_queries": 1536,
+      "means_across_three_seeds": {
+        "prior": {
+          "all": {
+            "histories_with_goal": 2048.0,
+            "query_endpoint_rmse_rad": 0.0343441404402256,
+            "query_sweep_rmse_rad": 0.03196432006855806,
+            "query_observation_nll": -1.4681379795074463,
+            "query_endpoint_95_coverage": 1.0,
+            "query_endpoint_95_interval_width_rad": 0.5833633343378702,
+            "damping_centered_endpoint_rmse_rad": 0.00552862836048007,
+            "chosen_goal_mae_rad": 0.014594401230707335,
+            "chosen_squared_goal_error_rad2": 0.0002893410564724543,
+            "oracle_hit_rate": 0.24544270833333334,
+            "mean_regret_rad2": 0.00027428638005054864,
+            "speed_only_endpoint_shift_rms_rad": 0.0,
+            "speed_only_choice_flip_rate": 0.0
+          },
+          "disturbed": {
+            "query_endpoint_rmse_rad": 0.0343441404402256,
+            "query_sweep_rmse_rad": 0.03196432131032149,
+            "query_observation_nll": -1.4681379795074463,
+            "query_endpoint_95_coverage": 1.0,
+            "query_endpoint_95_interval_width_rad": 0.5833633542060852,
+            "damping_centered_endpoint_rmse_rad": 0.00552862836048007,
+            "chosen_goal_mae_rad": 0.014594401230707335,
+            "chosen_squared_goal_error_rad2": 0.0002893410564724542,
+            "oracle_hit_rate": 0.24544270833333334
+          }
+        },
+        "three_feedback": {
+          "all": {
+            "histories_with_goal": 2048.0,
+            "query_endpoint_rmse_rad": 0.015532521530985832,
+            "query_sweep_rmse_rad": 0.019457978506882984,
+            "query_observation_nll": -2.6457242170969644,
+            "query_endpoint_95_coverage": 0.9643012152777778,
+            "query_endpoint_95_interval_width_rad": 0.06281108781695366,
+            "damping_centered_endpoint_rmse_rad": 0.00483481795527041,
+            "chosen_goal_mae_rad": 0.008041770927025363,
+            "chosen_squared_goal_error_rad2": 0.00011330219457216327,
+            "oracle_hit_rate": 0.5203450520833334,
+            "mean_regret_rad2": 9.824751815025764e-05,
+            "speed_only_endpoint_shift_rms_rad": 0.013750823525091013,
+            "speed_only_choice_flip_rate": 0.3805338541666667
+          },
+          "disturbed": {
+            "query_endpoint_rmse_rad": 0.019228701169292133,
+            "query_sweep_rmse_rad": 0.024322702859838802,
+            "query_observation_nll": -2.2676217555999756,
+            "query_endpoint_95_coverage": 0.9360894097222222,
+            "query_endpoint_95_interval_width_rad": 0.07280705745021503,
+            "damping_centered_endpoint_rmse_rad": 0.004737593699246645,
+            "chosen_goal_mae_rad": 0.00918918575860249,
+            "chosen_squared_goal_error_rad2": 0.00014824445461974434,
+            "oracle_hit_rate": 0.48046875
+          },
+          "history_state": {
+            "prior_angle_rmse_rad": 0.006647772931804259,
+            "posterior_angle_rmse_rad": 0.001999131947134932
+          }
+        },
+        "six_feedback": {
+          "all": {
+            "histories_with_goal": 2048.0,
+            "query_endpoint_rmse_rad": 0.007204421019802491,
+            "query_sweep_rmse_rad": 0.007780054739365975,
+            "query_observation_nll": -3.4649455547332764,
+            "query_endpoint_95_coverage": 0.9781901041666666,
+            "query_endpoint_95_interval_width_rad": 0.036252698550621666,
+            "damping_centered_endpoint_rmse_rad": 0.0032875496738900742,
+            "chosen_goal_mae_rad": 0.005422136630036672,
+            "chosen_squared_goal_error_rad2": 5.088827172339093e-05,
+            "oracle_hit_rate": 0.6800130208333334,
+            "mean_regret_rad2": 3.583359530148531e-05,
+            "speed_only_endpoint_shift_rms_rad": 0.0023881751112639904,
+            "speed_only_choice_flip_rate": 0.10416666666666667
+          },
+          "disturbed": {
+            "query_endpoint_rmse_rad": 0.00718467232460777,
+            "query_sweep_rmse_rad": 0.007756211174031098,
+            "query_observation_nll": -3.465078035990397,
+            "query_endpoint_95_coverage": 0.9817708333333334,
+            "query_endpoint_95_interval_width_rad": 0.03687211871147156,
+            "damping_centered_endpoint_rmse_rad": 0.00318449130281806,
+            "chosen_goal_mae_rad": 0.005380285125239308,
+            "chosen_squared_goal_error_rad2": 4.906485329106504e-05,
+            "oracle_hit_rate": 0.6793619791666666
+          },
+          "history_state": {
+            "prior_angle_rmse_rad": 0.005783431387195985,
+            "posterior_angle_rmse_rad": 0.0019741753737131753
+          },
+          "by_query_family": {
+            "single_pause": {
+              "histories_with_goal": 1024.0,
+              "query_endpoint_rmse_rad": 0.007432158725957076,
+              "query_sweep_rmse_rad": 0.00789685919880867,
+              "query_observation_nll": -3.494021733601888,
+              "query_endpoint_95_coverage": 0.9747178819444445,
+              "query_endpoint_95_interval_width_rad": 0.03651250650485357,
+              "damping_centered_endpoint_rmse_rad": 0.0036229869971672692,
+              "chosen_goal_mae_rad": 0.005487755503998332,
+              "chosen_squared_goal_error_rad2": 5.42693958930023e-05,
+              "oracle_hit_rate": 0.7034505208333334,
+              "mean_regret_rad2": 3.820129671615076e-05
+            },
+            "double_pause": {
+              "histories_with_goal": 1024.0,
+              "query_endpoint_rmse_rad": 0.0069395084865391254,
+              "query_sweep_rmse_rad": 0.007659848779439926,
+              "query_observation_nll": -3.4358692169189453,
+              "query_endpoint_95_coverage": 0.981662326388889,
+              "query_endpoint_95_interval_width_rad": 0.035992893079916634,
+              "damping_centered_endpoint_rmse_rad": 0.002913281787186861,
+              "chosen_goal_mae_rad": 0.005356517756075013,
+              "chosen_squared_goal_error_rad2": 4.7507147553779577e-05,
+              "oracle_hit_rate": 0.6565755208333334,
+              "mean_regret_rad2": 3.346589388681987e-05
+            }
+          }
+        },
+        "no_dynamics_gain": {
+          "all": {
+            "histories_with_goal": 2048.0,
+            "query_endpoint_rmse_rad": 0.0343441404402256,
+            "query_sweep_rmse_rad": 0.03196432006855806,
+            "query_observation_nll": -1.4681379795074463,
+            "query_endpoint_95_coverage": 1.0,
+            "query_endpoint_95_interval_width_rad": 0.5833633343378702,
+            "damping_centered_endpoint_rmse_rad": 0.00552862836048007,
+            "chosen_goal_mae_rad": 0.014594401230707335,
+            "chosen_squared_goal_error_rad2": 0.0002893410564724543,
+            "oracle_hit_rate": 0.24544270833333334,
+            "mean_regret_rad2": 0.00027428638005054864,
+            "speed_only_endpoint_shift_rms_rad": 0.0,
+            "speed_only_choice_flip_rate": 0.0
+          },
+          "disturbed": {
+            "query_endpoint_rmse_rad": 0.0343441404402256,
+            "query_sweep_rmse_rad": 0.03196432131032149,
+            "query_observation_nll": -1.4681379795074463,
+            "query_endpoint_95_coverage": 1.0,
+            "query_endpoint_95_interval_width_rad": 0.5833633542060852,
+            "damping_centered_endpoint_rmse_rad": 0.00552862836048007,
+            "chosen_goal_mae_rad": 0.014594401230707335,
+            "chosen_squared_goal_error_rad2": 0.0002893410564724542,
+            "oracle_hit_rate": 0.24544270833333334
+          },
+          "history_state": {
+            "prior_angle_rmse_rad": 0.009703109816958507,
+            "posterior_angle_rmse_rad": 0.002081020579983791
+          }
+        },
+        "clear_cross_covariance": {
+          "all": {
+            "histories_with_goal": 2048.0,
+            "query_endpoint_rmse_rad": 0.007903237206240496,
+            "query_sweep_rmse_rad": 0.00831937479476134,
+            "query_observation_nll": -3.3211336930592856,
+            "query_endpoint_95_coverage": 0.9874674479166666,
+            "query_endpoint_95_interval_width_rad": 0.04629055907328924,
+            "damping_centered_endpoint_rmse_rad": 0.003012094646692276,
+            "chosen_goal_mae_rad": 0.005603867480976751,
+            "chosen_squared_goal_error_rad2": 5.666196194272835e-05,
+            "oracle_hit_rate": 0.6764322916666666,
+            "mean_regret_rad2": 4.1607285520822713e-05,
+            "speed_only_endpoint_shift_rms_rad": 0.0039047804505874715,
+            "speed_only_choice_flip_rate": 0.16536458333333334
+          },
+          "disturbed": {
+            "query_endpoint_rmse_rad": 0.007576017330090205,
+            "query_sweep_rmse_rad": 0.007929492586602768,
+            "query_observation_nll": -3.322150627772013,
+            "query_endpoint_95_coverage": 0.9907769097222223,
+            "query_endpoint_95_interval_width_rad": 0.047577099253733955,
+            "damping_centered_endpoint_rmse_rad": 0.002906210177267591,
+            "chosen_goal_mae_rad": 0.005445052637868405,
+            "chosen_squared_goal_error_rad2": 5.1756472103412574e-05,
+            "oracle_hit_rate": 0.6822916666666666
+          },
+          "history_state": {
+            "prior_angle_rmse_rad": 0.005808481325705846,
+            "posterior_angle_rmse_rad": 0.0019792690485094986
+          }
+        }
+      },
+      "paired_crossed_bootstrap": {
+        "prior_to_six_feedback": {
+          "all": {
+            "query_rmse_reduction_95_interval_rad": [
+              0.022345708217471838,
+              0.03144820397719741
+            ],
+            "chosen_goal_mae_reduction_95_interval_rad": [
+              0.005936473862017187,
+              0.012435841692421526
+            ]
+          },
+          "disturbed": {
+            "query_rmse_reduction_95_interval_rad": [
+              0.022527009900659322,
+              0.03130550850182772
+            ],
+            "chosen_goal_mae_reduction_95_interval_rad": [
+              0.006105720713280747,
+              0.01236304227468248
+            ]
+          }
+        },
+        "three_feedback_to_six_feedback": {
+          "all": {
+            "query_rmse_reduction_95_interval_rad": [
+              0.006639953446574509,
+              0.009975824132561683
+            ],
+            "chosen_goal_mae_reduction_95_interval_rad": [
+              0.002007312508248926,
+              0.0032821685204314503
+            ]
+          },
+          "disturbed": {
+            "query_rmse_reduction_95_interval_rad": [
+              0.009989321255125106,
+              0.014056796673685312
+            ],
+            "chosen_goal_mae_reduction_95_interval_rad": [
+              0.003052391958444522,
+              0.004566657026784752
+            ]
+          }
+        },
+        "no_dynamics_gain_to_six_feedback": {
+          "all": {
+            "query_rmse_reduction_95_interval_rad": [
+              0.022345708217471838,
+              0.03144820397719741
+            ],
+            "chosen_goal_mae_reduction_95_interval_rad": [
+              0.005936473862017187,
+              0.012435841692421526
+            ]
+          },
+          "disturbed": {
+            "query_rmse_reduction_95_interval_rad": [
+              0.022527009900659322,
+              0.03130550850182772
+            ],
+            "chosen_goal_mae_reduction_95_interval_rad": [
+              0.006105720713280747,
+              0.01236304227468248
+            ]
+          }
+        },
+        "clear_cross_covariance_to_six_feedback": {
+          "all": {
+            "query_rmse_reduction_95_interval_rad": [
+              0.000334026210475713,
+              0.0010958528961054982
+            ],
+            "chosen_goal_mae_reduction_95_interval_rad": [
+              -1.5943781430603306e-05,
+              0.0004064871734670416
+            ]
+          },
+          "disturbed": {
+            "query_rmse_reduction_95_interval_rad": [
+              9.410169441252947e-05,
+              0.0006972992792725564
+            ],
+            "chosen_goal_mae_reduction_95_interval_rad": [
+              -0.00010982920224611716,
+              0.0002524515521695387
+            ]
+          }
+        }
+      },
+      "per_seed": {
+        "137": {
+          "source": {
+            "path": "MTS3/outputs/joint_kalman/kitchen_v1_formal/seed-137/heldout.json",
+            "sha256": "3643f27374ca4ec70f484d9d4f94ab122434a25448c3aa03fa69b025fa547901"
+          },
+          "three_feedback": {
+            "query_endpoint_rmse_rad": 0.013947578147053719,
+            "query_sweep_rmse_rad": 0.018365710973739624,
+            "query_observation_nll": -2.7768754959106445,
+            "query_endpoint_95_coverage": 0.947265625,
+            "query_endpoint_95_interval_width_rad": 0.05085867643356323,
+            "damping_centered_endpoint_rmse_rad": 0.0064727240242064,
+            "chosen_goal_mae_rad": 0.0077100776317130925,
+            "chosen_squared_goal_error_rad2": 0.00011492740120469657,
+            "oracle_hit_rate": 0.552734375
+          },
+          "six_feedback": {
+            "query_endpoint_rmse_rad": 0.0072346944361925125,
+            "query_sweep_rmse_rad": 0.008199159055948257,
+            "query_observation_nll": -3.454190254211426,
+            "query_endpoint_95_coverage": 0.9851888020833334,
+            "query_endpoint_95_interval_width_rad": 0.038618676364421844,
+            "damping_centered_endpoint_rmse_rad": 0.0031423179898411036,
+            "chosen_goal_mae_rad": 0.005410889395566707,
+            "chosen_squared_goal_error_rad2": 4.76165273295669e-05,
+            "oracle_hit_rate": 0.66357421875
+          }
+        },
+        "263": {
+          "source": {
+            "path": "MTS3/outputs/joint_kalman/kitchen_v1_formal/seed-263/heldout.json",
+            "sha256": "7571d667797eb7fdf6ffaa2ff472ba4b8bdb956c37b755a311d9804a33f6566a"
+          },
+          "three_feedback": {
+            "query_endpoint_rmse_rad": 0.01688029244542122,
+            "query_sweep_rmse_rad": 0.018428798764944077,
+            "query_observation_nll": -2.441082000732422,
+            "query_endpoint_95_coverage": 0.986328125,
+            "query_endpoint_95_interval_width_rad": 0.07816532999277115,
+            "damping_centered_endpoint_rmse_rad": 0.0036581133026629686,
+            "chosen_goal_mae_rad": 0.008281688070818288,
+            "chosen_squared_goal_error_rad2": 0.00011234677985236209,
+            "oracle_hit_rate": 0.494140625
+          },
+          "six_feedback": {
+            "query_endpoint_rmse_rad": 0.007109085097908974,
+            "query_sweep_rmse_rad": 0.007621880155056715,
+            "query_observation_nll": -3.4431097507476807,
+            "query_endpoint_95_coverage": 0.9845377604166666,
+            "query_endpoint_95_interval_width_rad": 0.03707534447312355,
+            "damping_centered_endpoint_rmse_rad": 0.0030227990355342627,
+            "chosen_goal_mae_rad": 0.005229855596115511,
+            "chosen_squared_goal_error_rad2": 4.6913117386829874e-05,
+            "oracle_hit_rate": 0.69921875
+          }
+        },
+        "509": {
+          "source": {
+            "path": "MTS3/outputs/joint_kalman/kitchen_v1_formal/seed-509/heldout.json",
+            "sha256": "f7b64e980be275d6db496d4cda30828ced7fe906f81ab8a4cf138c857706ecbd"
+          },
+          "three_feedback": {
+            "query_endpoint_rmse_rad": 0.01576969400048256,
+            "query_sweep_rmse_rad": 0.021579425781965256,
+            "query_observation_nll": -2.719215154647827,
+            "query_endpoint_95_coverage": 0.9593098958333334,
+            "query_endpoint_95_interval_width_rad": 0.059409257024526596,
+            "damping_centered_endpoint_rmse_rad": 0.00437361653894186,
+            "chosen_goal_mae_rad": 0.008133547078544712,
+            "chosen_squared_goal_error_rad2": 0.00011263240265943118,
+            "oracle_hit_rate": 0.51416015625
+          },
+          "six_feedback": {
+            "query_endpoint_rmse_rad": 0.007269483525305986,
+            "query_sweep_rmse_rad": 0.007519125007092953,
+            "query_observation_nll": -3.4975366592407227,
+            "query_endpoint_95_coverage": 0.96484375,
+            "query_endpoint_95_interval_width_rad": 0.03306407481431961,
+            "damping_centered_endpoint_rmse_rad": 0.003697531996294856,
+            "chosen_goal_mae_rad": 0.005625664898427797,
+            "chosen_squared_goal_error_rad2": 5.813517045377604e-05,
+            "oracle_hit_rate": 0.67724609375
+          }
+        }
+      }
+    },
+    "fixed_start_empirical_prior": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_v1_formal/empirical_prior_diagnostic.json",
+        "sha256": "97e63df1b8c67285e7c5b1c3ad6b0bffa364b08ba03fc4652e1994030b40f5b9"
+      },
+      "dataset_manifest_sha256": "172dfd6b04f9a60c7d2cf4745d455bf0ff5a467f0480c28964d842ec877a7530",
+      "records": [
+        {
+          "seed": 137,
+          "training_prior_mean": -0.18619714677333832,
+          "training_prior_std": 0.0774424597620964,
+          "prior": {
+            "all": {
+              "query_endpoint_rmse_rad": 0.007676003035157919,
+              "query_sweep_rmse_rad": 0.009062197990715504,
+              "query_observation_nll": -3.367323160171509,
+              "query_endpoint_95_coverage": 0.990234375,
+              "query_endpoint_95_interval_width_rad": 0.042090654373168945,
+              "damping_centered_endpoint_rmse_rad": 0.00552862836048007,
+              "chosen_goal_mae_rad": 0.005795587554518226,
+              "chosen_squared_goal_error_rad2": 5.388812624655945e-05,
+              "oracle_hit_rate": 0.626953125
+            }
+          },
+          "three_feedback": {
+            "all": {
+              "query_endpoint_rmse_rad": 0.009091723710298538,
+              "query_sweep_rmse_rad": 0.010230283252894878,
+              "query_observation_nll": -3.264822244644165,
+              "query_endpoint_95_coverage": 0.9602864583333334,
+              "query_endpoint_95_interval_width_rad": 0.0370955727994442,
+              "damping_centered_endpoint_rmse_rad": 0.005877979099750519,
+              "chosen_goal_mae_rad": 0.00633491197236492,
+              "chosen_squared_goal_error_rad2": 7.216533071811066e-05,
+              "oracle_hit_rate": 0.615234375
+            }
+          },
+          "six_feedback": {
+            "all": {
+              "query_endpoint_rmse_rad": 0.007021728437393904,
+              "query_sweep_rmse_rad": 0.008216019719839096,
+              "query_observation_nll": -3.4548661708831787,
+              "query_endpoint_95_coverage": 0.9827473958333334,
+              "query_endpoint_95_interval_width_rad": 0.03450239822268486,
+              "damping_centered_endpoint_rmse_rad": 0.003948166035115719,
+              "chosen_goal_mae_rad": 0.005467662687017178,
+              "chosen_squared_goal_error_rad2": 4.8987038167493116e-05,
+              "oracle_hit_rate": 0.6572265625
+            }
+          },
+          "clear_cross_covariance": {
+            "all": {
+              "query_endpoint_rmse_rad": 0.0071042608469724655,
+              "query_sweep_rmse_rad": 0.008276648819446564,
+              "query_observation_nll": -3.4503209590911865,
+              "query_endpoint_95_coverage": 0.98291015625,
+              "query_endpoint_95_interval_width_rad": 0.035535551607608795,
+              "damping_centered_endpoint_rmse_rad": 0.003996091894805431,
+              "chosen_goal_mae_rad": 0.005460304319394817,
+              "chosen_squared_goal_error_rad2": 4.929164409069419e-05,
+              "oracle_hit_rate": 0.6591796875
+            }
+          }
+        },
+        {
+          "seed": 263,
+          "training_prior_mean": 0.20947571098804474,
+          "training_prior_std": 0.028096552938222885,
+          "prior": {
+            "all": {
+              "query_endpoint_rmse_rad": 0.007634642068296671,
+              "query_sweep_rmse_rad": 0.008754934184253216,
+              "query_observation_nll": -3.300215721130371,
+              "query_endpoint_95_coverage": 0.9830729166666666,
+              "query_endpoint_95_interval_width_rad": 0.04261932894587517,
+              "damping_centered_endpoint_rmse_rad": 0.00552862836048007,
+              "chosen_goal_mae_rad": 0.005914442022604032,
+              "chosen_squared_goal_error_rad2": 6.31819818507108e-05,
+              "oracle_hit_rate": 0.6484375
+            }
+          },
+          "three_feedback": {
+            "all": {
+              "query_endpoint_rmse_rad": 0.007416992913931608,
+              "query_sweep_rmse_rad": 0.010500781238079071,
+              "query_observation_nll": -3.2017619609832764,
+              "query_endpoint_95_coverage": 0.9918619791666666,
+              "query_endpoint_95_interval_width_rad": 0.03798588365316391,
+              "damping_centered_endpoint_rmse_rad": 0.004928526468575001,
+              "chosen_goal_mae_rad": 0.005716732293334994,
+              "chosen_squared_goal_error_rad2": 5.1242931968396785e-05,
+              "oracle_hit_rate": 0.634765625
+            }
+          },
+          "six_feedback": {
+            "all": {
+              "query_endpoint_rmse_rad": 0.006819922477006912,
+              "query_sweep_rmse_rad": 0.009516654536128044,
+              "query_observation_nll": -3.2644574642181396,
+              "query_endpoint_95_coverage": 0.9837239583333334,
+              "query_endpoint_95_interval_width_rad": 0.032378144562244415,
+              "damping_centered_endpoint_rmse_rad": 0.003759356215596199,
+              "chosen_goal_mae_rad": 0.005442853630858474,
+              "chosen_squared_goal_error_rad2": 4.7105592688579324e-05,
+              "oracle_hit_rate": 0.658203125
+            }
+          },
+          "clear_cross_covariance": {
+            "all": {
+              "query_endpoint_rmse_rad": 0.006665974855422974,
+              "query_sweep_rmse_rad": 0.009197095409035683,
+              "query_observation_nll": -3.3484158515930176,
+              "query_endpoint_95_coverage": 0.9910481770833334,
+              "query_endpoint_95_interval_width_rad": 0.03735218569636345,
+              "damping_centered_endpoint_rmse_rad": 0.00388699839822948,
+              "chosen_goal_mae_rad": 0.005409551482107722,
+              "chosen_squared_goal_error_rad2": 4.699018174432106e-05,
+              "oracle_hit_rate": 0.6630859375
+            }
+          }
+        },
+        {
+          "seed": 509,
+          "training_prior_mean": -0.2626219689846039,
+          "training_prior_std": 0.03277074173092842,
+          "prior": {
+            "all": {
+              "query_endpoint_rmse_rad": 0.008105115965008736,
+              "query_sweep_rmse_rad": 0.008805417455732822,
+              "query_observation_nll": -3.3654580116271973,
+              "query_endpoint_95_coverage": 0.9609375,
+              "query_endpoint_95_interval_width_rad": 0.035902250558137894,
+              "damping_centered_endpoint_rmse_rad": 0.00552862836048007,
+              "chosen_goal_mae_rad": 0.006296191073043598,
+              "chosen_squared_goal_error_rad2": 7.752172356511075e-05,
+              "oracle_hit_rate": 0.638671875
+            }
+          },
+          "three_feedback": {
+            "all": {
+              "query_endpoint_rmse_rad": 0.00728246895596385,
+              "query_sweep_rmse_rad": 0.008873438462615013,
+              "query_observation_nll": -3.287318468093872,
+              "query_endpoint_95_coverage": 0.9783528645833334,
+              "query_endpoint_95_interval_width_rad": 0.03288118913769722,
+              "damping_centered_endpoint_rmse_rad": 0.005121487192809582,
+              "chosen_goal_mae_rad": 0.0056273845332461304,
+              "chosen_squared_goal_error_rad2": 5.0650790589149984e-05,
+              "oracle_hit_rate": 0.64208984375
+            }
+          },
+          "six_feedback": {
+            "all": {
+              "query_endpoint_rmse_rad": 0.006900202948600054,
+              "query_sweep_rmse_rad": 0.007847457192838192,
+              "query_observation_nll": -3.410426139831543,
+              "query_endpoint_95_coverage": 0.9710286458333334,
+              "query_endpoint_95_interval_width_rad": 0.031155308708548546,
+              "damping_centered_endpoint_rmse_rad": 0.004372742958366871,
+              "chosen_goal_mae_rad": 0.005513097776574955,
+              "chosen_squared_goal_error_rad2": 5.12833215818794e-05,
+              "oracle_hit_rate": 0.66357421875
+            }
+          },
+          "clear_cross_covariance": {
+            "all": {
+              "query_endpoint_rmse_rad": 0.006903566420078278,
+              "query_sweep_rmse_rad": 0.007766042836010456,
+              "query_observation_nll": -3.4607715606689453,
+              "query_endpoint_95_coverage": 0.9752604166666666,
+              "query_endpoint_95_interval_width_rad": 0.032657116651535034,
+              "damping_centered_endpoint_rmse_rad": 0.004361127968877554,
+              "chosen_goal_mae_rad": 0.005490403981865011,
+              "chosen_squared_goal_error_rad2": 5.164351884538703e-05,
+              "oracle_hit_rate": 0.66650390625
+            }
+          }
+        }
+      ],
+      "paired_crossed_bootstrap": {
+        "prior_to_six_feedback": {
+          "all": {
+            "query_rmse_reduction_95_interval_rad": [
+              -0.0006610363954678177,
+              0.0021385475993156437
+            ],
+            "chosen_goal_mae_reduction_95_interval_rad": [
+              -0.00021978958061568644,
+              0.0014311574290568057
+            ]
+          },
+          "disturbed": {
+            "query_rmse_reduction_95_interval_rad": [
+              -0.0015285624423995614,
+              0.0025277772219851613
+            ],
+            "chosen_goal_mae_reduction_95_interval_rad": [
+              -0.00070746488836369,
+              0.0016514011850292645
+            ]
+          }
+        },
+        "three_feedback_to_six_feedback": {
+          "all": {
+            "query_rmse_reduction_95_interval_rad": [
+              0.00048162747407332063,
+              0.0014682185137644412
+            ],
+            "chosen_goal_mae_reduction_95_interval_rad": [
+              9.398666691954009e-05,
+              0.0007889126906539596
+            ]
+          },
+          "disturbed": {
+            "query_rmse_reduction_95_interval_rad": [
+              0.000520754384342581,
+              0.0019518909160979095
+            ],
+            "chosen_goal_mae_reduction_95_interval_rad": [
+              -5.054530704265368e-05,
+              0.0009708858480891811
+            ]
+          }
+        },
+        "clear_cross_covariance_to_six_feedback": {
+          "all": {
+            "query_rmse_reduction_95_interval_rad": [
+              -0.00013289175694808364,
+              8.313992293551566e-05
+            ],
+            "chosen_goal_mae_reduction_95_interval_rad": [
+              -0.00013207693259502333,
+              9.811459354780596e-05
+            ]
+          },
+          "disturbed": {
+            "query_rmse_reduction_95_interval_rad": [
+              -0.00021874712547287345,
+              5.551347276195887e-05
+            ],
+            "chosen_goal_mae_reduction_95_interval_rad": [
+              -0.00020302019804040037,
+              0.0001248820211321561
+            ]
+          }
+        }
+      },
+      "all_means_across_three_seeds": {
+        "prior": {
+          "histories_with_goal": 2048,
+          "query_endpoint_rmse_rad": 0.007805253689487775,
+          "query_sweep_rmse_rad": 0.008874183210233847,
+          "query_observation_nll": -3.344332297643026,
+          "query_endpoint_95_coverage": 0.9780815972222222,
+          "query_endpoint_95_interval_width_rad": 0.04020407795906067,
+          "damping_centered_endpoint_rmse_rad": 0.00552862836048007,
+          "chosen_goal_mae_rad": 0.006002073550055285,
+          "chosen_squared_goal_error_rad2": 6.486394388746033e-05,
+          "oracle_hit_rate": 0.6380208333333334,
+          "mean_regret_rad2": 4.98092674655547e-05,
+          "speed_only_endpoint_shift_rms_rad": 0.0,
+          "speed_only_choice_flip_rate": 0.0
+        },
+        "three_feedback": {
+          "histories_with_goal": 2048,
+          "query_endpoint_rmse_rad": 0.007930395193397999,
+          "query_sweep_rmse_rad": 0.009868167651196321,
+          "query_observation_nll": -3.251300891240438,
+          "query_endpoint_95_coverage": 0.9768337673611112,
+          "query_endpoint_95_interval_width_rad": 0.035987548530101776,
+          "damping_centered_endpoint_rmse_rad": 0.005309330920378367,
+          "chosen_goal_mae_rad": 0.005893009599648682,
+          "chosen_squared_goal_error_rad2": 5.8019684425219144e-05,
+          "oracle_hit_rate": 0.6306966145833334,
+          "mean_regret_rad2": 4.296500800331351e-05,
+          "speed_only_endpoint_shift_rms_rad": 0.004197545427208145,
+          "speed_only_choice_flip_rate": 0.19010416666666666
+        },
+        "six_feedback": {
+          "histories_with_goal": 2048,
+          "query_endpoint_rmse_rad": 0.006913951287666957,
+          "query_sweep_rmse_rad": 0.00852671048293511,
+          "query_observation_nll": -3.3765832583109536,
+          "query_endpoint_95_coverage": 0.9791666666666667,
+          "query_endpoint_95_interval_width_rad": 0.03267861716449261,
+          "damping_centered_endpoint_rmse_rad": 0.004026755069692929,
+          "chosen_goal_mae_rad": 0.0054745380314835355,
+          "chosen_squared_goal_error_rad2": 4.912531747931728e-05,
+          "oracle_hit_rate": 0.65966796875,
+          "mean_regret_rad2": 3.4070641057411653e-05,
+          "speed_only_endpoint_shift_rms_rad": 0.003621043055318296,
+          "speed_only_choice_flip_rate": 0.18391927083333334
+        },
+        "clear_cross_covariance": {
+          "histories_with_goal": 2048,
+          "query_endpoint_rmse_rad": 0.006891267374157906,
+          "query_sweep_rmse_rad": 0.0084132623548309,
+          "query_observation_nll": -3.4198361237843833,
+          "query_endpoint_95_coverage": 0.9830729166666666,
+          "query_endpoint_95_interval_width_rad": 0.03518161798516909,
+          "damping_centered_endpoint_rmse_rad": 0.004081406087304155,
+          "chosen_goal_mae_rad": 0.005453419927789183,
+          "chosen_squared_goal_error_rad2": 4.930844822680076e-05,
+          "oracle_hit_rate": 0.6629231770833334,
+          "mean_regret_rad2": 3.425377180489513e-05,
+          "speed_only_endpoint_shift_rms_rad": 0.003507932764478028,
+          "speed_only_choice_flip_rate": 0.17057291666666666
+        }
+      }
+    },
+    "closed_loop": {
+      "source": {
+        "path": "MTS3/outputs/joint_kalman/kitchen_v1_closed_loop/metrics.json",
+        "sha256": "3c193951f69af5771b5a0fd551f4657c2d7e40cc2f2faa2ca45fd2f10347c618"
+      },
+      "design": {
+        "dataset_manifest_sha256": "172dfd6b04f9a60c7d2cf4745d455bf0ff5a467f0480c28964d842ec877a7530",
+        "dataset": "datasets/kitchen_gainhip_v1",
+        "split": "test",
+        "seeds": [
+          137,
+          263,
+          509
+        ],
+        "goals_rad": [
+          0.87,
+          0.92
+        ],
+        "probes": [
+          "uniform",
+          "slow_then_fast"
+        ],
+        "damping_nm_s_per_rad": [
+          0.9865678046494822,
+          1.3299510670186674,
+          1.8314100866749667,
+          2.1760724913109515,
+          2.701629498742017,
+          3.239000402847506,
+          3.78927398417589,
+          4.320577960489922
+        ],
+        "case_shape": [
+          8,
+          32,
+          2,
+          2
+        ],
+        "initial_snapshots": 1024,
+        "checkpoints_sha256": {
+          "137": "9b0511d9b2647aab1a48c507f5687d9cc8c9e666ae8461947e68a40ac648cd16",
+          "263": "2df0de51d4145bedf1d99f44702249c30a6125b483bfe43192b653bf5671f5fb",
+          "509": "026e6930d890b9cd4b5b8ef16eb7393c720452e31a8e183bdb6b097a488449fe"
+        },
+        "prior_source": "MTS3/outputs/joint_kalman/kitchen_v1_formal/empirical_prior_diagnostic.json",
+        "training_empirical_priors": {
+          "137": {
+            "mean": -0.18619714677333832,
+            "std": 0.0774424597620964
+          },
+          "263": {
+            "mean": 0.20947571098804474,
+            "std": 0.028096552938222885
+          },
+          "509": {
+            "mean": -0.2626219689846039,
+            "std": 0.03277074173092842
+          }
+        },
+        "initial_observation_budgets": [
+          3,
+          6
+        ],
+        "physical_history_steps": 18,
+        "replan_after_control_steps": [
+          18,
+          24,
+          30,
+          36
+        ],
+        "continuation_steps": 30,
+        "pull_steps": 24,
+        "subsequent_observations_per_control_step": 1,
+        "candidate_source": "frozen per-profile query endpoints with a live pull and release continuation",
+        "control_step_seconds": 0.04,
+        "sensor_noise_seed": 608719,
+        "run_id": "59d622c9c3e462a7f6e1c518c98ca9e685712abd44cb2b53c19b4a83a6ec5e45"
+      },
+      "all": {
+        "paired_rollouts": 6144,
+        "three_feedback": {
+          "goal_mae_rad": 0.005202365805982872,
+          "goal_bias_rad": 0.0015264750890463521,
+          "mean_actual_task_cost_rad2": 5.0564949240161496e-05
+        },
+        "six_feedback": {
+          "goal_mae_rad": 0.00515127526338446,
+          "goal_bias_rad": 0.0012944447792016228,
+          "mean_actual_task_cost_rad2": 4.970923726874561e-05
+        },
+        "goal_mae_reduction_rad": 5.109054259841262e-05,
+        "task_cost_reduction_rad2": 8.557119714159034e-07,
+        "goal_mae_reduction_crossed_95_interval_rad": [
+          6.843950137794447e-06,
+          0.00010295432941420799
+        ],
+        "task_cost_reduction_crossed_95_interval_rad2": [
+          1.2218449897733174e-07,
+          1.6683719560459768e-06
+        ],
+        "fraction_six_lower_error": 0.13151041666666666,
+        "fraction_equal_error": 0.7381184895833334
+      },
+      "speed_disturbed": {
+        "paired_rollouts": 3072,
+        "three_feedback": {
+          "goal_mae_rad": 0.004728915035049402,
+          "goal_bias_rad": 2.9269476052754028e-05,
+          "mean_actual_task_cost_rad2": 3.9346824315334936e-05
+        },
+        "six_feedback": {
+          "goal_mae_rad": 0.004734446340958975,
+          "goal_bias_rad": -0.00024756019273265104,
+          "mean_actual_task_cost_rad2": 3.934715562546633e-05
+        },
+        "goal_mae_reduction_rad": -5.531305909573631e-06,
+        "task_cost_reduction_rad2": -3.313101313966476e-10,
+        "goal_mae_reduction_crossed_95_interval_rad": [
+          -7.950376872818597e-05,
+          7.265469248024749e-05
+        ],
+        "task_cost_reduction_crossed_95_interval_rad2": [
+          -1.058452668472803e-06,
+          1.1501319383481359e-06
+        ],
+        "fraction_six_lower_error": 0.140625,
+        "fraction_equal_error": 0.7194010416666666
+      },
+      "zero_initial_speed": {
+        "paired_rollouts": 3072,
+        "three_feedback": {
+          "goal_mae_rad": 0.005675816576916344,
+          "goal_bias_rad": 0.00302368070203995,
+          "mean_actual_task_cost_rad2": 6.178307416498806e-05
+        },
+        "six_feedback": {
+          "goal_mae_rad": 0.005568104185809944,
+          "goal_bias_rad": 0.002836449751135896,
+          "mean_actual_task_cost_rad2": 6.007131891202486e-05
+        },
+        "goal_mae_reduction_rad": 0.00010771239110639887,
+        "task_cost_reduction_rad2": 1.7117552529632037e-06,
+        "goal_mae_reduction_crossed_95_interval_rad": [
+          4.0152803086732705e-05,
+          0.00018282045808741838
+        ],
+        "task_cost_reduction_crossed_95_interval_rad2": [
+          4.498382698141389e-07,
+          3.172194046343543e-06
+        ],
+        "fraction_six_lower_error": 0.12239583333333333,
+        "fraction_equal_error": 0.7568359375
+      },
+      "by_goal": {
+        "0.87": {
+          "paired_rollouts": 3072,
+          "three_feedback": {
+            "goal_mae_rad": 0.0038958701799651474,
+            "goal_bias_rad": -0.0008253525536191388,
+            "mean_actual_task_cost_rad2": 2.283103546289128e-05
+          },
+          "six_feedback": {
+            "goal_mae_rad": 0.003903238917946316,
+            "goal_bias_rad": -0.0009480021350633137,
+            "mean_actual_task_cost_rad2": 2.2931759733463004e-05
+          },
+          "goal_mae_reduction_rad": -7.368737981168364e-06,
+          "task_cost_reduction_rad2": -1.0072427057172744e-07,
+          "goal_mae_reduction_crossed_95_interval_rad": [
+            -5.555983474151879e-05,
+            4.7350166212738084e-05
+          ],
+          "task_cost_reduction_crossed_95_interval_rad2": [
+            -7.80969450732088e-07,
+            7.251206519650632e-07
+          ],
+          "fraction_six_lower_error": 0.09635416666666667,
+          "fraction_equal_error": 0.8017578125
+        },
+        "0.92": {
+          "paired_rollouts": 3072,
+          "three_feedback": {
+            "goal_mae_rad": 0.006508861432000597,
+            "goal_bias_rad": 0.0038783027317118427,
+            "mean_actual_task_cost_rad2": 7.829886301743173e-05
+          },
+          "six_feedback": {
+            "goal_mae_rad": 0.006399311608822604,
+            "goal_bias_rad": 0.003536891693466559,
+            "mean_actual_task_cost_rad2": 7.64867148040282e-05
+          },
+          "goal_mae_reduction_rad": 0.0001095498231779936,
+          "task_cost_reduction_rad2": 1.8121482134035338e-06,
+          "goal_mae_reduction_crossed_95_interval_rad": [
+            4.009856991021542e-05,
+            0.00018627069371357873
+          ],
+          "task_cost_reduction_crossed_95_interval_rad2": [
+            5.51188853707474e-07,
+            3.18704968355046e-06
+          ],
+          "fraction_six_lower_error": 0.16666666666666666,
+          "fraction_equal_error": 0.6744791666666666
+        }
+      },
+      "by_probe": {
+        "uniform": {
+          "paired_rollouts": 3072,
+          "three_feedback": {
+            "goal_mae_rad": 0.0052765626904533736,
+            "goal_bias_rad": 0.001236369445928214,
+            "mean_actual_task_cost_rad2": 5.2291467166482464e-05
+          },
+          "six_feedback": {
+            "goal_mae_rad": 0.005321158021043294,
+            "goal_bias_rad": 0.001226148909630119,
+            "mean_actual_task_cost_rad2": 5.2873366344352776e-05
+          },
+          "goal_mae_reduction_rad": -4.459533058992182e-05,
+          "task_cost_reduction_rad2": -5.818991778703144e-07,
+          "goal_mae_reduction_crossed_95_interval_rad": [
+            -0.00012311076643619308,
+            2.4875903137976227e-05
+          ],
+          "task_cost_reduction_crossed_95_interval_rad2": [
+            -1.941683824825428e-06,
+            6.263360630673998e-07
+          ],
+          "fraction_six_lower_error": 0.10514322916666667,
+          "fraction_equal_error": 0.7750651041666666
+        },
+        "slow_then_fast": {
+          "paired_rollouts": 3072,
+          "three_feedback": {
+            "goal_mae_rad": 0.005128168921512372,
+            "goal_bias_rad": 0.0018165807321644902,
+            "mean_actual_task_cost_rad2": 4.883843131384054e-05
+          },
+          "six_feedback": {
+            "goal_mae_rad": 0.004981392505725625,
+            "goal_bias_rad": 0.001362740648773126,
+            "mean_actual_task_cost_rad2": 4.654510819313842e-05
+          },
+          "goal_mae_reduction_rad": 0.00014677641578674707,
+          "task_cost_reduction_rad2": 2.293323120702121e-06,
+          "goal_mae_reduction_crossed_95_interval_rad": [
+            6.568353308632232e-05,
+            0.00023522434326140278
+          ],
+          "task_cost_reduction_crossed_95_interval_rad2": [
+            9.900354525487112e-07,
+            3.734063075913999e-06
+          ],
+          "fraction_six_lower_error": 0.15787760416666666,
+          "fraction_equal_error": 0.701171875
+        }
+      },
+      "by_seed": {
+        "137": {
+          "paired_rollouts": 2048,
+          "three_feedback": {
+            "goal_mae_rad": 0.005256777992359999,
+            "goal_bias_rad": 0.0009526472696426663,
+            "mean_actual_task_cost_rad2": 5.1238225869936225e-05
+          },
+          "six_feedback": {
+            "goal_mae_rad": 0.0052802102421527376,
+            "goal_bias_rad": 0.0008749510204838675,
+            "mean_actual_task_cost_rad2": 5.22057005148694e-05
+          },
+          "goal_mae_reduction_rad": -2.343224979273927e-05,
+          "task_cost_reduction_rad2": -9.674746449331774e-07,
+          "goal_mae_reduction_crossed_95_interval_rad": [
+            -0.00014657968713757016,
+            7.482363685197305e-05
+          ],
+          "task_cost_reduction_crossed_95_interval_rad2": [
+            -6.39987366451801e-06,
+            1.4242360456901896e-06
+          ],
+          "fraction_six_lower_error": 0.15234375,
+          "fraction_equal_error": 0.681640625
+        },
+        "263": {
+          "paired_rollouts": 2048,
+          "three_feedback": {
+            "goal_mae_rad": 0.00491715780149199,
+            "goal_bias_rad": 0.0010119962637837932,
+            "mean_actual_task_cost_rad2": 4.492470681243321e-05
+          },
+          "six_feedback": {
+            "goal_mae_rad": 0.0049492439679736135,
+            "goal_bias_rad": 0.000927806323457825,
+            "mean_actual_task_cost_rad2": 4.532344545971023e-05
+          },
+          "goal_mae_reduction_rad": -3.2086166481622126e-05,
+          "task_cost_reduction_rad2": -3.987386472770141e-07,
+          "goal_mae_reduction_crossed_95_interval_rad": [
+            -0.00010443432163975279,
+            2.540469952930746e-05
+          ],
+          "task_cost_reduction_crossed_95_interval_rad2": [
+            -1.7967270830570455e-06,
+            6.623188929842468e-07
+          ],
+          "fraction_six_lower_error": 0.08837890625,
+          "fraction_equal_error": 0.8076171875
+        },
+        "509": {
+          "paired_rollouts": 2048,
+          "three_feedback": {
+            "goal_mae_rad": 0.005433161624096628,
+            "goal_bias_rad": 0.002614781733712597,
+            "mean_actual_task_cost_rad2": 5.5531915038115063e-05
+          },
+          "six_feedback": {
+            "goal_mae_rad": 0.005224371580027028,
+            "goal_bias_rad": 0.0020805769936631754,
+            "mean_actual_task_cost_rad2": 5.159856583165717e-05
+          },
+          "goal_mae_reduction_rad": 0.00020879004406959925,
+          "task_cost_reduction_rad2": 3.933349206457901e-06,
+          "goal_mae_reduction_crossed_95_interval_rad": [
+            9.987560810823034e-05,
+            0.00035106532723687954
+          ],
+          "task_cost_reduction_crossed_95_interval_rad2": [
+            1.4464235940082131e-06,
+            9.309833960275554e-06
+          ],
+          "fraction_six_lower_error": 0.15380859375,
+          "fraction_equal_error": 0.72509765625
+        }
+      },
+      "fraction_choices_differ_by_replan": [
+        0.20100911458333334,
+        0.050944010416666664,
+        0.03271484375,
+        0.030598958333333332
+      ],
+      "angle_estimation_rmse_rad_initial_and_after_six_new_observations": {
+        "3": [
+          0.006181527874805965,
+          0.0015611655685738384
+        ],
+        "6": [
+          0.0017819998415254388,
+          0.0015435210726328522
+        ]
+      },
+      "pull_step_contact_fraction": 1.0,
+      "elapsed_seconds": 108.92873279999185
+    }
+  }
+}

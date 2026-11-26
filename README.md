@@ -49,7 +49,9 @@ python -m experiments.frankaKitchen.gainhip_kitchen_v1_closed_loop_exp --workers
 
 数据写入 `datasets/kitchen_gainhip_v1`，权重和评估写入 `outputs/joint_kalman`。已有 v1 数据时，可用 `--dataset` 指向其冻结清单所在目录。
 
-## 实验范围
+## 实验结果
+
+从低维精确后验到 Kitchen v1 正式闭环，逐项列出 4.1–4.5 的验证结果、对照设置和仍待验证的结论。[实验报告](docs/experiment-results.md) · [指标汇总 JSON](docs/experiment-metrics.json)
 
 正式数据有 30 档阻尼，按 16/6/8 档划分训练、验证和测试，共 4,480 条探测历史和 6,720 条固定起点查询。每条探测历史附完整续段快照。使用训练集经验先验，3 次增加到 6 次反馈时，固定起点查询终点 RMSE 从 0.00793 降到 0.00691 rad。以实际门角评估开门闭环时，开幅 MAE 从 0.005202 降到 0.005151 rad，平方任务成本平均下降 1.69%。这个闭环结果取三个模型和两个开幅目标。
 
