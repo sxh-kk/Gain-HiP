@@ -125,3 +125,19 @@ OpenWAM-α 独立评测使用 `.local/openwam-release` 中的权重，也可通�
 ```
 
 正式结果写入 `outputs/joint_kalman/libero_drawer_repair/fresh-evaluation.json`。拟合使用 CPU，`--seed` 可指定单个种子复跑。仓库中的[指标汇总](../../docs/libero-experiment-metrics.json)记录用于报告的汇总指标和来源校验值。仿真回放、策略和训练检查点由上述运行环境生成或提供。
+
+## 200 初态抽屉配对选优
+
+复用上一节的有界轨迹模型检查点、v2 训练分片和 v3 开发分片。仅开发集参与选择排序损失权重和检查点。正式集使用新初态，在每个稳定接触快照上用两档执行增益回放同样八条候选。
+
+```sh
+"$sim_python" -m experiments.libero.gainhip_libero_drawer_decision_data --prepare
+"$sim_python" -m experiments.libero.gainhip_libero_drawer_decision --stage prepare
+"$sim_python" -m experiments.libero.gainhip_libero_drawer_decision --stage fit
+"$sim_python" -m experiments.libero.gainhip_libero_drawer_decision --stage select
+"$sim_python" -m experiments.libero.gainhip_libero_drawer_decision_data \
+  --policy-python "$wam_python" --model-base "$wan_assets" --workers 4
+"$sim_python" -m experiments.libero.gainhip_libero_drawer_decision --stage evaluate
+```
+
+采集和拟合可以并行。`evaluate` 需要验证完成的 200 初态分片及封存的检查点。各拟合版本内使用相同权重，评估正确配对的动力学后验、零反馈、共同修正和交换两档增益的后验。主指标是实际第 32 步目标开度的平方误差相对同池最优的差，按原始初态进行配对重采样。协议、选模记录与正式结果写入 `outputs/joint_kalman/libero_drawer_decision/`。
