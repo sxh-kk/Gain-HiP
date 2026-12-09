@@ -1,0 +1,209 @@
+diff --git a/src/fastwam/models/wan22/fastwam.py b/src/fastwam/models/wan22/fastwam.py
+index 106beb3..44ab155 100644
+--- a/src/fastwam/models/wan22/fastwam.py
++++ b/src/fastwam/models/wan22/fastwam.py
+@@ -9,7 +9,7 @@ from fastwam.utils.logging_config import get_logger
+ 
+ from .action_dit import ActionDiT
+ from .helpers.loader import load_wan22_ti2v_5b_components
+-from .mot import MoT
++from .mot import ActionFFNDeltas, MoT
+ from .schedulers.scheduler_continuous import WanContinuousFlowMatchScheduler
+ 
+ logger = get_logger(__name__)
+@@ -445,7 +445,13 @@ class FastWAM(torch.nn.Module):
+         valid_sum = valid.sum(dim=1).clamp(min=1.0)
+         return (video_loss_token * valid).sum(dim=1) / valid_sum
+ 
+-    def training_loss(self, sample, tiled: bool = False):
++    def training_loss(
++        self,
++        sample,
++        tiled: bool = False,
++        *,
++        action_ffn_deltas: Optional[ActionFFNDeltas] = None,
++    ):
+         inputs = self.build_inputs(sample, tiled=tiled)
+         input_latents = inputs["input_latents"]
+         batch_size = input_latents.shape[0]
+@@ -525,6 +531,7 @@ class FastWAM(torch.nn.Module):
+                 "video": video_pre["t_mod"],
+                 "action": action_pre["t_mod"],
+             },
++            action_ffn_deltas=action_ffn_deltas,
+         )
+ 
+         pred_video = self.video_expert.post_dit(tokens_out["video"], video_pre)
+@@ -640,6 +647,8 @@ class FastWAM(torch.nn.Module):
+         context: torch.Tensor,
+         context_mask: torch.Tensor,
+         fuse_vae_embedding_in_latents: bool,
++        *,
++        action_ffn_deltas: Optional[ActionFFNDeltas] = None,
+     ) -> torch.Tensor:
+         timestep_video = torch.zeros_like(timestep_action, dtype=first_frame_latents.dtype, device=self.device)
+         video_pre = self.video_expert.pre_dit(
+@@ -687,6 +696,7 @@ class FastWAM(torch.nn.Module):
+                 "video": video_pre["t_mod"],
+                 "action": action_pre["t_mod"],
+             },
++            action_ffn_deltas=action_ffn_deltas,
+         )
+         pred_action = self.action_expert.post_dit(tokens_out["action"], action_pre)
+         return pred_action
+@@ -701,6 +711,8 @@ class FastWAM(torch.nn.Module):
+         video_kv_cache: list[dict[str, torch.Tensor]],
+         attention_mask: torch.Tensor,
+         video_seq_len: int,
++        *,
++        action_ffn_deltas: Optional[ActionFFNDeltas] = None,
+     ) -> torch.Tensor:
+         action_pre = self.action_expert.pre_dit(
+             action_tokens=latents_action,
+@@ -719,6 +731,7 @@ class FastWAM(torch.nn.Module):
+             video_kv_cache=video_kv_cache,
+             attention_mask=attention_mask,
+             video_seq_len=video_seq_len,
++            action_ffn_deltas=action_ffn_deltas,
+         )
+         return self.action_expert.post_dit(action_tokens, action_pre)
+ 
+@@ -918,6 +931,8 @@ class FastWAM(torch.nn.Module):
+         seed: Optional[int] = None,
+         rand_device: str = "cpu",
+         tiled: bool = False,
++        *,
++        action_ffn_deltas: Optional[ActionFFNDeltas] = None,
+     ) -> dict[str, Any]:
+         self.eval()
+         if str(getattr(self.video_expert, "video_attention_mask_mode", "")) != "first_frame_causal":
+@@ -1038,6 +1053,7 @@ class FastWAM(torch.nn.Module):
+                 video_kv_cache=video_kv_cache,
+                 attention_mask=attention_mask,
+                 video_seq_len=video_seq_len,
++                action_ffn_deltas=action_ffn_deltas,
+             )
+             pred_action = pred_action_posi
+ 
+diff --git a/src/fastwam/models/wan22/mot.py b/src/fastwam/models/wan22/mot.py
+index 81bc6f8..4dad72b 100644
+--- a/src/fastwam/models/wan22/mot.py
++++ b/src/fastwam/models/wan22/mot.py
+@@ -10,6 +10,9 @@ from fastwam.utils.logging_config import get_logger
+ 
+ logger = get_logger(__name__)
+ 
++# Two tensors of shape [B, L, D] in (scale, shift) order for the last L action layers.
++ActionFFNDeltas = tuple[torch.Tensor, torch.Tensor]
++
+ 
+ class MoT(nn.Module):
+     def __init__(
+@@ -74,6 +77,29 @@ class MoT(nn.Module):
+             )
+         return shift_msa, scale_msa, gate_msa, shift_mlp, scale_mlp, gate_mlp
+ 
++    def _action_ffn_delta_layers(
++        self,
++        deltas: Optional[ActionFFNDeltas],
++        action_tokens: torch.Tensor,
++    ) -> tuple[Optional[ActionFFNDeltas], ...]:
++        if deltas is None:
++            return (None,) * self.num_layers
++        scale, shift = deltas
++        if (
++            scale.ndim != 3
++            or shift.shape != scale.shape
++            or scale.shape[0] != action_tokens.shape[0]
++            or scale.shape[2] != action_tokens.shape[2]
++            or not 1 <= scale.shape[1] <= self.num_layers
++        ):
++            raise ValueError(
++                "Action FFN scale and shift deltas must share shape [B, L, D], "
++                "match the action token batch and width, and cover valid final layers."
++            )
++        return (None,) * (self.num_layers - scale.shape[1]) + tuple(
++            zip(scale.unbind(dim=1), shift.unbind(dim=1))
++        )
++
+     def _mixed_attention(
+         self,
+         q_cat: torch.Tensor,
+@@ -128,6 +154,7 @@ class MoT(nn.Module):
+         x: torch.Tensor,
+         freqs: torch.Tensor,
+         t_mod: torch.Tensor,
++        action_ffn_delta: Optional[ActionFFNDeltas] = None,
+     ) -> tuple[
+         torch.Tensor,
+         torch.Tensor,
+@@ -161,6 +188,10 @@ class MoT(nn.Module):
+             use_gradient_checkpointing: Whether this expert enables checkpointing.
+         """
+         shift_msa, scale_msa, gate_msa, shift_mlp, scale_mlp, gate_mlp = self._split_modulation(block, t_mod)
++        if action_ffn_delta is not None:
++            scale_delta, shift_delta = action_ffn_delta
++            scale_mlp = scale_mlp + scale_delta.unsqueeze(1).to(scale_mlp)
++            shift_mlp = shift_mlp + shift_delta.unsqueeze(1).to(shift_mlp)
+         attn_input = modulate(block.norm1(x), shift_msa, scale_msa)
+ 
+         q = block.self_attn.norm_q(block.self_attn.q(attn_input))
+@@ -349,6 +380,8 @@ class MoT(nn.Module):
+         video_kv_cache: list[dict[str, torch.Tensor]],
+         attention_mask: torch.Tensor,
+         video_seq_len: int,
++        *,
++        action_ffn_deltas: Optional[ActionFFNDeltas] = None,
+     ) -> torch.Tensor:
+         """Run action branch with cached video K/V instead of recomputing video tokens.
+ 
+@@ -362,6 +395,8 @@ class MoT(nn.Module):
+             video_kv_cache: Layer-wise cached video K/V from `prefill_video_cache`.
+             attention_mask: Joint [video+action] mask, shape [Sv+Sa, Sv+Sa].
+             video_seq_len: Video token count `Sv` in the joint sequence prefix.
++            action_ffn_deltas: Optional (scale, shift) additions of shape [B, L, D]
++                for the final L action layers.
+ 
+         Returns:
+             Updated action tokens after all layers, shape [B, Sa, D].
+@@ -388,6 +423,7 @@ class MoT(nn.Module):
+         action_attention_mask = attention_mask[video_seq_len:total_seq_len, :total_seq_len]
+ 
+         expert = self.mixtures["action"]
++        layer_deltas = self._action_ffn_delta_layers(action_ffn_deltas, action_tokens)
+         x = action_tokens
+         for layer_idx in range(self.num_layers):
+             block = expert.blocks[layer_idx]
+@@ -408,6 +444,7 @@ class MoT(nn.Module):
+                 x=x,
+                 freqs=action_freqs,
+                 t_mod=action_t_mod,
++                action_ffn_delta=layer_deltas[layer_idx],
+             )
+             layer_cache = video_kv_cache[layer_idx]
+             if "k" not in layer_cache or "v" not in layer_cache:
+@@ -451,6 +488,8 @@ class MoT(nn.Module):
+         freqs_all: Dict[str, torch.Tensor],
+         context_all: Dict[str, Optional[dict]],
+         t_mod_all: Dict[str, torch.Tensor],
++        *,
++        action_ffn_deltas: Optional[ActionFFNDeltas] = None,
+     ):
+         missing = [k for k in self.expert_order if k not in embeds_all]
+         if missing:
+@@ -468,6 +507,7 @@ class MoT(nn.Module):
+             raise ValueError(f"`attention_mask` must be square, got shape {tuple(attention_mask.shape)}")
+ 
+         tokens_all = {k: v for k, v in embeds_all.items()}
++        layer_deltas = self._action_ffn_delta_layers(action_ffn_deltas, tokens_all["action"])
+ 
+         for layer_idx in range(self.num_layers):
+             q_chunks = []
+@@ -499,6 +539,7 @@ class MoT(nn.Module):
+                     x=x,
+                     freqs=freqs,
+                     t_mod=t_mod,
++                    action_ffn_delta=layer_deltas[layer_idx] if name == "action" else None,
+                 )
+ 
+                 q_chunks.append(q)

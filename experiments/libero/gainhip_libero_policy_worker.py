@@ -46,11 +46,13 @@ def read_packet(stream):
 
 
 class PolicyProcess:
-    def __init__(self, python, source, *, root, checkpoint, stats=None, model_base=None, worker_module=__name__):
+    def __init__(self, python, source, *, root, checkpoint, stats=None, model_base=None, wan_model=None,
+                 adm_checkpoint=None, direction_checkpoint=None, worker_module=__name__):
         command = [str(python), "-m", worker_module, "--source", source]
         for flag, value in (
             ("--root", root), ("--checkpoint", checkpoint), ("--stats", stats),
-            ("--model-base", model_base),
+            ("--model-base", model_base), ("--wan-model", wan_model), ("--adm-checkpoint", adm_checkpoint),
+            ("--direction-checkpoint", direction_checkpoint),
         ):
             if value is not None:
                 command.extend((flag, str(value)))
@@ -75,15 +77,24 @@ class PolicyProcess:
         write_packet(self.process.stdin, operation=np.array("reset"))
         self.receive()
 
-    def predict(self, obs, instruction, *, seed):
+    def predict(self, obs, instruction, *, seed, belief=None):
+        values = {key: obs[key] for key in OBSERVATION_KEYS}
+        if belief is not None:
+            values["belief"] = np.asarray(belief, dtype=np.float32)
         write_packet(
             self.process.stdin, operation=np.array("predict"), instruction=np.array(instruction),
-            seed=np.array(seed, dtype=np.int64), **{key: obs[key] for key in OBSERVATION_KEYS},
+            seed=np.array(seed, dtype=np.int64), **values,
         )
         result = self.receive()["actions"].astype(np.float32, copy=False)
         if result.ndim != 2 or result.shape[1] != 7 or not np.isfinite(result).all():
             raise ValueError(f"Expected a finite policy action chunk with shape (T, 7), got {result.shape}")
         return result
+
+    def predict_direction(self, issued_actions, observations):
+        write_packet(self.process.stdin, operation=np.array("predict_direction"),
+                     actions=np.asarray(issued_actions, dtype=np.float32),
+                     observations=np.asarray(observations, dtype=np.float32))
+        return float(self.receive()["angle_degrees"].item())
 
     def close(self):
         self.process.stdin.close()
@@ -109,7 +120,7 @@ class PolicyProcess:
 def main(fastwam_policy=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=("fastwam", "openwam"), required=True)
-    for name in ("root", "checkpoint", "stats", "model-base"):
+    for name in ("root", "checkpoint", "stats", "model-base", "wan-model", "adm-checkpoint", "direction-checkpoint"):
         parser.add_argument(f"--{name}")
     args = parser.parse_args()
 
@@ -122,13 +133,22 @@ def main(fastwam_policy=None):
                 if fastwam_policy is None:
                     from experiments.libero.gainhip_libero_policy import FastWAMPolicy as fastwam_policy
 
-                policy = fastwam_policy(
-                    args.root, args.checkpoint, stats_path=args.stats, model_base_path=args.model_base,
-                )
+                options = {}
+                if args.wan_model is not None:
+                    options["wan_model_path"] = args.wan_model
+                if args.adm_checkpoint is not None:
+                    options["adm_checkpoint"] = args.adm_checkpoint
+                policy = fastwam_policy(args.root, args.checkpoint, stats_path=args.stats,
+                                        model_base_path=args.model_base, **options)
             else:
                 from experiments.libero.gainhip_libero_policy import OpenWAMPolicy
 
                 policy = OpenWAMPolicy(args.root, args.checkpoint)
+            direction = None
+            if args.direction_checkpoint is not None:
+                from experiments.libero.gainhip_libero_rotation_fit import load_direction_predictor
+
+                direction = load_direction_predictor(args.direction_checkpoint)
             write_packet(
                 channel, replan_steps=np.array(getattr(policy, "replan_steps", 8)),
                 wait_steps=np.array(getattr(policy, "wait_steps", 10)),
@@ -140,11 +160,15 @@ def main(fastwam_policy=None):
                         policy.reset()
                     write_packet(channel, ready=np.array(True))
                 elif operation == "predict":
+                    options = {"belief": request["belief"]} if "belief" in request else {}
                     actions = policy.predict(
                         {key: request[key] for key in OBSERVATION_KEYS}, request["instruction"].item(),
-                        seed=int(request["seed"].item()),
+                        seed=int(request["seed"].item()), **options,
                     )
                     write_packet(channel, actions=actions)
+                elif operation == "predict_direction" and direction is not None:
+                    angle = direction(request["actions"], request["observations"])
+                    write_packet(channel, angle_degrees=np.array(angle, dtype=np.float32))
                 else:
                     raise ValueError(f"Unknown policy operation {operation!r}")
         except Exception as exc:

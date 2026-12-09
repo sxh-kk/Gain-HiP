@@ -302,3 +302,69 @@ def paired_endpoint_rmse(full_squared, ablated_squared, meta, *, mask=None, seed
         **_rmse_pair_summary(estimate, bootstrap, include.sum(), clusters),
         "by_task": task_reports,
     }
+
+
+def paired_query_nll_gains(query_by_family, *, complete):
+    """Summarize lower-is-better NLL gains with families paired within each task.
+
+    Give families equal weight within a task and give represented tasks equal
+    weight. Keep point estimates for partial evaluation, but only compute
+    intervals for a complete evaluation with at least two families per task.
+    """
+    conditions = ("prior", "matched", "swapped")
+    names = ("prior_minus_matched_nll", "swapped_minus_matched_nll")
+    seed, samples = 137, 10000
+    quantiles = (0.025, 0.975)
+    gains_by_family, task_gains = {}, []
+    for task, families in sorted(query_by_family.items()):
+        gains_by_family[task] = family_gains = {}
+        grouped = []
+        for family, scores in sorted(families.items()):
+            context = f"{task}/{family}"
+            try:
+                counts = [scores[condition]["predictions"] for condition in conditions]
+                nll = [float(scores[condition]["nll"]) for condition in conditions]
+            except (KeyError, TypeError, ValueError, OverflowError) as error:
+                raise ValueError(f"Invalid prior, matched, or swapped query scores for {context}") from error
+            if (any(not isinstance(count, (int, np.integer)) or isinstance(count, bool) for count in counts)
+                    or counts[0] <= 0 or len(set(counts)) != 1):
+                raise ValueError(f"Paired query scores need equal positive prediction counts for {context}")
+            gains = (nll[0] - nll[1], nll[2] - nll[1])
+            if not np.isfinite(nll).all() or not np.isfinite(gains).all():
+                raise ValueError(f"Nonfinite paired query NLL for {context}")
+            family_gains[family] = dict(zip(names, gains))
+            grouped.append(gains)
+        if grouped:
+            task_gains.append(np.asarray(grouped, dtype=np.float64))
+
+    families_per_task = {task: len(families) for task, families in gains_by_family.items()}
+    estimates = np.mean([grouped.mean(axis=0) for grouped in task_gains], axis=0) if task_gains else (None, None)
+    intervals = None
+    if complete and min(families_per_task.values(), default=0) >= 2:
+        rng = np.random.default_rng(seed)
+        task_draws = []
+        for grouped in task_gains:
+            sampled = rng.integers(len(grouped), size=(samples, len(grouped)))
+            task_draws.append(grouped[sampled].mean(axis=1))
+        intervals = np.quantile(np.mean(task_draws, axis=0), quantiles, axis=0)
+    paired_report = {
+        "complete": bool(complete),
+        "task_count": len(task_gains),
+        "family_count": sum(families_per_task.values()),
+        "families_per_task": families_per_task,
+        "bootstrap": {
+            "unit": "family",
+            "strata": "task",
+            "method": "paired_percentile",
+            "seed": seed,
+            "samples": samples,
+            "quantiles": list(quantiles),
+            "performed": intervals is not None,
+        },
+    }
+    for index, name in enumerate(names):
+        paired_report[name] = {
+            "mean": float(estimates[index]) if estimates[index] is not None else None,
+            "ci95": intervals[:, index].tolist() if intervals is not None else None,
+        }
+    return gains_by_family, paired_report

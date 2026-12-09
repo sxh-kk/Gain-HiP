@@ -109,24 +109,49 @@ class LiberoScene:
         "target_support_contacts", "target_support_normal_force_n",
     )
 
-    def __init__(self, task: str, render: bool = False):
+    def __init__(self, task: str, render: bool = False, *, task_spec=None, camera_size=256, render_device=-1,
+                 official_initial_states=True):
         import mujoco
         from libero.libero.envs.env_wrapper import ControlEnv
 
         self.task = task
-        spec = TASKS[task]
-        self.suite = spec["suite"]
-        self.factor_kind = spec["factor_kind"]
-        self.target = spec["target"]
+        if task_spec is None:
+            spec = TASKS[task]
+            self.suite = spec["suite"]
+            self.factor_kind = spec["factor_kind"]
+            self.target = spec["target"]
+            factors = (self.target,)
+        else:
+            if task_spec.name != task:
+                raise ValueError("The collection specification must match the LIBERO task")
+            self.suite = task_spec.suite
+            self.factor_kind = task_spec.factor_kind
+            self.target = task_spec.target
+            factors = task_spec.factor_targets
+        if task in TASKS:
+            self._snapshot_task_id = tuple(TASKS).index(task)
+        else:
+            from experiments.libero.gainhip_libero_collection_config import COLLECTION_TASKS
+
+            self._snapshot_task_id = len(TASKS) + tuple(COLLECTION_TASKS).index(task)
         self._mujoco = mujoco
-        bddl_path, self.task_instruction, self._initial_states = _read_initial_states(self.suite, task)
+        if official_initial_states:
+            bddl_path, self.task_instruction, self._initial_states = _read_initial_states(self.suite, task)
+        else:
+            from libero.libero import get_libero_path
+
+            if task_spec is None:
+                raise ValueError("Seeded collection without the official states needs a task specification")
+            bddl_path = str(Path(get_libero_path("bddl_files")) / task_spec.bddl_path)
+            self.task_instruction = task_spec.language
+            self._initial_states = ()
         random_state = np.random.get_state()
         try:
             np.random.seed(0)
             self._wrapper = ControlEnv(
                 bddl_file_name=bddl_path, use_camera_obs=render, has_renderer=False,
                 has_offscreen_renderer=render, hard_reset=False, ignore_done=True,
-                camera_heights=256, camera_widths=256,
+                camera_heights=camera_size, camera_widths=camera_size, render_gpu_device_id=render_device,
             )
         finally:
             np.random.set_state(random_state)
@@ -154,7 +179,7 @@ class LiberoScene:
         self._target_geoms = _collision_geoms(self.model, self._target_body)
         self._robot_geoms = _collision_geoms(self.model, self.model.body("robot0_base").id)
         support = "floor" if self.suite == "libero_object" else "table_collision"
-        self._support_geom = self.model.geom(support).id
+        self._support_geom = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, support)
         self._fixture_bodies = np.array(
             sorted(self.env.obj_body_id[name] for name in self.env.fixtures_dict), dtype=int,
         )
@@ -168,6 +193,10 @@ class LiberoScene:
         if self.factor_kind == "mass":
             self._nominal_mass = float(self.model.body_mass[self._target_body])
             self._nominal_inertia = self.model.body_inertia[self._target_body].copy()
+            self._mass_bodies = np.array([self.env.obj_body_id[target] for target in factors], dtype=int)
+            self._mass_targets = tuple(factors)
+            self._mass_nominals = self.model.body_mass[self._mass_bodies].copy()
+            self._inertia_nominals = self.model.body_inertia[self._mass_bodies].copy()
         elif self.factor_kind == "damping":
             handle_position = np.array([-0.00278, -0.10161, 0.11041])
             self._target_object_type = mujoco.mjtObj.mjOBJ_GEOM
@@ -227,8 +256,8 @@ class LiberoScene:
         if factor == self._factor:
             return
         if self.factor_kind == "mass":
-            self.model.body_mass[self._target_body] = self._nominal_mass * factor
-            self.model.body_inertia[self._target_body] = self._nominal_inertia * factor
+            self.model.body_mass[self._mass_bodies] = self._mass_nominals * factor
+            self.model.body_inertia[self._mass_bodies] = self._inertia_nominals * factor
             self._mujoco.mj_setConst(self.model, self.data)
         elif self.factor_kind == "damping":
             self.model.dof_damping[self._target_dof] = self._nominal_damping * factor
@@ -263,7 +292,7 @@ class LiberoScene:
         # LIBERO sets fixture poses in mjModel. The gripper action is an integrator
         # in robosuite, and zero orientation commands reuse the prior OSC goal.
         fixtures = self._fixture_bodies
-        header = (SNAPSHOT_VERSION, tuple(TASKS).index(self.task),
+        header = (SNAPSHOT_VERSION, self._snapshot_task_id,
                   self.env.timestep, self.env.cur_time, self.env.done)
         return np.concatenate((
             header, simulator, self.model.body_pos[fixtures].ravel(), self.model.body_quat[fixtures].ravel(),
@@ -285,7 +314,7 @@ class LiberoScene:
         header, simulator, pos, quat, initial_joints, goal_pos, goal_ori, grip, action = np.split(
             values, np.cumsum(sizes[:-1]),
         )
-        if header[0] != SNAPSHOT_VERSION or header[1] != tuple(TASKS).index(self.task):
+        if header[0] != SNAPSHOT_VERSION or header[1] != self._snapshot_task_id:
             raise ValueError("Snapshot schema or LIBERO task does not match the current scene")
 
         self._set_factor(factor)
@@ -329,9 +358,12 @@ class LiberoScene:
             raise ValueError(f"Expected a finite normalized action with shape ({self.action_dim},)")
         self._applied_action = command.copy()
         self._applied_action[:3] = np.clip(self._gain * command[:3], self.action_low[:3], self.action_high[:3])
-        self._wrapper.step(self._applied_action)
+        self._advance_control(self._applied_action)
         obs = self._read_frame()
         return obs, self.success
+
+    def _advance_control(self, action):
+        self._wrapper.step(action)
 
     def _target_contacts(self):
         for idx, contact in enumerate(self.data.contact):
@@ -401,6 +433,14 @@ class LiberoScene:
                 inertia_kg_m2=self.model.body_inertia[self._target_body].tolist(),
                 nominal_inertia_kg_m2=self._nominal_inertia.tolist(),
             )
+            if len(self._mass_targets) > 1:
+                details["objects"] = {
+                    target: {
+                        "mass_kg": float(self.model.body_mass[body]),
+                        "inertia_kg_m2": self.model.body_inertia[body].tolist(),
+                    }
+                    for target, body in zip(self._mass_targets, self._mass_bodies)
+                }
         elif self.factor_kind == "damping":
             details.update(
                 joint=DRAWER_JOINT, damping_n_s_m=float(self.model.dof_damping[self._target_dof]),

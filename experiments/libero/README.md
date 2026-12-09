@@ -141,3 +141,79 @@ OpenWAM-α 独立评测使用 `.local/openwam-release` 中的权重，也可通�
 ```
 
 采集和拟合可以并行。`evaluate` 需要验证完成的 200 初态分片及封存的检查点。各拟合版本内使用相同权重，评估正确配对的动力学后验、零反馈、共同修正和交换两档增益的后验。主指标是实际第 32 步目标开度的平方误差相对同池最优的差，按原始初态进行配对重采样。协议、选模记录与正式结果写入 `outputs/joint_kalman/libero_drawer_decision/`。
+
+## LIBERO-16 变物理示范及配对采集
+
+`gainhip_libero_collection_config` 固定四套的 16 个任务、每任务 10 档训练物理和共同初态种子。`gainhip_libero_collect` 使用固定版本的 BDDL 重新采样初态。专家在每一档实际物理下闭环执行。配对分支从共同快照恢复，在不同物理下逐步执行同一组指令。成功示范与配对分支均记录动作前后的反馈。`action_is_expert` 标记专家接管后的监督步。
+
+使用前面指定的 LIBERO、robosuite 1.4.0 和 MuJoCo 3.3.2。仿真环境还需要 SciPy、Matplotlib 和 `imageio-ffmpeg`。配置 `PYTHONPATH`、`LIBERO_CONFIG_PATH` 和 EGL 后，可以先做带双相机的抽屉验收。
+
+```sh
+python -m experiments.libero.gainhip_libero_collect --output "$collection_root/drawer-pilot" \
+  --tasks open_the_middle_drawer_of_the_cabinet --split pilot \
+  --regular-per-config 1 --recovery-per-config 1 --paired-families 1 \
+  --max-families 20 --pair-video --decode-video
+```
+
+验收成功后，用独立训练输出目录创建全量清单并启动采集。
+
+```sh
+python -m experiments.libero.gainhip_libero_collect --output "$collection_root/train" --plan-only --pair-video
+python -m experiments.libero.gainhip_libero_collect --output "$collection_root/train" \
+  --pair-video --workers 4 --render-devices 0 1 2 3
+python -m experiments.libero.gainhip_libero_collect --output "$collection_root/train" \
+  --verify-only --decode-video --workers 4
+```
+
+每条记录由 `steps.npz`、`record.json` 和可选的 `rgb.mp4` 组成。原始视频的左、右半幅依次是外部与腕部相机。每个控制步对应一个命令，另有一个初始观测帧，因此视频及观测序列均长 `T+1`。物理参数、仿真目标状态和实际施加的命令用于离线诊断。清单校验目标配额，`verification.json` 单独报告已采集并校验的实际数量。以相同设置重跑可以跳过已保存的回合，增加 `--max-families` 会继续使用既定种子序列补采。
+
+使用 `gainhip_libero_joint_train` 从首步联合优化完整轨迹与配对查询。运行命令、初态族划分和留出集对照见 [LIBERO-16 联合训练](../../docs/gainhip-joint-training.md#运行-libero-16-联合训练)。
+
+## 原生任务的闭环开发筛查
+
+每项工况默认从 12 个新采样的 BDDL 初态运行冻结 FastWAM，按原生任务成功条件结算。先执行发布配置的预热，再执行同一初态共用的首个无补偿动作块。每个初态采 7 条真实轨迹，名义档运行底座，两个扰动档各运行底座、固定低档补偿和固定高档补偿。已知参数的成绩读取各扰动档对应的固定补偿轨迹。`plate-friction` 将盘子与台面之间的切向摩擦缩放为 0.80 或 1.25 倍，补偿规则在检测到接触后按假设摩擦倍数的平方根缩放平面指令。`bowl-rotation` 将抓放任务的平面指令旋转 ±12°，补偿规则对指令施加假设角度的逆旋转。
+
+```sh
+"$sim_python" -m experiments.libero.gainhip_libero_pilot_collect \
+  --output "$collection_root/paper-pilot" \
+  --panel plate-friction --panel bowl-rotation --families 12
+```
+
+沿用上文的 LIBERO、EGL 和 FastWAM 运行环境。可用 `--policy-python`、`--fastwam-root`、`--checkpoint`、`--stats` 和 `--wan-model` 指定策略资源。`--video` 额外保存双相机视频。多卡可对同一输出和工况使用相同的 `--shards`，每个进程传入不同的 `--shard-index`。重复相同命令可继续未完成的初态。
+
+每项工况保存 `manifest.json`、`records/family-*/result.json` 和 `summary.json`。逐分支记录包含初态和探测快照的关联、计划、下发与实际施加的动作、反馈、接触和成败。汇总报告名义成功、各扰动档的救回与回退、以及同一初态在两档均成功的数量。开发筛查用这些指标决定哪些工况值得补采训练示范，摩擦臂给出该补偿规则的实测效果。
+
+### 十步反馈辨识抓放任务的旋转方向
+
+默认采集 24 个训练初态和 8 个验证初态。每个初态在 ±12° 下执行相同的 10 步探测，再从探测前的共同快照重放两条 16 步查询。拟合从 Full 种子 137 的检查点出发，按验证集的方向准确率选择后验读出。最后用种子 `20261211` 采集 12 个新初态作留出评估。
+
+```sh
+rotation_root="$collection_root/rotation-10"
+joint_python="/gaozt-test1/sxh/Gain-HiP/runtime/joint-training-venv/bin/python"
+
+"$sim_python" -m experiments.libero.gainhip_libero_rotation_data \
+  --output "$rotation_root/train-data"
+"$joint_python" -m experiments.libero.gainhip_libero_rotation_fit \
+  --data "$rotation_root/train-data" --output "$rotation_root/fit"
+"$sim_python" -m experiments.libero.gainhip_libero_pilot_collect \
+  --panel bowl-rotation --direction-fit "$rotation_root/fit" \
+  --root-seed 20261211 --output "$rotation_root/test"
+```
+
+Gain-HiP 在续跑前只用前 10 步的指令和返回观测估计旋转方向，幅值固定为 12°。评分读取该判断对应的固定逆旋转轨迹，沿用同一冻结 FastWAM，整个流程无 ADM。用同一段历史计算下发平面指令与实测末端位移的二维叉积，作为方向辨识基线。`test/bowl-rotation/summary.json` 同时报出冻结底座、固定补偿、真实方向补偿和两种辨识组的原生成败。
+
+扩大评估时，为 `bowl-rotation` 和 `milk-rotation` 各自采集、拟合并留出新初态。下面的两项评估可以分别分片执行。最终报告按任务分层重采样初态族，汇总双档原生成功率的配对差值。
+
+```sh
+for panel in bowl-rotation milk-rotation; do
+  "$sim_python" -m experiments.libero.gainhip_libero_rotation_data \
+    --panel "$panel" --families 52 --train-families 40 --root-seed 20261212 \
+    --output "$rotation_root/train-data/$panel"
+  "$joint_python" -m experiments.libero.gainhip_libero_rotation_fit \
+    --data "$rotation_root/train-data/$panel" --output "$rotation_root/fit/$panel"
+  "$sim_python" -m experiments.libero.gainhip_libero_pilot_collect \
+    --panel "$panel" --direction-fit "$rotation_root/fit/$panel" \
+    --families 24 --root-seed 20261213 --output "$rotation_root/test"
+done
+"$joint_python" -m experiments.libero.gainhip_libero_rotation_report --run "$rotation_root"
+```

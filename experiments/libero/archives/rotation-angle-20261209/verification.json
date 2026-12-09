@@ -1,0 +1,389 @@
+{
+  "protocol_sha256": "2545d5df508da66dabf3abb4bdfa637cf31962b2c78feaa47ac0961347b751f7",
+  "angle_mae_comparison": {
+    "gainhip_minus_eef_deg": 1.1878178777055715,
+    "ci95_deg": [
+      0.7414756259823007,
+      1.6746909141159034
+    ]
+  },
+  "verified_nominal_and_perturbed_rollouts": 264,
+  "panels": {
+    "bowl-rotation": {
+      "families": 12,
+      "nominal_successes": 10,
+      "angle_estimates": {
+        "gainhip": {
+          "mae_deg": 1.364557928648073,
+          "rmse_deg": 1.6169892437627027,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": -0.8827060948851871
+        },
+        "eef": {
+          "mae_deg": 0.3368244550683206,
+          "rmse_deg": 0.4604150127751928,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": -0.07919456740291664
+        },
+        "sign12": {
+          "mae_deg": 3.0,
+          "rmse_deg": 3.0,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": 0.0
+        },
+        "eef_raw": {
+          "mae_deg": 1.362750395642862,
+          "rmse_deg": 1.5578418020845117,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": 0.5036798416376485
+        }
+      },
+      "native_outcomes": {
+        "native": {
+          "both_successes": 2,
+          "any_sign": 8,
+          "negative_successes": 4,
+          "positive_successes": 4
+        },
+        "gainhip": {
+          "both_successes": 11,
+          "any_sign": 23,
+          "negative_successes": 12,
+          "positive_successes": 11
+        },
+        "eef": {
+          "both_successes": 11,
+          "any_sign": 23,
+          "negative_successes": 12,
+          "positive_successes": 11
+        },
+        "sign12": {
+          "both_successes": 10,
+          "any_sign": 22,
+          "negative_successes": 12,
+          "positive_successes": 10
+        },
+        "oracle": {
+          "both_successes": 10,
+          "any_sign": 22,
+          "negative_successes": 12,
+          "positive_successes": 10
+        }
+      },
+      "selected_fit": "fine_tuned"
+    },
+    "milk-rotation": {
+      "families": 12,
+      "nominal_successes": 12,
+      "angle_estimates": {
+        "gainhip": {
+          "mae_deg": 2.2981503504699177,
+          "rmse_deg": 3.1568421477723594,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": -0.2385953897925873
+        },
+        "eef": {
+          "mae_deg": 0.9502480686385271,
+          "rmse_deg": 1.0873601648137698,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": -0.1825770209663283
+        },
+        "sign12": {
+          "mae_deg": 3.0,
+          "rmse_deg": 3.0,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": 0.0
+        },
+        "eef_raw": {
+          "mae_deg": 4.387599844155971,
+          "rmse_deg": 4.557258070745354,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": -4.387599844155971
+        }
+      },
+      "native_outcomes": {
+        "native": {
+          "both_successes": 4,
+          "any_sign": 11,
+          "negative_successes": 4,
+          "positive_successes": 7
+        },
+        "gainhip": {
+          "both_successes": 8,
+          "any_sign": 20,
+          "negative_successes": 11,
+          "positive_successes": 9
+        },
+        "eef": {
+          "both_successes": 10,
+          "any_sign": 22,
+          "negative_successes": 12,
+          "positive_successes": 10
+        },
+        "sign12": {
+          "both_successes": 10,
+          "any_sign": 22,
+          "negative_successes": 11,
+          "positive_successes": 11
+        },
+        "oracle": {
+          "both_successes": 10,
+          "any_sign": 22,
+          "negative_successes": 12,
+          "positive_successes": 10
+        }
+      },
+      "selected_fit": "fine_tuned"
+    }
+  },
+  "all": {
+    "families": 24,
+    "nominal_successes": 22,
+    "angle_estimates": {
+      "gainhip": {
+        "mae_deg": 1.8313541395589954,
+        "rmse_deg": 2.5080177990194046,
+        "correct_signs": 48,
+        "total": 48,
+        "bias_deg": -0.5606507423388872
+      },
+      "eef": {
+        "mae_deg": 0.6435362618534238,
+        "rmse_deg": 0.8349653022768698,
+        "correct_signs": 48,
+        "total": 48,
+        "bias_deg": -0.13088579418462246
+      },
+      "sign12": {
+        "mae_deg": 3.0,
+        "rmse_deg": 3.0,
+        "correct_signs": 48,
+        "total": 48,
+        "bias_deg": 0.0
+      },
+      "eef_raw": {
+        "mae_deg": 2.8751751198994158,
+        "rmse_deg": 3.4055449052754816,
+        "correct_signs": 48,
+        "total": 48,
+        "bias_deg": -1.941960001259161
+      }
+    },
+    "native_outcomes": {
+      "native": {
+        "both_successes": 6,
+        "any_sign": 19,
+        "negative_successes": 8,
+        "positive_successes": 11
+      },
+      "gainhip": {
+        "both_successes": 19,
+        "any_sign": 43,
+        "negative_successes": 23,
+        "positive_successes": 20
+      },
+      "eef": {
+        "both_successes": 21,
+        "any_sign": 45,
+        "negative_successes": 24,
+        "positive_successes": 21
+      },
+      "sign12": {
+        "both_successes": 20,
+        "any_sign": 44,
+        "negative_successes": 23,
+        "positive_successes": 21
+      },
+      "oracle": {
+        "both_successes": 20,
+        "any_sign": 44,
+        "negative_successes": 24,
+        "positive_successes": 20
+      }
+    }
+  },
+  "by_magnitude": {
+    "9.0": {
+      "families": 12,
+      "nominal_successes": 12,
+      "angle_estimates": {
+        "gainhip": {
+          "mae_deg": 1.292782340496309,
+          "rmse_deg": 1.6847160370761667,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": -0.3194929190307984
+        },
+        "eef": {
+          "mae_deg": 0.5436647252573504,
+          "rmse_deg": 0.6753376965908576,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": -0.2124843886095645
+        },
+        "sign12": {
+          "mae_deg": 3.0,
+          "rmse_deg": 3.0,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": 0.0
+        },
+        "eef_raw": {
+          "mae_deg": 2.742510150615541,
+          "rmse_deg": 3.3292021585475275,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": -2.026161301498215
+        }
+      },
+      "native_outcomes": {
+        "native": {
+          "both_successes": 6,
+          "any_sign": 17,
+          "negative_successes": 7,
+          "positive_successes": 10
+        },
+        "gainhip": {
+          "both_successes": 10,
+          "any_sign": 22,
+          "negative_successes": 12,
+          "positive_successes": 10
+        },
+        "eef": {
+          "both_successes": 11,
+          "any_sign": 23,
+          "negative_successes": 12,
+          "positive_successes": 11
+        },
+        "sign12": {
+          "both_successes": 10,
+          "any_sign": 22,
+          "negative_successes": 12,
+          "positive_successes": 10
+        },
+        "oracle": {
+          "both_successes": 10,
+          "any_sign": 22,
+          "negative_successes": 12,
+          "positive_successes": 10
+        }
+      }
+    },
+    "15.0": {
+      "families": 12,
+      "nominal_successes": 10,
+      "angle_estimates": {
+        "gainhip": {
+          "mae_deg": 2.3699259386216815,
+          "rmse_deg": 3.1212238681028075,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": -0.8018085656469761
+        },
+        "eef": {
+          "mae_deg": 0.7434077984494972,
+          "rmse_deg": 0.9686346615602625,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": -0.04928719975968043
+        },
+        "sign12": {
+          "mae_deg": 3.0,
+          "rmse_deg": 3.0,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": 0.0
+        },
+        "eef_raw": {
+          "mae_deg": 3.0078400891832913,
+          "rmse_deg": 3.4802133830008266,
+          "correct_signs": 24,
+          "total": 24,
+          "bias_deg": -1.8577587010201073
+        }
+      },
+      "native_outcomes": {
+        "native": {
+          "both_successes": 0,
+          "any_sign": 2,
+          "negative_successes": 1,
+          "positive_successes": 1
+        },
+        "gainhip": {
+          "both_successes": 9,
+          "any_sign": 21,
+          "negative_successes": 11,
+          "positive_successes": 10
+        },
+        "eef": {
+          "both_successes": 10,
+          "any_sign": 22,
+          "negative_successes": 12,
+          "positive_successes": 10
+        },
+        "sign12": {
+          "both_successes": 10,
+          "any_sign": 22,
+          "negative_successes": 11,
+          "positive_successes": 11
+        },
+        "oracle": {
+          "both_successes": 10,
+          "any_sign": 22,
+          "negative_successes": 12,
+          "positive_successes": 10
+        }
+      }
+    }
+  },
+  "dual_success_comparisons": {
+    "gainhip_minus_native": {
+      "difference_pp": 54.166666666666664,
+      "ci95_pp": [
+        29.166666666666668,
+        79.16666666666666
+      ],
+      "rescued": 15,
+      "regressed": 2,
+      "two_sided_mcnemar_exact_p": 0.002349853515625
+    },
+    "eef_minus_native": {
+      "difference_pp": 62.5,
+      "ci95_pp": [
+        37.5,
+        83.33333333333333
+      ],
+      "rescued": 16,
+      "regressed": 1,
+      "two_sided_mcnemar_exact_p": 0.000274658203125
+    },
+    "gainhip_minus_eef": {
+      "difference_pp": -8.333333333333332,
+      "ci95_pp": [
+        -25.0,
+        8.333333333333332
+      ],
+      "rescued": 1,
+      "regressed": 3,
+      "two_sided_mcnemar_exact_p": 0.625
+    },
+    "gainhip_minus_sign12": {
+      "difference_pp": -4.166666666666666,
+      "ci95_pp": [
+        -16.666666666666668,
+        8.333333333333334
+      ],
+      "rescued": 1,
+      "regressed": 2,
+      "two_sided_mcnemar_exact_p": 1.0
+    }
+  }
+}

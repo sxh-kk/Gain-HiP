@@ -1,0 +1,149 @@
+{
+  "train_angles": [
+    -18.0,
+    -12.0,
+    -6.0,
+    6.0,
+    12.0,
+    18.0
+  ],
+  "test_magnitudes": [
+    9.0,
+    15.0
+  ],
+  "root_seed": 20261214,
+  "policy_seed": 137,
+  "warmup_steps": 30,
+  "probe_steps": 10,
+  "arms": [
+    "native",
+    "gainhip",
+    "eef",
+    "sign12",
+    "oracle"
+  ],
+  "panels": {
+    "bowl-rotation": {
+      "task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "budget": 220,
+      "bddl_sha256": "566c65596f3472e752e6522817bff51bbf3ce5159d7bec1d3554e5ead46b1e55",
+      "fit_artifact_sha256": "d44f7a450267f852bb0660a8a50fc8c992425a8dae3be2ef7973d4daff0fd20d",
+      "fit_report_sha256": "f74edcdddeb7110565445d7fe1fb4352edae1e80fcce0d254fe6d0e2bb01c197",
+      "families": [
+        {
+          "seed": 685944316,
+          "magnitude": 9.0
+        },
+        {
+          "seed": 685944317,
+          "magnitude": 15.0
+        },
+        {
+          "seed": 685944318,
+          "magnitude": 9.0
+        },
+        {
+          "seed": 685944319,
+          "magnitude": 15.0
+        },
+        {
+          "seed": 685944320,
+          "magnitude": 9.0
+        },
+        {
+          "seed": 685944321,
+          "magnitude": 15.0
+        },
+        {
+          "seed": 685944322,
+          "magnitude": 9.0
+        },
+        {
+          "seed": 685944323,
+          "magnitude": 15.0
+        },
+        {
+          "seed": 685944324,
+          "magnitude": 9.0
+        },
+        {
+          "seed": 685944325,
+          "magnitude": 15.0
+        },
+        {
+          "seed": 685944326,
+          "magnitude": 9.0
+        },
+        {
+          "seed": 685944327,
+          "magnitude": 15.0
+        }
+      ]
+    },
+    "milk-rotation": {
+      "task": "pick_up_the_milk_and_place_it_in_the_basket",
+      "budget": 280,
+      "bddl_sha256": "9910aabf6717e8ba3e24a3f8500d9bce9ee075346ea6961e8fd766f1257d2996",
+      "fit_artifact_sha256": "bcff81d26481fa8549fdb2fb62ae752e7e8143012270efc3af0558f7ba108de0",
+      "fit_report_sha256": "51e728f5022b616f3a0fda8742a0e5bebf10e0c04330ba7c66bc857cfbec1e86",
+      "families": [
+        {
+          "seed": 23759730,
+          "magnitude": 9.0
+        },
+        {
+          "seed": 23759731,
+          "magnitude": 15.0
+        },
+        {
+          "seed": 23759732,
+          "magnitude": 9.0
+        },
+        {
+          "seed": 23759733,
+          "magnitude": 15.0
+        },
+        {
+          "seed": 23759734,
+          "magnitude": 9.0
+        },
+        {
+          "seed": 23759735,
+          "magnitude": 15.0
+        },
+        {
+          "seed": 23759736,
+          "magnitude": 9.0
+        },
+        {
+          "seed": 23759737,
+          "magnitude": 15.0
+        },
+        {
+          "seed": 23759738,
+          "magnitude": 9.0
+        },
+        {
+          "seed": 23759739,
+          "magnitude": 15.0
+        },
+        {
+          "seed": 23759740,
+          "magnitude": 9.0
+        },
+        {
+          "seed": 23759741,
+          "magnitude": 15.0
+        }
+      ]
+    }
+  },
+  "references": {
+    "fastwam_checkpoint": "1000437cfcf55c000094f79a2600634c502bcb5b492476b94bf8509883a49579",
+    "fastwam_stats": "30f81ad7d5076e97323e3328bce003e01a04cb21327b5bacd21bb72846768638",
+    "fastwam_config": "c5b60228495987739fd222d620e9a643d9d527d44e2e63c0832c403041931df3",
+    "collect_angles.py": "fae244844e0a75ed4844ad77d9179c2829fac25cbe6b7b765c9a1a56fd9ace93",
+    "fit_angles.py": "291f79486deeecd2e18f18f3ca90a975a8d77357baa00434e9fb7385c544018c",
+    "eval_angles.py": "f5d01d3b4b942286376a27c2ac90cb62dcdc8aec267b9ff58f8b59cdb8e4b0ee"
+  }
+}

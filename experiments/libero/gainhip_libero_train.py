@@ -98,15 +98,20 @@ def query_loss(model, inputs, targets, budget, mode, *, query=None):
     return trajectory_nll(model, mean, variance, measured, task)
 
 
-def trajectory_nll(model, mean, variance, measured, task):
-    """Score the observed trajectory with the original task-specific channel weights."""
+def trajectory_nll_terms(model, mean, variance, measured, task, *, drawer_index=DRAWER):
+    """Score each observation with the task-specific target and auxiliary channel weights."""
     target = model.normalize(measured, task)
     nll = F.gaussian_nll_loss(mean, target, variance, full=True, eps=1e-8, reduction="none")
-    drawer = (task == DRAWER).reshape((len(task),) + (1,) * (nll.ndim - 2))
+    drawer = (task == drawer_index).reshape((len(task),) + (1,) * (nll.ndim - 2))
     main = torch.where(drawer, nll[..., 3], nll[..., :3].mean(dim=-1))
     active_channels = torch.where(drawer, 1, 3)
     auxiliary = (nll.sum(dim=-1) - main * active_channels) / (nll.shape[-1] - active_channels)
-    return (main + 0.35 * auxiliary).mean()
+    return main + 0.35 * auxiliary
+
+
+def trajectory_nll(model, mean, variance, measured, task):
+    """Preserve the legacy six-task averaged trajectory loss."""
+    return trajectory_nll_terms(model, mean, variance, measured, task).mean()
 
 
 @torch.no_grad()

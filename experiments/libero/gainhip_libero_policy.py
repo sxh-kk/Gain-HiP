@@ -1,5 +1,6 @@
 """Frozen WAM action generation with each release's LIBERO conventions."""
 
+from inspect import signature
 import os
 from pathlib import Path
 import sys
@@ -18,6 +19,8 @@ class FastWAMPolicy:
         *,
         stats_path=None,
         model_base_path=None,
+        wan_model_path=None,
+        adm_checkpoint=None,
         num_inference_steps=None,
         sigma_shift=5.0,
         compile_action_infer=False,
@@ -69,8 +72,14 @@ class FastWAMPolicy:
             raise ValueError("Expected the released two-camera LIBERO configuration")
         self.camera_sizes = [(int(image["shape"][2]), int(image["shape"][1])) for image in images]
         self.state_key = self.processor.shape_meta["state"][0]["key"]
-        action_key = self.processor.shape_meta["action"][0]["key"]
-        self.action_normalizer = self.processor.normalizer.normalizers["action"][action_key]
+        self.action_key = self.processor.shape_meta["action"][0]["key"]
+        self.action_normalizer = self.processor.normalizer.normalizers["action"][self.action_key]
+
+        if wan_model_path is not None:
+            wan_path = str(Path(wan_model_path).resolve(strict=True))
+            config.model.model_id = wan_path
+            config.model.tokenizer_model_id = wan_path
+            config.model.redirect_common_files = False
 
         if model_base_path is None:
             model_base_path = os.environ.get("DIFFSYNTH_MODEL_BASE_PATH", self.root / "checkpoints")
@@ -95,6 +104,23 @@ class FastWAMPolicy:
             raise ValueError(f"Fast-WAM checkpoint is missing {len(missing)} action/video tensors or its proprio encoder")
         del payload
         self.model.eval().requires_grad_(False)
+        self.inference_options = {}
+        options = signature(self.model.infer_action).parameters
+        if "compile_action_infer" in options:
+            self.inference_options["compile_action_infer"] = self.compile_action_infer
+        elif self.compile_action_infer:
+            raise ValueError("This FastWAM checkout has no compiled action inference")
+        self.adm = None
+        if adm_checkpoint is not None:
+            from experiments.libero.gainhip_libero_adm import load_adm
+            from experiments.libero.gainhip_libero_protocol import file_digest
+
+            if "action_ffn_deltas" not in options:
+                raise ValueError("The installed FastWAM checkout does not support ADM")
+            self.adm, provenance = load_adm(adm_checkpoint, self.device)
+            if (file_digest(self.checkpoint) != provenance["fastwam_sha256"]
+                    or file_digest(self.stats_path) != provenance["stats_sha256"]):
+                raise ValueError("ADM requires the same FastWAM weights and stats used for training")
 
     @staticmethod
     def _camera(image, size):
@@ -109,8 +135,7 @@ class FastWAMPolicy:
         top = (frame.height - height) // 2
         return np.asarray(frame.crop((left, top, left + width, top + height)), dtype=np.uint8)
 
-    def predict(self, obs, instruction, *, seed):
-        """Return a finite [action horizon, 7] float32 chunk without executing it."""
+    def conditioning(self, obs, instruction):
         torch = self.torch
         agent_view = self._camera(obs["agentview_image"], self.camera_sizes[0])
         wrist_view = self._camera(obs["robot0_eye_in_hand_image"], self.camera_sizes[1])
@@ -124,22 +149,37 @@ class FastWAMPolicy:
         state = np.concatenate((obs["robot0_eef_pos"], axis_angle, obs["robot0_gripper_qpos"]))
         batch = {"state": {self.state_key: torch.as_tensor(state, dtype=torch.float32).unsqueeze(0)}}
         state = self.processor.normalizer.forward(self.processor.action_state_transform(batch))
+        context, context_mask = self.encode_instruction(instruction)
+        return image, state["state"][self.state_key], context, context_mask
+
+    def encode_instruction(self, instruction):
+        if instruction not in self.prompt_cache:
+            self.prompt_cache[instruction] = self.model.encode_prompt(self.prompt_template.format(task=instruction))
+        return self.prompt_cache[instruction]
+
+    def predict(self, obs, instruction, *, seed, belief=None):
+        """Return a seeded native action chunk with optional ADM conditioning."""
+        torch = self.torch
+        image, proprio, context, context_mask = self.conditioning(obs, instruction)
         with torch.no_grad():
-            if instruction not in self.prompt_cache:
-                self.prompt_cache[instruction] = self.model.encode_prompt(self.prompt_template.format(task=instruction))
-            context, context_mask = self.prompt_cache[instruction]
+            options = self.inference_options.copy()
+            if belief is not None:
+                belief = torch.as_tensor(belief, dtype=torch.float32)
+                if self.adm is None or belief.shape != (5,) or not torch.isfinite(belief).all():
+                    raise ValueError("Online belief requires a loaded ADM and five finite belief values")
+                options["action_ffn_deltas"] = self.adm(belief.unsqueeze(0))
             result = self.model.infer_action(
                 prompt=None,
                 input_image=image,
                 action_horizon=self.action_horizon,
-                proprio=state["state"][self.state_key],
+                proprio=proprio,
                 context=context,
                 context_mask=context_mask,
                 num_inference_steps=self.num_inference_steps,
                 sigma_shift=self.sigma_shift,
                 seed=int(seed),
                 rand_device="cpu",
-                compile_action_infer=self.compile_action_infer,
+                **options,
             )
         action = self.action_normalizer.backward(result["action"].to(device="cpu", dtype=torch.float32)).numpy()
         if action.shape != (self.action_horizon, 7) or not np.isfinite(action).all():
