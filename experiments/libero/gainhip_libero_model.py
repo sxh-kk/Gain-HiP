@@ -34,11 +34,13 @@ class HistoryResult:
 
 
 class LiberoJointFilter(nn.Module):
-    """A learned EKF with nine observed coordinates, nine displacements and a static 2D context.
+    """A learned EKF with nine observed coordinates, nine displacements and a 2D context.
 
     The displacement state is in normalized position units per control step. Training
     and inference use issued actions and measured positions, plus a known task ID.
     Returned observation moments are normalized and include the known sensor variance.
+    The context is constant by default. A positive dynamics_process_noise_std allows
+    random-walk uncertainty in normalized context units per control step.
     """
 
     observation_size = 9
@@ -46,11 +48,17 @@ class LiberoJointFilter(nn.Module):
     dynamics_size = 2
     action_size = 7
 
-    def __init__(self, observation_location, observation_scale, observation_noise_std, *, hidden_size=48):
+    def __init__(self, observation_location, observation_scale, observation_noise_std, *, hidden_size=48,
+                 dynamics_process_noise_std=0.0):
         super().__init__()
         location = torch.as_tensor(observation_location, dtype=torch.float32)
         scale = torch.as_tensor(observation_scale, dtype=torch.float32)
         noise = torch.as_tensor(observation_noise_std, dtype=torch.float32)
+        self.dynamics_process_noise_std = float(dynamics_process_noise_std)
+        dynamics_variance = self.dynamics_process_noise_std * self.dynamics_process_noise_std
+        if (not isfinite(self.dynamics_process_noise_std) or self.dynamics_process_noise_std < 0
+                or dynamics_variance > torch.finfo(location.dtype).max):
+            raise ValueError("Dynamics process noise requires a nonnegative finite standard deviation and finite variance")
         if (location.ndim != 2 or location.shape[-1] != self.observation_size
                 or location.shape != scale.shape or noise.shape not in (scale.shape, scale.shape[-1:])):
             raise ValueError("Expected per-task locations/scales and physical sensor noise for nine observations")
@@ -67,6 +75,11 @@ class LiberoJointFilter(nn.Module):
         self.register_buffer("_displacement_matrix", observation_matrix.roll(self.observation_size, dims=1))
         self.register_buffer("_task_encoding", torch.eye(self.task_count))
         self.register_buffer("_context_covariance", torch.eye(self.dynamics_size))
+        self.register_buffer(
+            "_dynamics_process_covariance",
+            self._context_covariance * dynamics_variance if dynamics_variance else None,
+            persistent=False,
+        )
         self.register_buffer("_cross_mask", torch.block_diag(
             torch.ones(self.state_size, self.state_size), torch.ones(self.dynamics_size, self.dynamics_size),
         ))
@@ -176,7 +189,8 @@ class LiberoJointFilter(nn.Module):
         next_state, a, b = self.transition_linearization(state, context, action, conditioning)
         if position_limit is not None:
             next_state, a, b = self._project_position(state, next_state, a, b, position_limit)
-        return predict_joint(mean, covariance, next_state, a, b, process_covariance)
+        return predict_joint(mean, covariance, next_state, a, b, process_covariance,
+                             dynamics_noise=self._dynamics_process_covariance)
 
     def _observation_moments(self, mean, covariance, sensor_variance):
         prediction = mean[..., :self.observation_size]
@@ -259,7 +273,7 @@ class LiberoJointFilter(nn.Module):
 
     def query_predictions(self, reference_obs, posterior, query_action, task, *,
                           joint_start=False, include_sensor=True, position_limit=None):
-        """Roll out fixed-start queries with the same q(l), restarting pose and displacement.
+        """Roll out fixed-start queries from the inferred q(l), restarting pose and displacement.
 
         `posterior` accepts a HistoryResult, a `(mean, covariance)` tuple containing the
         joint state or the context marginal, or None for the model's prior. Action
@@ -310,3 +324,15 @@ class LiberoJointFilter(nn.Module):
             predicted_variances.append(variance)
         shape = (batch, steps, self.observation_size) if single_query else (batch, queries, steps, self.observation_size)
         return torch.stack(predicted_means, dim=1).reshape(shape), torch.stack(predicted_variances, dim=1).reshape(shape)
+
+
+def predictor_from_checkpoint(saved, device):
+    """Restore a Gain-HiP filter, including its configured latent process noise."""
+    if saved.get("predictor_kind", "gainhip") != "gainhip":
+        raise ValueError("Expected a Gain-HiP checkpoint")
+    model = LiberoJointFilter(
+        saved["observation_location"], saved["observation_scale"], saved["observation_noise_std"],
+        hidden_size=saved["hidden_size"], dynamics_process_noise_std=saved.get("dynamics_process_noise_std", 0.0),
+    )
+    model.load_state_dict(saved["state_dict"])
+    return model.to(device)

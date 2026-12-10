@@ -141,3 +141,20 @@ OpenWAM-α 独立评测使用 `.local/openwam-release` 中的权重，也可通�
 ```
 
 采集和拟合可以并行。`evaluate` 需要验证完成的 200 初态分片及封存的检查点。各拟合版本内使用相同权重，评估正确配对的动力学后验、零反馈、共同修正和交换两档增益的后验。主指标是实际第 32 步目标开度的平方误差相对同池最优的差，按原始初态进行配对重采样。协议、选模记录与正式结果写入 `outputs/joint_kalman/libero_drawer_decision/`。
+
+## 全工况训练的开发集选模
+
+全工况训练入口同时用原版 FastWAM 连续轨迹的 10 步末端预测，以及固定起点下只迁移动力学后验的 10、32 步末端与物体预测选择检查点。正常工况与七种扰动分别计分。留出测试数据不参与选模。
+
+从仓库根目录运行以下命令。数据目录提供 `native/` 和 `corpus/` 的封存索引。原始实验和两工况实验目录提供各训练种子的参照检查点和配置。训练数据与检查点由实验环境提供。
+
+```bash
+python -m experiments.libero.gainhip_libero_paper_fit register \
+  --output "$FIT_OUTPUT" --paper-source "$PAPER_DATA" \
+  --original-run "$ORIGINAL_RUN" --balanced-fit "$BALANCED_FIT" \
+  --dynamics-process-noise-std 0
+python -m experiments.libero.gainhip_libero_paper_fit fit \
+  --output "$FIT_OUTPUT" --seed 137 --device cuda:0
+```
+
+`--dynamics-process-noise-std` 是每个控制步的潜变量过程噪声标准差。默认值 0 对应静态动力学潜变量。以正值注册的训练会把该参数存入检查点，供后验回放和评估读取。

@@ -33,8 +33,10 @@ def condition_gaussian(
     return posterior_mean, posterior_covariance, gain
 
 
-def predict_joint(mean, covariance, next_state_mean, state_jacobian, dynamics_jacobian, state_noise):
-    """Propagate [z, l] using the supplied state prediction and the Jacobians A and B."""
+def predict_joint(
+    mean, covariance, next_state_mean, state_jacobian, dynamics_jacobian, state_noise, *, dynamics_noise=None,
+):
+    """Propagate [z, l] with independent state noise and optional latent random-walk covariance."""
     state_size = next_state_mean.shape[-1]
     joint_size = mean.shape[-1]
     dynamics_size = joint_size - state_size
@@ -43,6 +45,8 @@ def predict_joint(mean, covariance, next_state_mean, state_jacobian, dynamics_ja
     lower = identity[state_size:].expand(*upper.shape[:-2], dynamics_size, joint_size)
     transition = torch.cat((upper, lower), dim=-2)
     noise = pad(state_noise, (0, dynamics_size, 0, dynamics_size))
+    if dynamics_noise is not None:
+        noise = noise + pad(dynamics_noise, (state_size, 0, state_size, 0))
 
     prior_mean = torch.cat((next_state_mean, mean[..., state_size:]), dim=-1)
     prior_covariance = transition @ covariance @ transition.transpose(-1, -2) + noise

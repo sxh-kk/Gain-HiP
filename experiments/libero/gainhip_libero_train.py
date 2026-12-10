@@ -10,7 +10,7 @@ import torch
 from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
-from experiments.libero.gainhip_libero_model import LiberoJointFilter
+from experiments.libero.gainhip_libero_model import LiberoJointFilter, predictor_from_checkpoint
 from experiments.libero.gainhip_libero_protocol import OBSERVATION_BUDGETS, PILOT_IDS, TASK_NAMES, json_write
 from experiments.libero.gainhip_libero_train_data import LiberoEpisodeDataset
 
@@ -98,15 +98,20 @@ def query_loss(model, inputs, targets, budget, mode, *, query=None):
     return trajectory_nll(model, mean, variance, measured, task)
 
 
-def trajectory_nll(model, mean, variance, measured, task):
-    """Score the observed trajectory with the original task-specific channel weights."""
+def trajectory_nll_terms(model, mean, variance, measured, task, *, drawer_index=DRAWER):
+    """Score each observation with task-specific target and auxiliary channel weights."""
     target = model.normalize(measured, task)
     nll = F.gaussian_nll_loss(mean, target, variance, full=True, eps=1e-8, reduction="none")
-    drawer = (task == DRAWER).reshape((len(task),) + (1,) * (nll.ndim - 2))
+    drawer = (task == drawer_index).reshape((len(task),) + (1,) * (nll.ndim - 2))
     main = torch.where(drawer, nll[..., 3], nll[..., :3].mean(dim=-1))
     active_channels = torch.where(drawer, 1, 3)
     auxiliary = (nll.sum(dim=-1) - main * active_channels) / (nll.shape[-1] - active_channels)
-    return (main + 0.35 * auxiliary).mean()
+    return main + 0.35 * auxiliary
+
+
+def trajectory_nll(model, mean, variance, measured, task):
+    """Score the observed trajectory with the original task-specific channel weights."""
+    return trajectory_nll_terms(model, mean, variance, measured, task).mean()
 
 
 @torch.no_grad()
@@ -207,11 +212,7 @@ def load_model(path, data, *, allow_partial):
         raise ValueError(f"The checkpoint was fitted against a different dataset: {path}")
     if saved.get("partial_training") and not allow_partial:
         raise ValueError(f"The checkpoint was fitted with a partial dataset: {path}")
-    model = LiberoJointFilter(
-        saved["observation_location"], saved["observation_scale"], saved["observation_noise_std"],
-        hidden_size=saved["hidden_size"],
-    ).to(data.device)
-    model.load_state_dict(saved["state_dict"])
+    model = predictor_from_checkpoint(saved, data.device)
     model.eval()
     return model, saved
 
